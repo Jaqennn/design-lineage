@@ -8,14 +8,50 @@
 
 ### Cross-Model 2×2 Benchmark (Identical Prompt, Lossless `2880×1800` Captures)
 
-Both Gemini (Antigravity) and GPT (Codex) received the exact same prompt to build a multi-asset portfolio terminal with live `EN / 中文` switching. Click any cell to inspect the lossless `2880×1800` PNG:
+Both Gemini (Antigravity) and GPT (Codex) received the exact same zero-hint business prompt to build an offline multi-asset portfolio terminal with live `EN / 中文` switching. Open any **Live Demo** to test real interaction (`?lang=zh` for Chinese), inspect the untouched **Raw HTML**, or click the lossless **`2880×1800` PNG**:
 
 | Model / Agent | Bare Prompt (Baseline) | + Design Lineage |
 | :--- | :--- | :--- |
-| **Gemini / Antigravity** | **MERIDIAN** — 6 KPI cards · neon blue glow · 40+ pill tags<br>[Inspect 2880×1800 PNG →](./docs/showcase/antigravity-bare-en.png) | **DATUM (衡准)** — Warm charcoal darkroom · frameless axes · percentile gauge<br>[Inspect 2880×1800 PNG →](./docs/showcase/antigravity-skill-en.png) |
-| **GPT / Codex** | **Stratum (层序)** — AI purple · white cards · decorative 3D mesh<br>[Inspect 2880×1800 PNG →](./docs/showcase/codex-bare-en.png) | **Caliper (游标)** — Warm paper Swiss print · ink palette · excess caliper mark<br>[Inspect 2880×1800 PNG →](./docs/showcase/codex-skill-en.png) |
+| **Gemini / Antigravity** | **MERIDIAN** — 6 KPI cards · neon blue glow · 40+ pill tags<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-bare.html) · [Raw HTML](./docs/showcase/demos/antigravity-bare.html) · [2880×1800 PNG](./docs/showcase/antigravity-bare-en.png) | **DATUM (衡准)** — Warm charcoal darkroom · frameless axes · percentile gauge<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-skill.html) · [Raw HTML](./docs/showcase/demos/antigravity-skill.html) · [2880×1800 PNG](./docs/showcase/antigravity-skill-en.png) |
+| **GPT / Codex** | **Stratum (层序)** — AI purple · white cards · decorative 3D mesh<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-bare.html) · [Raw HTML](./docs/showcase/demos/codex-bare.html) · [2880×1800 PNG](./docs/showcase/codex-bare-en.png) | **Caliper (游标)** — Warm paper Swiss print · ink palette · excess caliper mark<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-skill.html) · [Raw HTML](./docs/showcase/demos/codex-skill.html) · [2880×1800 PNG](./docs/showcase/codex-skill-en.png) |
 
 > Notice that **DATUM** (warm charcoal darkroom) and **Caliper** (warm paper Swiss print) came from the **same skill and the same lineage** (`03-swiss-editorial`) without locking down a theme or CSS skin. Design Lineage constrains physics, hierarchy, and craft — not visual identity.
+
+<details>
+<summary><strong>Reproduce this benchmark: exact zero-hint prompt &amp; raw interactive HTML demos</strong></summary>
+
+- **Control variables**: 100% identical pure business prompt (zero aesthetic hints — no mention of colors, dark/light theme, Swiss grid, card removal, or banning purple); single independent variable = loading `design-lineage` vs. isolated blank session; zero human post-editing on any archived HTML file (`0` external CDNs, `0` console errors); captured directly via local headless Chrome at `1440×900 @ 2x`.
+- **Full protocol &amp; verbatim Chinese original**: See [`docs/showcase/BENCHMARK.md`](./docs/showcase/BENCHMARK.md) (also lists `?lang=zh` direct links for all 4 interactive demos).
+
+**Exact Zero-Hint Prompt (English Translation — verbatim Chinese original in [`BENCHMARK.md`](./docs/showcase/BENCHMARK.md)):**
+
+````markdown
+Please design and build a desktop web frontend prototype of a "Cross-Market Multi-Asset Portfolio & Valuation Review Terminal" for sophisticated individual investors.
+
+### 1. Naming & Bilingual Switching
+1. **Default English UI & Product Name**: Invent a concise, professional English product name and render the interface in full English by default.
+2. **Full Real-Time `EN / 中文` Switching**: Provide a language switcher in the header and support URL parameters (`?lang=en` / `?lang=zh`) to open directly in either language. Upon switching, all navigation items, metric labels, chart legends and hover readouts, table column headers, asset names/classes, risk alerts, and macro calendar entries must translate 100% synchronously with zero mixed language, and without column squeezing, text truncation, or button misalignment.
+
+### 2. Core Information Modules (Realistic Mock Data, Baseline Viewport `1440×900`)
+Populate internally consistent mock data (8–10 positions spanning US tech equities, Hong Kong equities, BTC, and USD cash / short-term T-Bills) covering all 4 modules below:
+
+1. **Core NAV & Key Metrics**:
+   - Display Total Net Asset Value (with USD / CNY display toggle or dual display), Daily P&L, YTD Cumulative Return (with excess return vs. S&P 500), Cash & Short-Term T-Bills allocation, 1Y Max Drawdown, and Sharpe Ratio.
+2. **Linked NAV & Drawdown Analysis Chart**:
+   - Render a genuine 1-year "Portfolio NAV vs. Benchmark" curve paired with an underwater drawdown chart underneath using hand-coded native SVG or Canvas, supporting timeframe switching (`1M / 3M / YTD / 1Y / ALL`) and hover inspection of exact date NAV, excess return, and drawdown values.
+3. **Holdings & Valuation Matrix Table**:
+   - Required columns: Ticker & Name, Asset Class, Weight (with proportion bar), Current Price & Cost Basis, Daily Change, Cumulative Unrealized P&L (amount + %), Valuation / Cycle Level (e.g., historical PE percentile or cycle stage), and 30D Sparkline.
+   - Support filtering by asset class (`All / US Equities / HK Equities / Digital Assets / Cash & T-Bills`, with matching Chinese translations) and sorting via column headers (by weight and P&L); keep all numerical columns strictly tabular and right-aligned.
+4. **Exposure & Macro Calendar**:
+   - Asset-class and currency (`USD / HKD / BTC / CNY`) exposure breakdown.
+   - Portfolio concentration risk alerts (top-3 holdings share, single-asset volatility warning) and key earnings & macro interest-rate events over the next two weeks.
+
+### 3. Engineering & Dual-Screenshot Delivery
+- Output a single self-contained offline `index.html` that opens directly with zero broken CDNs and zero console errors (native hand-coded SVG/Canvas charts; working filter, sort, timeframe, currency, and EN/ZH switching logic).
+- Render and export both English and Chinese high-resolution screenshots using local headless Chrome at `1440×900 @ 2x` (`2880×1800` actual output).
+````
+
+</details>
 
 <details>
 <summary><strong>View Chinese UI Captures (4× 2880×1800 Lossless PNGs — Live EN/ZH Switch &amp; CJK Typography Verification)</strong></summary>
@@ -122,7 +158,7 @@ design-lineage/
 │   └── 04-organic-ma/                # LINEAGE.md + 3 orthogonal refs
 ├── visual/
 │   └── narrative-staging.md          # On-demand staging laws for narrative illustrations/storyboards
-├── docs/showcase/                    # 2x2 benchmark poster + 8 lossless 2880x1800 EN/ZH captures
+├── docs/showcase/                    # 2x2 poster, 8 lossless PNGs, BENCHMARK.md & 4 untouched HTML demos
 ├── llms.txt                          # Compact machine-readable index for LLM search & coding agents
 └── LICENSE                           # MIT License
 ```

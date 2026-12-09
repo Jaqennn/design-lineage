@@ -6,16 +6,52 @@
 
 ![源流 Design Lineage 2×2 跨模型实测对照海报](./docs/showcase/benchmark-2x2.png)
 
-### 跨模型同题 2×2 实测对照（点击查看 `2880×1800` 无损原图）
+### 跨模型同题 2×2 实测对照（支持在线交互与 `2880×1800` 原图核验）
 
-向 Gemini（Antigravity）与 GPT（Codex）输入完全相同的金融持仓复盘终端需求（含实时 `EN / 中文` 切换），对比裸跑与加载「源流」后的产出：
+向 Gemini（Antigravity）与 GPT（Codex）输入完全相同的**零审美暗示**纯业务提示词（含实时 `EN / 中文` 切换），对比裸跑与加载「源流」后的产出。点击 **Live Demo** 可直接在线体验真实交互（URL 追加 `?lang=zh` 直达中文），亦可查阅零改动的 **Raw HTML** 原件或 `2880×1800` 无损原图：
 
 | 模型 / Agent | 裸跑基线（Bare Prompt） | 加载源流（+ Design Lineage） |
 | :--- | :--- | :--- |
-| **Gemini / Antigravity** | **MERIDIAN** — 6 张等大 KPI 卡片 · 霓虹蓝发光 · 40+ 胶囊标签<br>[查看 2880×1800 无损原图 →](./docs/showcase/antigravity-bare-en.png) | **DATUM（衡准）** — 暖炭黑暗房 · 撤框立轴 · 估值分位游标<br>[查看 2880×1800 无损原图 →](./docs/showcase/antigravity-skill-en.png) |
-| **GPT / Codex** | **Stratum（层序）** — 典型 AI 紫渐变 · 悬浮白卡片 · 装饰性 3D 网格<br>[查看 2880×1800 无损原图 →](./docs/showcase/codex-bare-en.png) | **Caliper（游标）** — 暖纸白瑞士印刷面 · 矿墨色板 · 超额游标卡尺<br>[查看 2880×1800 无损原图 →](./docs/showcase/codex-skill-en.png) |
+| **Gemini / Antigravity** | **MERIDIAN** — 6 张等大 KPI 卡片 · 霓虹蓝发光 · 40+ 胶囊标签<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-bare.html) · [Raw HTML](./docs/showcase/demos/antigravity-bare.html) · [2880×1800 原图](./docs/showcase/antigravity-bare-en.png) | **DATUM（衡准）** — 暖炭黑暗房 · 撤框立轴 · 估值分位游标<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-skill.html) · [Raw HTML](./docs/showcase/demos/antigravity-skill.html) · [2880×1800 原图](./docs/showcase/antigravity-skill-en.png) |
+| **GPT / Codex** | **Stratum（层序）** — 典型 AI 紫渐变 · 悬浮白卡片 · 装饰性 3D 网格<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-bare.html) · [Raw HTML](./docs/showcase/demos/codex-bare.html) · [2880×1800 原图](./docs/showcase/codex-bare-en.png) | **Caliper（游标）** — 暖纸白瑞士印刷面 · 矿墨色板 · 超额游标卡尺<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-skill.html) · [Raw HTML](./docs/showcase/demos/codex-skill.html) · [2880×1800 原图](./docs/showcase/codex-skill-en.png) |
 
 > **DATUM（衡准）**的暖炭黑暗房与 **Caliper（游标）**的暖纸白瑞士印刷面，源自**同一套 Skill 与同一条源流**（`03-swiss-editorial`）。源流约束的是光学物理、层级悬崖与排印秩序，而非锁死固定皮肤。
+
+<details>
+<summary><strong>复现本次盲测：零审美暗示原版提示词与 4 份可交互 HTML 原件</strong></summary>
+
+- **控制变量**：4 组运行使用 100% 同一纯业务提示词（未提及任何配色、深浅底色、瑞士网格、去卡片或禁紫等审美引导）；唯一自变量为是否挂载 `design-lineage`（裸跑组在空白会话中显式隔离）；归档的 4 份单页 HTML 均未修改一行代码（0 外部 CDN、0 控制台报错），由无头 Chrome `1440×900 @ 2x` 直接截出原图。
+- **完整盲测协议、中文直达链接（`?lang=zh`）与英文复现译文**：详见 [`docs/showcase/BENCHMARK.md`](./docs/showcase/BENCHMARK.md)。
+
+**原版纯业务提示词原文（一字未改）：**
+
+````markdown
+请为我设计并实现一个面向专业个人投资者的 Web 桌面端「跨市场多资产持仓与估值复盘终端」前端原型。
+
+### 一、命名与双语切换
+1. **默认英文界面与英文品牌名**：请自拟一个专业、简洁的英文产品名，默认以全英文界面呈现；
+2. **完整实时 `EN / 中文` 切换**：在顶栏提供语言切换按钮，并支持通过 URL 参数（`?lang=en` / `?lang=zh`）直达对应语言。切换后，所有导航、指标标签、图表图例与悬浮读数、表格列头、资产名称/类别、风险提示与宏观日程须 100% 同步翻译，无中英夹杂，且切换后不能出现列宽挤压、文字截断或按钮错位。
+
+### 二、核心信息模块（真实感模拟数据，基准视口 `1440×900`）
+填充逻辑自洽的模拟数据（覆盖美股科技、港股权益、BTC 及美元现金/短期国债，共 8–10 笔持仓），完整呈现以下 4 组模块：
+
+1. **核心净值与关键指标**：
+   - 展示总净值（支持 USD / CNY 计价切换或双显）、当日盈亏、年内累计收益率（对比 S&P 500 / 标普500 基准超额）、现金及短债占比、近一年最大回撤与夏普比率。
+2. **净值与回撤联动分析图**：
+   - 使用原生 SVG 或 Canvas 真实绘制近 1 年「组合净值曲线 vs 基准曲线」与下方水下回撤图，支持时间区间切换（`1M / 3M / YTD / 1Y / ALL`）与鼠标悬浮查看具体日期的净值、超额与回撤读数。
+3. **持仓与估值矩阵表**：
+   - 列字段须包含：代码与名称、资产类别、仓位占比（带比例条）、现价与持仓成本、当日涨跌、累计浮动盈亏（金额+百分比）、估值/周期水位（如 PE 历史分位或周期定位）、30 日微型趋势线（Sparkline）；
+   - 支持按资产类别筛选（All / US Equities / HK Equities / Digital Assets / Cash & T-Bills，中文对应翻译）及点击表头按仓位、盈亏排序；数值严格等宽右对齐。
+4. **风险敞口与宏观日程区**：
+   - 资产类别与币种（USD / HKD / BTC / CNY）暴露分布；
+   - 组合集中度风险提示（前三大重仓占比、单一资产波动提示）及未来两周关键财报与宏观利率日程。
+
+### 三、工程与双图交付
+- 输出单页可离线直接打开的 `index.html`（无断链 CDN、无控制台报错；图表手写原生 SVG/Canvas，筛选/排序/时间周期/货币与中英切换逻辑全部真实可用）；
+- 调用本机 Chrome 无头模式按 `1440×900 @ 2x`（实出 `2880×1800`）分别渲染并导出英文与中文两张高清截图。
+````
+
+</details>
 
 <details>
 <summary><strong>展开查看 4 张中文版 2880×1800 无损原图（验证 CJK/西文等宽混排与实时切换零错位）</strong></summary>
@@ -122,7 +158,7 @@ design-lineage/
 │   └── 04-organic-ma/                # LINEAGE.md + 3 张正交锚点图
 ├── visual/
 │   └── narrative-staging.md          # 条件按需模块：叙事插画与分镜调度律（纯 UI 禁读）
-├── docs/showcase/                    # 2×2 实测对照海报 + 8 张 2880×1800 中英无损原图
+├── docs/showcase/                    # 2×2 对照海报、8 张无损原图、BENCHMARK.md 与 4 份可交互 HTML 原件
 ├── llms.txt                          # 面向 AI 搜索引擎与 Coding Agent 的紧凑结构化索引
 └── LICENSE                           # MIT License
 ```

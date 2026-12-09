@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian — Multi-Asset Portfolio &amp; Valuation Terminal</title>
+  <style>
+    :root {
+      --bg-canvas: #090C11;
+      --bg-topbar: #0D1118;
+      --bg-card: #11161F;
+      --bg-card-elev: #161C27;
+      --bg-row-hover: #171E2B;
+      --border-subtle: #1E2634;
+      --border-strong: #2A3548;
+
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --accent-cyan: #38BDF8;
+      --accent-cyan-soft: rgba(56, 189, 248, 0.14);
+      --accent-gold: #D4A853;
+      --accent-gold-soft: rgba(212, 168, 83, 0.14);
+      --accent-indigo: #818CF8;
+      --accent-teal: #2DD4BF;
+
+      --pos: #10B981;
+      --pos-soft: rgba(16, 185, 129, 0.13);
+      --neg: #F43F5E;
+      --neg-soft: rgba(244, 63, 94, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+
+      --font-sans: 'Inter', 'Segoe UI Variable', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', 'Consolas', 'SF Mono', ui-monospace, monospace;
+
+      --radius-card: 10px;
+      --radius-sm: 6px;
+      --radius-xs: 4px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .pos { color: var(--pos); }
+    .neg { color: var(--neg); }
+    .muted { color: var(--text-muted); }
+    .sec { color: var(--text-secondary); }
+
+    /* Shell layout calibrated cleanly for 1440x900 desktop viewport */
+    .app-shell {
+      min-height: 100vh;
+      max-width: 1680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      height: 44px;
+      padding: 0 16px;
+      background: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.04));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 13px;
+      background: var(--border-strong);
+      align-self: center;
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-left: auto;
+      margin-right: 10px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pos);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+      flex-shrink: 0;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+      font-weight: 600;
+    }
+
+    .seg-btn.lang-btn.active {
+      color: var(--accent-cyan);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      padding: 10px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Module 1: KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 0.98fr 1.18fr 0.96fr 1.18fr;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      position: relative;
+    }
+
+    .kpi-card {
+      padding: 9px 13px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 74px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .kpi-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .kpi-tag.pos {
+      background: var(--pos-soft);
+      color: var(--pos);
+    }
+
+    .kpi-tag.neg {
+      background: var(--neg-soft);
+      color: var(--neg);
+    }
+
+    .kpi-tag.cyan {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+    }
+
+    .kpi-tag.neutral {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-secondary);
+    }
+
+    .kpi-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 2px 0 1px;
+      white-space: nowrap;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .kpi-value.pos { color: var(--pos); }
+    .kpi-value.neg { color: var(--neg); }
+
+    .kpi-delta {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .kpi-sub strong {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Split Risk KPI Card */
+    .kpi-split {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 12px;
+      height: 100%;
+      align-items: stretch;
+    }
+
+    .kpi-split-divider {
+      background: var(--border-subtle);
+      margin: 2px 0;
+    }
+
+    .kpi-split-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    /* Main 2-Column Content Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 396px;
+      gap: 10px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    /* Card Headers */
+    .card-head {
+      padding: 8px 13px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    /* Module 2: Linked Chart Card */
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+      height: 248px;
+    }
+
+    .chart-subbar {
+      padding: 5px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(9, 12, 17, 0.32);
+      border-bottom: 1px solid rgba(30, 38, 52, 0.7);
+      flex-shrink: 0;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-line {
+      width: 12px;
+      height: 2px;
+      border-radius: 1px;
+    }
+
+    .legend-line.port { background: var(--accent-cyan); }
+    .legend-line.bench {
+      background: repeating-linear-gradient(90deg, var(--accent-gold) 0 4px, transparent 4px 6px);
+      height: 2px;
+    }
+    .legend-box.dd {
+      width: 9px;
+      height: 7px;
+      border-radius: 2px;
+      background: rgba(244, 63, 94, 0.35);
+      border: 1px solid var(--neg);
+    }
+
+    .chart-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .chart-readout .ro-sep {
+      color: var(--border-strong);
+    }
+
+    .tf-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 1px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2.5px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .tf-btn:hover { color: var(--text-primary); }
+    .tf-btn.active {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .chart-body {
+      flex: 1;
+      position: relative;
+      padding: 4px 10px 4px 10px;
+      min-height: 0;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      pointer-events: none;
+      background: rgba(13, 17, 24, 0.96);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 8px 11px;
+      min-width: 186px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.1s ease;
+      z-index: 20;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-bottom: 5px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .tt-lbl {
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tt-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Module 3: Holdings Table Card */
+    .table-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 452px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    .filter-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .filter-btn:hover {
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-cyan-soft);
+      border-color: rgba(56, 189, 248, 0.32);
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      flex: 1;
+      overflow-x: auto;
+      overflow-y: auto;
+    }
+
+    table.holdings-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .holdings-table thead th {
+      padding: 6px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0.02em;
+      background: rgba(9, 12, 17, 0.45);
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      user-select: none;
+      text-align: left;
+    }
+
+    .holdings-table thead th:first-child { padding-left: 13px; }
+    .holdings-table thead th:last-child { padding-right: 13px; }
+
+    .holdings-table thead th.right,
+    .holdings-table tbody td.right {
+      text-align: right;
+    }
+
+    .holdings-table thead th.sortable {
+      cursor: pointer;
+      transition: color 0.14s ease;
+    }
+
+    .holdings-table thead th.sortable:hover {
+      color: var(--text-primary);
+    }
+
+    .holdings-table thead th.sorted {
+      color: var(--accent-cyan);
+    }
+
+    .sort-arrow {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 9.5px;
+      opacity: 0.45;
+    }
+
+    .holdings-table thead th.sorted .sort-arrow {
+      opacity: 1;
+      color: var(--accent-cyan);
+    }
+
+    .holdings-table tbody tr {
+      border-bottom: 1px solid rgba(30, 38, 52, 0.72);
+      transition: background 0.12s ease;
+    }
+
+    .holdings-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .holdings-table tbody tr:hover {
+      background: var(--bg-row-hover);
+    }
+
+    .holdings-table tbody td {
+      padding: 4.5px 8px;
+      vertical-align: middle;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .holdings-table tbody td:first-child { padding-left: 13px; }
+    .holdings-table tbody td:last-child { padding-right: 13px; }
+
+    .asset-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0px;
+      line-height: 1.28;
+      min-width: 0;
+    }
+
+    .asset-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ticker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .ccy-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      padding: 0px 4px;
+      border-radius: 3px;
+      background: var(--bg-card-elev);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      line-height: 1.35;
+    }
+
+    .asset-name {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      max-width: 100%;
+    }
+
+    .cat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .weight-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .weight-pct {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .weight-track {
+      width: 66px;
+      height: 3.5px;
+      border-radius: 2px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+
+    .weight-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .cell-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0px;
+      line-height: 1.3;
+    }
+
+    .cell-main {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .cell-main.pos { color: var(--pos); }
+    .cell-main.neg { color: var(--neg); }
+    .cell-main.flat { color: var(--text-secondary); }
+
+    .cell-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .cell-sub.pos { color: rgba(16, 185, 129, 0.85); }
+    .cell-sub.neg { color: rgba(244, 63, 94, 0.85); }
+
+    /* Valuation indicator */
+    .val-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    .val-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+    }
+
+    .val-badge {
+      font-weight: 600;
+      font-size: 10px;
+      padding: 0.5px 5px;
+      border-radius: 3px;
+      line-height: 1.35;
+    }
+
+    .val-badge.emerald {
+      background: var(--pos-soft);
+      color: var(--pos);
+    }
+    .val-badge.amber {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    .val-badge.neutral {
+      background: rgba(148, 163, 184, 0.14);
+      color: #CBD5E1;
+    }
+    .val-badge.blue {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+    }
+
+    .val-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .val-meter {
+      width: 100%;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(148, 163, 184, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .val-meter-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .spark-wrap {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .table-foot {
+      padding: 5px 13px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(9, 12, 17, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .table-foot strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* Right Column Cards */
+    /* 4A: Exposure Card */
+    .exposure-card {
+      padding-bottom: 9px;
+    }
+
+    .exp-body {
+      padding: 8px 13px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .exp-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .exp-block-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .exp-block-note {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .stack-bar {
+      display: flex;
+      height: 7px;
+      border-radius: 3.5px;
+      overflow: hidden;
+      gap: 2px;
+      margin-bottom: 7px;
+      background: var(--bg-canvas);
+    }
+
+    .stack-seg {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+    }
+
+    .exp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      min-width: 0;
+    }
+
+    .exp-item-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      color: var(--text-secondary);
+    }
+
+    .exp-swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .exp-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .exp-val {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .exp-divider {
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .ccy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .ccy-tile {
+      background: rgba(9, 12, 17, 0.5);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ccy-tile-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .ccy-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ccy-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ccy-pct {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* 4B: Risk & Concentration Card */
+    .risk-card {
+      padding-bottom: 9px;
+    }
+
+    .risk-body {
+      padding: 8px 13px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .conc-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .conc-title {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .conc-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--warn);
+    }
+
+    .conc-gauge {
+      position: relative;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: visible;
+      margin-bottom: 5px;
+    }
+
+    .conc-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--warn));
+    }
+
+    .conc-threshold {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      left: 66.7%; /* 40% out of 60% scale */
+      width: 1.5px;
+      background: rgba(241, 245, 249, 0.55);
+    }
+
+    .conc-chips {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .conc-holdings {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .alert-box {
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      border-left: 2.5px solid var(--warn);
+      border-radius: var(--radius-sm);
+      padding: 6.5px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .alert-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #FBBF24;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .alert-desc {
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: #CBD5E1;
+    }
+
+    .risk-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      padding-top: 0px;
+    }
+
+    .risk-mini {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4.5px 8px;
+      background: rgba(9, 12, 17, 0.5);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      font-size: 10.5px;
+    }
+
+    .risk-mini-lbl { color: var(--text-muted); }
+    .risk-mini-val { color: var(--text-primary); font-weight: 600; }
+
+    /* 4C: Macro & Earnings Calendar Card */
+    .cal-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cal-list {
+      padding: 3px 13px 6px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .cal-row {
+      display: grid;
+      grid-template-columns: 44px 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 7px;
+      padding: 4.5px 0;
+      border-bottom: 1px solid rgba(30, 38, 52, 0.72);
+    }
+
+    .cal-row:last-child {
+      border-bottom: none;
+    }
+
+    .cal-date {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .cal-type {
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      padding: 1.5px 4px;
+      border-radius: 3px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .cal-type.rate {
+      background: var(--neg-soft);
+      color: #FB7185;
+    }
+
+    .cal-type.macro {
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+    }
+
+    .cal-type.earn {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
+    }
+
+    .cal-event {
+      font-size: 11px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cal-impact {
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--bg-card-elev);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .cal-impact.high {
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #FDA4AF;
+      background: rgba(244, 63, 94, 0.08);
+    }
+
+    .cal-impact.ticker-ref {
+      font-family: var(--font-mono);
+      border-color: rgba(56, 189, 248, 0.32);
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Responsive safeguard for narrower desktop viewports */
+    @media (max-width: 1280px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.2" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.85"/>
+            <ellipse cx="12" cy="12" rx="4.4" ry="9.2" stroke="#38BDF8" stroke-width="1.4"/>
+            <line x1="2.8" y1="12" x2="21.2" y2="12" stroke="#38BDF8" stroke-width="1.3" stroke-opacity="0.65"/>
+            <circle cx="12" cy="12" r="2.2" fill="#38BDF8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">MERIDIAN</span>
+          <span class="brand-divider"></span>
+          <span class="brand-subtitle" id="brandSubtitle"></span>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="meta-chip">
+          <span class="status-dot"></span>
+          <span id="asOfText"></span>
+        </div>
+        <div class="meta-chip num" id="fxRateChip"></div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="seg-control" role="group" aria-label="Display Currency">
+          <button type="button" class="seg-btn" id="ccyUsdBtn" data-ccy="USD"></button>
+          <button type="button" class="seg-btn" id="ccyCnyBtn" data-ccy="CNY"></button>
+        </div>
+        <div class="seg-control" role="group" aria-label="Interface Language">
+          <button type="button" class="seg-btn lang-btn" id="langEnBtn" data-lang="en">EN</button>
+          <button type="button" class="seg-btn lang-btn" id="langZhBtn" data-lang="zh">中文</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace -->
+    <main class="workspace">
+      <!-- Module 1: Core NAV & Key Metrics -->
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <!-- Main 2-Column Layout -->
+      <div class="main-grid">
+        <!-- Left Column: Chart + Holdings Table -->
+        <div class="left-col">
+          <!-- Module 2: Linked NAV & Drawdown Chart -->
+          <section class="card chart-card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <h2 class="card-title" id="chartTitle"></h2>
+              </div>
+              <div class="tf-group" id="tfGroup"></div>
+            </div>
+            <div class="chart-subbar">
+              <div class="chart-legend" id="chartLegend"></div>
+              <div class="chart-readout num" id="chartReadout"></div>
+            </div>
+            <div class="chart-body" id="chartBody">
+              <svg class="chart-svg" id="navChartSvg" viewBox="0 0 960 192" preserveAspectRatio="none"></svg>
+              <div class="chart-tooltip" id="chartTooltip"></div>
+            </div>
+          </section>
+
+          <!-- Module 3: Holdings & Valuation Matrix -->
+          <section class="card table-card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <h2 class="card-title" id="tableTitle"></h2>
+              </div>
+              <div class="filter-pills" id="filterPills"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="holdings-table">
+                <colgroup>
+                  <col style="width: 19.5%;" />
+                  <col style="width: 12.5%;" />
+                  <col style="width: 10.5%;" />
+                  <col style="width: 13.0%;" />
+                  <col style="width: 9.5%;" />
+                  <col style="width: 12.5%;" />
+                  <col style="width: 13.5%;" />
+                  <col style="width: 9.0%;" />
+                </colgroup>
+                <thead id="holdingsThead"></thead>
+                <tbody id="holdingsTbody"></tbody>
+              </table>
+            </div>
+            <div class="table-foot" id="tableFoot"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: Exposure + Risk Alerts + Macro Calendar -->
+        <aside class="right-col">
+          <!-- 4A: Exposure Distribution -->
+          <section class="card exposure-card">
+            <div class="card-head">
+              <h2 class="card-title" id="exposureTitle"></h2>
+              <span class="kpi-tag neutral num" id="exposureTotalBadge"></span>
+            </div>
+            <div class="exp-body" id="exposureBody"></div>
+          </section>
+
+          <!-- 4B: Concentration & Risk Alerts -->
+          <section class="card risk-card">
+            <div class="card-head">
+              <h2 class="card-title" id="riskTitle"></h2>
+              <span class="kpi-tag" id="riskStatusBadge"></span>
+            </div>
+            <div class="risk-body" id="riskBody"></div>
+          </section>
+
+          <!-- 4C: 2-Week Earnings & Macro Calendar -->
+          <section class="card cal-card">
+            <div class="card-head">
+              <h2 class="card-title" id="calTitle"></h2>
+              <span class="kpi-tag cyan" id="calWindowBadge"></span>
+            </div>
+            <div class="cal-list" id="calList"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================================================================
+         1. FX RATES & SINGLE-SOURCE PORTFOLIO HOLDINGS DATA
+         ================================================================ */
+      const FX = {
+        USD: 1.0,
+        CNY: 7.24,   // 1 USD = 7.24 CNY
+        HKD: 7.78    // 1 USD = 7.78 HKD
+      };
+
+      const CATEGORY_META = {
+        us:     { color: '#38BDF8', en: 'US Equities',    zh: '美股权益' },
+        hk:     { color: '#818CF8', en: 'HK Equities',    zh: '港股权益' },
+        crypto: { color: '#F59E0B', en: 'Digital Assets', zh: '数字资产' },
+        cash:   { color: '#2DD4BF', en: 'Cash & T-Bills', zh: '现金与短债' }
+      };
+
+      const CURRENCY_META = {
+        USD: { color: '#38BDF8', en: 'US Dollar',  zh: '美元' },
+        HKD: { color: '#818CF8', en: 'HK Dollar',  zh: '港币' },
+        BTC: { color: '#F59E0B', en: 'Bitcoin',    zh: '比特币' },
+        CNY: { color: '#2DD4BF', en: 'Renminbi',   zh: '人民币' }
+      };
+
+      /* 9 cross-market holdings covering US Tech, HK Equities, BTC, US T-Bills, USD Cash, CNY MMF */
+      const RAW_HOLDINGS = [
+        {
+          ticker: 'NVDA',
+          name: { en: 'NVIDIA Corp.', zh: '英伟达' },
+          category: 'us',
+          currency: 'USD',
+          quoteCcy: 'USD',
+          qty: 1450,
+          price: 148.60,
+          prevClose: 145.10,
+          avgCost: 96.40,
+          valLabel: { en: 'PE 78%ile', zh: '市盈率 78%分位' },
+          valSub:   { en: '34.2x NTM', zh: '预测 34.2倍' },
+          valPct: 78,
+          valTone: 'amber',
+          vol30d: 38.4,
+          beta: 1.62,
+          sparkSeed: 101,
+          sparkDrift: 0.0042,
+          sparkVol: 0.022
+        },
+        {
+          ticker: 'BTC',
+          name: { en: 'Bitcoin Spot', zh: '比特币现货' },
+          category: 'crypto',
+          currency: 'BTC',
+          quoteCcy: 'USD',
+          qty: 1.86,
+          price: 98420,
+          prevClose: 95880,
+          avgCost: 64200,
+          valLabel: { en: 'Mid-Bull · 2.3x', zh: '周期中段 · 2.3x' },
+          valSub:   { en: 'MVRV 72%ile', zh: 'MVRV 72%分位' },
+          valPct: 72,
+          valTone: 'amber',
+          vol30d: 54.2,
+          beta: 1.85,
+          sparkSeed: 207,
+          sparkDrift: 0.0055,
+          sparkVol: 0.031
+        },
+        {
+          ticker: 'MSFT',
+          name: { en: 'Microsoft Corp.', zh: '微软' },
+          category: 'us',
+          currency: 'USD',
+          quoteCcy: 'USD',
+          qty: 390,
+          price: 458.20,
+          prevClose: 454.80,
+          avgCost: 382.50,
+          valLabel: { en: 'PE 62%ile', zh: '市盈率 62%分位' },
+          valSub:   { en: '30.8x NTM', zh: '预测 30.8倍' },
+          valPct: 62,
+          valTone: 'neutral',
+          vol30d: 19.6,
+          beta: 1.12,
+          sparkSeed: 313,
+          sparkDrift: 0.0018,
+          sparkVol: 0.011
+        },
+        {
+          ticker: 'SGOV',
+          name: { en: 'US 0-3M Treasury ETF', zh: '美国0-3月期国债' },
+          category: 'cash',
+          currency: 'USD',
+          quoteCcy: 'USD',
+          qty: 1620,
+          price: 100.42,
+          prevClose: 100.40,
+          avgCost: 100.28,
+          valLabel: { en: '4.45% YTM', zh: '到期收益 4.45%' },
+          valSub:   { en: '0.08Y Dur.', zh: '久期 0.08年' },
+          valPct: 18,
+          valTone: 'blue',
+          vol30d: 0.4,
+          beta: 0.0,
+          yieldPct: 4.45,
+          sparkSeed: 409,
+          sparkDrift: 0.00018,
+          sparkVol: 0.00025
+        },
+        {
+          ticker: '0700.HK',
+          name: { en: 'Tencent Holdings', zh: '腾讯控股' },
+          category: 'hk',
+          currency: 'HKD',
+          quoteCcy: 'HKD',
+          qty: 2600,
+          price: 442.00,
+          prevClose: 436.40,
+          avgCost: 348.50,
+          valLabel: { en: 'PE 24%ile', zh: '市盈率 24%分位' },
+          valSub:   { en: '15.1x NTM', zh: '预测 15.1倍' },
+          valPct: 24,
+          valTone: 'emerald',
+          vol30d: 26.8,
+          beta: 0.96,
+          sparkSeed: 521,
+          sparkDrift: 0.0024,
+          sparkVol: 0.016
+        },
+        {
+          ticker: 'GOOGL',
+          name: { en: 'Alphabet Inc.', zh: '谷歌' },
+          category: 'us',
+          currency: 'USD',
+          quoteCcy: 'USD',
+          qty: 710,
+          price: 194.50,
+          prevClose: 196.10,
+          avgCost: 158.00,
+          valLabel: { en: 'PE 41%ile', zh: '市盈率 41%分位' },
+          valSub:   { en: '20.4x NTM', zh: '预测 20.4倍' },
+          valPct: 41,
+          valTone: 'emerald',
+          vol30d: 23.1,
+          beta: 1.18,
+          sparkSeed: 617,
+          sparkDrift: 0.0014,
+          sparkVol: 0.014
+        },
+        {
+          ticker: '3690.HK',
+          name: { en: 'Meituan', zh: '美团' },
+          category: 'hk',
+          currency: 'HKD',
+          quoteCcy: 'HKD',
+          qty: 4800,
+          price: 178.40,
+          prevClose: 182.10,
+          avgCost: 191.20,
+          valLabel: { en: 'PE 31%ile', zh: '市盈率 31%分位' },
+          valSub:   { en: '18.6x NTM', zh: '预测 18.6倍' },
+          valPct: 31,
+          valTone: 'emerald',
+          vol30d: 35.9,
+          beta: 1.24,
+          sparkSeed: 733,
+          sparkDrift: -0.0028,
+          sparkVol: 0.021
+        },
+        {
+          ticker: 'USD.CASH',
+          name: { en: 'USD Cash Reserve', zh: '美元现金账户' },
+          category: 'cash',
+          currency: 'USD',
+          quoteCcy: 'USD',
+          qty: 64500,
+          price: 1.00,
+          prevClose: 1.00,
+          avgCost: 1.00,
+          valLabel: { en: '4.20% APY', zh: '活期年化 4.20%' },
+          valSub:   { en: 'T+0 Liquid', zh: 'T+0 流动性' },
+          valPct: 12,
+          valTone: 'blue',
+          vol30d: 0.0,
+          beta: 0.0,
+          yieldPct: 4.20,
+          sparkSeed: 829,
+          sparkDrift: 0.00012,
+          sparkVol: 0.00005
+        },
+        {
+          ticker: 'CNY.MMF',
+          name: { en: 'CNY Short Bond & MMF', zh: '人民币短债货基' },
+          category: 'cash',
+          currency: 'CNY',
+          quoteCcy: 'CNY',
+          qty: 440000,
+          price: 1.0320,
+          prevClose: 1.0319,
+          avgCost: 1.0110,
+          valLabel: { en: '1.95% Yield', zh: '七日年化 1.95%' },
+          valSub:   { en: 'AAA Short', zh: 'AAA 短债' },
+          valPct: 15,
+          valTone: 'blue',
+          vol30d: 0.3,
+          beta: 0.0,
+          yieldPct: 1.95,
+          sparkSeed: 941,
+          sparkDrift: 0.00009,
+          sparkVol: 0.00015
+        }
+      ];
+
+      /* Deterministic PRNG for reproducible sparklines & 18-month historical NAV series */
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function generateSparkline(h) {
+        const rand = mulberry32(h.sparkSeed);
+        const pts = [100];
+        for (let i = 1; i < 30; i++) {
+          const z = (rand() + rand() + rand() - 1.5) * 1.15;
+          const step = h.sparkDrift + z * h.sparkVol;
+          pts.push(pts[i - 1] * (1 + step));
+        }
+        return pts;
+      }
+
+      /* Compute reconciled portfolio figures from single source of truth */
+      function toUSD(amount, quoteCcy) {
+        if (quoteCcy === 'HKD') return amount / FX.HKD;
+        if (quoteCcy === 'CNY') return amount / FX.CNY;
+        return amount;
+      }
+
+      const HOLDINGS = RAW_HOLDINGS.map((h) => {
+        const mvUSD = toUSD(h.qty * h.price, h.quoteCcy);
+        const prevMvUSD = toUSD(h.qty * h.prevClose, h.quoteCcy);
+        const costUSD = toUSD(h.qty * h.avgCost, h.quoteCcy);
+        const dayPnLUSD = mvUSD - prevMvUSD;
+        const dayChgPct = prevMvUSD > 0 ? ((h.price - h.prevClose) / h.prevClose) * 100 : 0;
+        const unrealPnLUSD = mvUSD - costUSD;
+        const unrealPnLPct = costUSD > 0 ? (unrealPnLUSD / costUSD) * 100 : 0;
+        const spark = generateSparkline(h);
+        const spark30dPct = ((spark[spark.length - 1] - spark[0]) / spark[0]) * 100;
+        return {
+          ...h,
+          mvUSD,
+          costUSD,
+          dayPnLUSD,
+          dayChgPct,
+          unrealPnLUSD,
+          unrealPnLPct,
+          spark,
+          spark30dPct
+        };
+      });
+
+      const TOTAL_NAV_USD = HOLDINGS.reduce((s, h) => s + h.mvUSD, 0);
+      const TOTAL_DAY_PNL_USD = HOLDINGS.reduce((s, h) => s + h.dayPnLUSD, 0);
+      const TOTAL_PREV_NAV_USD = TOTAL_NAV_USD - TOTAL_DAY_PNL_USD;
+      const TOTAL_DAY_PCT = (TOTAL_DAY_PNL_USD / TOTAL_PREV_NAV_USD) * 100;
+
+      HOLDINGS.forEach((h) => {
+        h.weight = (h.mvUSD / TOTAL_NAV_USD) * 100;
+      });
+
+      const ADV_COUNT = HOLDINGS.filter((h) => h.dayChgPct > 0.005).length;
+      const DEC_COUNT = HOLDINGS.filter((h) => h.dayChgPct < -0.005).length;
+
+      const CASH_HOLDINGS = HOLDINGS.filter((h) => h.category === 'cash');
+      const CASH_USD = CASH_HOLDINGS.reduce((s, h) => s + h.mvUSD, 0);
+      const CASH_WEIGHT = (CASH_USD / TOTAL_NAV_USD) * 100;
+      const CASH_BLENDED_YIELD = CASH_HOLDINGS.reduce((s, h) => s + (h.yieldPct || 0) * h.mvUSD, 0) / CASH_USD;
+
+      const PORTFOLIO_BETA = HOLDINGS.reduce((s, h) => s + h.beta * (h.weight / 100), 0);
+
+      /* ================================================================
+         2. DETERMINISTIC 18-MONTH TRADING DAY NAV & BENCHMARK SERIES
+            Ending on Dec 10, 2026 with final NAV = TOTAL_NAV_USD
+         ================================================================ */
+      function buildHistoricalSeries() {
+        const endDate = new Date(2026, 11, 10); // Dec 10, 2026
+        const tradingDates = [];
+        const cur = new Date(2025, 5, 10);      // Jun 10, 2025 (~18M for ALL)
+        while (cur <= endDate) {
+          const dow = cur.getDay();
+          if (dow !== 0 && dow !== 6) {
+            tradingDates.push(new Date(cur.getTime()));
+          }
+          cur.setDate(cur.getDate() + 1);
+        }
+
+        const n = tradingDates.length;
+        const rand = mulberry32(20261210);
+        const portIdx = new Array(n);
+        const benchIdx = new Array(n);
+        portIdx[0] = 100;
+        benchIdx[0] = 100;
+
+        for (let i = 1; i < n; i++) {
+          const d = tradingDates[i];
+          const ym = d.getFullYear() * 100 + (d.getMonth() + 1);
+          const day = d.getDate();
+
+          // Calibrated institutional regimes: ~+25% YTD portfolio vs ~+17% S&P 500, ~-9.5% max DD, ~1.7-1.9 Sharpe
+          let pDrift = 0.00055;
+          let bDrift = 0.00038;
+          let pVol = 0.0092;
+          let bVol = 0.0072;
+
+          if (ym === 202508 || (ym === 202509 && day < 18)) {
+            pDrift = -0.0014; bDrift = -0.0009; pVol = 0.0108;
+          } else if (ym === 202510 || ym === 202511) {
+            pDrift = 0.0011; bDrift = 0.00075;
+          } else if (ym === 202601 || ym === 202602) {
+            pDrift = 0.00135; bDrift = 0.00085;
+          } else if (ym === 202603 && day > 10) {
+            // Spring rate/tariff correction
+            pDrift = -0.0038; bDrift = -0.0026; pVol = 0.0128;
+          } else if (ym === 202604 && day <= 17) {
+            // April trough (~9-10% max drawdown)
+            pDrift = -0.0049; bDrift = -0.0031; pVol = 0.0138;
+          } else if ((ym === 202604 && day > 17) || ym === 202605 || ym === 202606) {
+            // Post-earnings recovery
+            pDrift = 0.0022; bDrift = 0.0014;
+          } else if (ym === 202608 && day < 22) {
+            // Late-summer pullback
+            pDrift = -0.0021; bDrift = -0.0013; pVol = 0.0112;
+          } else if (ym >= 202610) {
+            // Q4 constructive climb
+            pDrift = 0.00125; bDrift = 0.0008;
+          }
+
+          // Box-Muller-like zero-mean Gaussian approximation with realistic variance
+          const zCommon = (rand() + rand() + rand() + rand() - 2.0) * 1.45;
+          const zIdio = (rand() + rand() + rand() + rand() - 2.0) * 1.45;
+
+          const bRet = bDrift + zCommon * bVol;
+          const pRet = pDrift + (zCommon * 0.80 + zIdio * 0.56) * pVol;
+
+          benchIdx[i] = benchIdx[i - 1] * (1 + bRet);
+          portIdx[i] = portIdx[i - 1] * (1 + pRet);
+        }
+
+        // Scale portfolio NAV so the final day matches exact TOTAL_NAV_USD
+        const finalScale = TOTAL_NAV_USD / portIdx[n - 1];
+
+        return tradingDates.map((d, i) => ({
+          date: d,
+          iso: formatISO(d),
+          navUSD: portIdx[i] * finalScale,
+          portIdx: portIdx[i],
+          benchIdx: benchIdx[i]
+        }));
+      }
+
+      function formatISO(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${dd}`;
+      }
+
+      const FULL_SERIES = buildHistoricalSeries();
+
+      function sliceSeries(tf) {
+        const end = FULL_SERIES[FULL_SERIES.length - 1].date;
+        let startIdx = 0;
+        if (tf === '1M') {
+          startIdx = Math.max(0, FULL_SERIES.length - 22);
+        } else if (tf === '3M') {
+          startIdx = Math.max(0, FULL_SERIES.length - 65);
+        } else if (tf === 'YTD') {
+          startIdx = FULL_SERIES.findIndex((p) => p.date.getFullYear() === 2026);
+          if (startIdx > 0) startIdx -= 1; // rebase from prior year-end close
+        } else if (tf === '1Y') {
+          const cutoff = new Date(end.getFullYear() - 1, end.getMonth(), end.getDate());
+          startIdx = FULL_SERIES.findIndex((p) => p.date >= cutoff);
+        } else {
+          startIdx = 0;
+        }
+        if (startIdx < 0) startIdx = 0;
+
+        const slice = FULL_SERIES.slice(startIdx);
+        const p0 = slice[0].portIdx;
+        const b0 = slice[0].benchIdx;
+        let peak = slice[0].portIdx;
+
+        return slice.map((pt) => {
+          if (pt.portIdx > peak) peak = pt.portIdx;
+          const portRet = ((pt.portIdx / p0) - 1) * 100;
+          const benchRet = ((pt.benchIdx / b0) - 1) * 100;
+          const dd = ((pt.portIdx / peak) - 1) * 100;
+          return {
+            ...pt,
+            portRet,
+            benchRet,
+            alpha: portRet - benchRet,
+            dd
+          };
+        });
+      }
+
+      /* Compute exact KPI metrics from YTD and 1Y series so cards & charts match 100% */
+      const YTD_SERIES = sliceSeries('YTD');
+      const ONE_Y_SERIES = sliceSeries('1Y');
+
+      const YTD_PORT_RET = YTD_SERIES[YTD_SERIES.length - 1].portRet;
+      const YTD_BENCH_RET = YTD_SERIES[YTD_SERIES.length - 1].benchRet;
+      const YTD_ALPHA = YTD_PORT_RET - YTD_BENCH_RET;
+
+      let MAX_DD_1Y = 0;
+      let MAX_DD_1Y_DATE = ONE_Y_SERIES[0].date;
+      ONE_Y_SERIES.forEach((p) => {
+        if (p.dd < MAX_DD_1Y) {
+          MAX_DD_1Y = p.dd;
+          MAX_DD_1Y_DATE = p.date;
+        }
+      });
+
+      const DAILY_RETS_1Y = [];
+      for (let i = 1; i < ONE_Y_SERIES.length; i++) {
+        DAILY_RETS_1Y.push((ONE_Y_SERIES[i].portIdx / ONE_Y_SERIES[i - 1].portIdx) - 1);
+      }
+      const MEAN_DAILY = DAILY_RETS_1Y.reduce((s, r) => s + r, 0) / DAILY_RETS_1Y.length;
+      const VAR_DAILY = DAILY_RETS_1Y.reduce((s, r) => s + Math.pow(r - MEAN_DAILY, 2), 0) / (DAILY_RETS_1Y.length - 1);
+      const ANN_RET_1Y = ONE_Y_SERIES[ONE_Y_SERIES.length - 1].portRet / 100;
+      const ANN_VOL_1Y = Math.sqrt(VAR_DAILY) * Math.sqrt(252);
+      const RF_RATE = 0.044;
+      const SHARPE_1Y = (ANN_RET_1Y - RF_RATE) / ANN_VOL_1Y;
+
+      /* ================================================================
+         3. TWO-WEEK MACRO & EARNINGS CALENDAR (Dec 11 – Dec 24, 2026)
+         ================================================================ */
+      const CALENDAR_EVENTS = [
+        {
+          dateEn: 'Dec 11', dateZh: '12/11',
+          type: 'macro',
+          typeEn: 'MACRO', typeZh: '宏观',
+          titleEn: 'US Nov CPI Inflation Report',
+          titleZh: '美国 11 月 CPI 通胀数据公布',
+          impactType: 'high',
+          impactEn: 'High', impactZh: '高影响'
+        },
+        {
+          dateEn: 'Dec 12', dateZh: '12/12',
+          type: 'earn',
+          typeEn: 'EARN', typeZh: '财报',
+          titleEn: 'Broadcom (AVGO) Q4 · AI Semis',
+          titleZh: '博通 (AVGO) Q4 财报 · AI算力',
+          impactType: 'ticker',
+          impactEn: 'NVDA', impactZh: 'NVDA'
+        },
+        {
+          dateEn: 'Dec 16', dateZh: '12/16',
+          type: 'rate',
+          typeEn: 'RATE', typeZh: '利率',
+          titleEn: 'FOMC Rate Decision & Dot Plot',
+          titleZh: '美联储利率决议与点阵图',
+          impactType: 'high',
+          impactEn: 'High', impactZh: '高影响'
+        },
+        {
+          dateEn: 'Dec 18', dateZh: '12/18',
+          type: 'earn',
+          typeEn: 'EARN', typeZh: '财报',
+          titleEn: 'Micron (MU) Q1 · HBM Demand',
+          titleZh: '美光 (MU) Q1 财报 · 存储周期',
+          impactType: 'ticker',
+          impactEn: 'NVDA', impactZh: 'NVDA'
+        },
+        {
+          dateEn: 'Dec 19', dateZh: '12/19',
+          type: 'rate',
+          typeEn: 'RATE', typeZh: '利率',
+          titleEn: 'Bank of Japan Policy Rate',
+          titleZh: '日本央行货币政策利率决议',
+          impactType: 'std',
+          impactEn: 'FX / Carry', impactZh: '汇率波动'
+        },
+        {
+          dateEn: 'Dec 22', dateZh: '12/22',
+          type: 'macro',
+          typeEn: 'MACRO', typeZh: '宏观',
+          titleEn: 'US Nov Core PCE Price Index',
+          titleZh: '美国 11 月核心 PCE 物价指数',
+          impactType: 'high',
+          impactEn: 'High', impactZh: '高影响'
+        }
+      ];
+
+      /* ================================================================
+         4. FULL BILINGUAL DICTIONARY (100% EN / ZH PARITY)
+         ================================================================ */
+      const I18N = {
+        en: {
+          pageTitle: 'Meridian — Multi-Asset Portfolio & Valuation Terminal',
+          subtitle: 'MULTI-ASSET PORTFOLIO DESK',
+          asOf: 'As of Dec 10, 2026 · Close',
+          fxChip: 'USD/CNY 7.240 · USD/HKD 7.780',
+          ccyUsd: 'USD $',
+          ccyCny: 'CNY ¥',
+
+          kpiNav: 'Total Net Asset Value',
+          kpiNavBadge: (c) => c,
+          kpiAltCcy: (c) => c,
+          kpiPositions: (n) => `${n} Positions`,
+          kpiDayPnl: 'Day P&L',
+          kpiAdvDec: (a, d) => `${a} Adv · ${d} Dec`,
+          kpiYtd: 'YTD Cumulative Return',
+          kpiVsBench: (v) => `vs S&P 500 ${v}`,
+          kpiAlphaTag: (v) => `Alpha ${v}`,
+          kpiCash: 'Cash & Short T-Bills',
+          kpiYield: (v) => `${v}% Avg Yield`,
+          kpiDryPowder: 'Dry Powder',
+          kpiMaxDd: '1Y Max Drawdown',
+          kpiSharpe: '1Y Sharpe Ratio',
+          kpiTrough: (d) => `Trough ${d}`,
+          kpiRf: 'Rf 4.4% · Ann.',
+
+          chartTitle: 'NAV & Drawdown Analysis',
+          legendPort: 'Portfolio',
+          legendBench: 'S&P 500',
+          legendDd: 'Drawdown',
+          ddAxisLabel: 'Underwater Drawdown',
+          maxDdMarker: (v, d) => `Max DD ${v} (${d})`,
+          roPort: 'Port',
+          roBench: 'S&P 500',
+          roAlpha: 'Excess',
+          roDd: 'DD',
+          ttNav: 'Portfolio NAV',
+          ttPort: 'Portfolio Return',
+          ttBench: 'S&P 500 Return',
+          ttAlpha: 'Excess Return',
+          ttDd: 'Drawdown',
+          tfLabels: { '1M': '1M', '3M': '3M', 'YTD': 'YTD', '1Y': '1Y', 'ALL': 'ALL' },
+
+          tableTitle: 'Holdings & Valuation Matrix',
+          filterAll: (n) => `All (${n})`,
+          cols: {
+            asset: 'Asset',
+            category: 'Category',
+            weight: 'Weight',
+            priceCost: 'Price / Cost',
+            dayChg: 'Day Chg',
+            unrealPnl: 'Unrealized P&L',
+            valuation: 'Valuation / Cycle',
+            spark: '30D Trend'
+          },
+          costPrefix: 'Cost',
+          footShowing: (vis, tot) => `Showing ${vis} of ${tot} positions`,
+          footSubWeight: 'Filtered Weight',
+          footSubPnl: 'Filtered Unrealized P&L',
+
+          exposureTitle: 'Asset & Currency Exposure',
+          assetClassLabel: 'Asset Class',
+          currencyLabel: 'Currency Exposure',
+          fourMarkets: '4 Asset Classes',
+          fourCcys: '4 Currencies',
+
+          riskTitle: 'Concentration & Risk',
+          riskWatch: 'Elevated Watch',
+          top3Title: 'Top-3 Holdings Concentration',
+          top3Thresh: '40% Guideline',
+          volAlertTitle: 'Single-Asset Volatility Alert',
+          volAlertBody: (btcW, nvdaW) =>
+            `BTC (${btcW}% wt, 54.2% 30D vol) and NVDA (${nvdaW}% wt, 38.4% vol) contribute ~58% of total portfolio variance.`,
+          betaLabel: 'Portfolio Beta',
+          nonUsdLabel: 'Non-USD Exposure',
+
+          calTitle: 'Macro Rates & Earnings',
+          calWindow: 'Next 2 Weeks'
+        },
+        zh: {
+          pageTitle: 'Meridian — 跨市场多资产持仓与估值复盘终端',
+          subtitle: '跨市场多资产持仓复盘终端',
+          asOf: '截至 2026-12-10 · 收盘口径',
+          fxChip: '美元/人民币 7.240 · 美元/港币 7.780',
+          ccyUsd: '美元 $',
+          ccyCny: '人民币 ¥',
+
+          kpiNav: '组合总净值',
+          kpiNavBadge: (c) => (c === 'USD' ? '美元计价' : '人民币计价'),
+          kpiAltCcy: (c) => (c === 'USD' ? '美元' : '人民币'),
+          kpiPositions: (n) => `共 ${n} 笔持仓`,
+          kpiDayPnl: '当日盈亏',
+          kpiAdvDec: (a, d) => `${a} 涨 · ${d} 跌`,
+          kpiYtd: '年内累计收益率',
+          kpiVsBench: (v) => `同期标普 500 ${v}`,
+          kpiAlphaTag: (v) => `超额 ${v}`,
+          kpiCash: '现金及短债占比',
+          kpiYield: (v) => `加权收益 ${v}%`,
+          kpiDryPowder: '防御仓位',
+          kpiMaxDd: '近1年最大回撤',
+          kpiSharpe: '近1年夏普比率',
+          kpiTrough: (d) => `谷值 ${d}`,
+          kpiRf: '无风险 4.4%',
+
+          chartTitle: '净值与回撤联动分析',
+          legendPort: '组合净值',
+          legendBench: '标普 500',
+          legendDd: '水下回撤',
+          ddAxisLabel: '水下回撤幅度',
+          maxDdMarker: (v, d) => `最大回撤 ${v} (${d})`,
+          roPort: '组合',
+          roBench: '标普500',
+          roAlpha: '超额',
+          roDd: '回撤',
+          ttNav: '组合净值',
+          ttPort: '组合收益率',
+          ttBench: '标普 500 收益',
+          ttAlpha: '相对超额收益',
+          ttDd: '动态回撤',
+          tfLabels: { '1M': '近1月', '3M': '近3月', 'YTD': '今年', '1Y': '近1年', 'ALL': '全部' },
+
+          tableTitle: '持仓与估值矩阵',
+          filterAll: (n) => `全部 (${n})`,
+          cols: {
+            asset: '资产标的',
+            category: '资产类别',
+            weight: '仓位占比',
+            priceCost: '现价 / 成本',
+            dayChg: '当日涨跌',
+            unrealPnl: '累计浮盈亏',
+            valuation: '估值 / 周期水位',
+            spark: '近30日走势'
+          },
+          costPrefix: '成本',
+          footShowing: (vis, tot) => `当前显示 ${vis} / ${tot} 笔持仓`,
+          footSubWeight: '筛选仓位合计',
+          footSubPnl: '筛选累计浮盈亏',
+
+          exposureTitle: '资产与币种敞口分布',
+          assetClassLabel: '资产类别结构',
+          currencyLabel: '币种暴露结构',
+          fourMarkets: '4 类资产',
+          fourCcys: '4 种计价币种',
+
+          riskTitle: '集中度与风险提示',
+          riskWatch: '偏高关注',
+          top3Title: '前三大重仓占比',
+          top3Thresh: '40% 警戒线',
+          volAlertTitle: '单一资产波动提示',
+          volAlertBody: (btcW, nvdaW) =>
+            `BTC（占比 ${btcW}%，30日波动率 54.2%）与 NVDA（占比 ${nvdaW}%，波动率 38.4%）合计贡献约 58% 的组合风险方差。`,
+          betaLabel: '组合贝塔系数',
+          nonUsdLabel: '非美元敞口',
+
+          calTitle: '未来两周宏观与财报',
+          calWindow: '未来 14 天'
+        }
+      };
+
+      /* ================================================================
+         5. APPLICATION STATE & URL QUERY INITIALIZATION
+         ================================================================ */
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialLang = urlParams.get('lang') === 'zh' ? 'zh' : 'en';
+      const initialCcy = urlParams.get('ccy') && urlParams.get('ccy').toUpperCase() === 'CNY' ? 'CNY' : 'USD';
+
+      const state = {
+        lang: initialLang,
+        ccy: initialCcy,
+        timeframe: '1Y',
+        filter: 'all',
+        sortKey: 'weight',
+        sortDir: 'desc',
+        hoverIdx: null
+      };
+
+      /* ================================================================
+         6. FORMATTING HELPERS
+         ================================================================ */
+      function fmtMoney(usdAmount, ccy, opts = {}) {
+        const val = ccy === 'CNY' ? usdAmount * FX.CNY : usdAmount;
+        const sym = ccy === 'CNY' ? '¥' : '$';
+        const sign = opts.signed ? (val > 0 ? '+' : val < 0 ? '-' : '') : (val < 0 ? '-' : '');
+        const abs = Math.abs(val);
+
+        if (opts.compact) {
+          if (abs >= 1e6) return `${sign}${sym}${(abs / 1e6).toFixed(2)}M`;
+          if (abs >= 1e4) return `${sign}${sym}${(abs / 1e3).toFixed(1)}k`;
+          return `${sign}${sym}${Math.round(abs).toLocaleString('en-US')}`;
+        }
+
+        const decimals = opts.decimals !== undefined ? opts.decimals : 0;
+        return `${sign}${sym}${abs.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        })}`;
+      }
+
+      function fmtQuotePrice(val, quoteCcy) {
+        const sym = quoteCcy === 'HKD' ? 'HK$' : quoteCcy === 'CNY' ? '¥' : '$';
+        if (val >= 10000) return `${sym}${Math.round(val).toLocaleString('en-US')}`;
+        if (val < 2) return `${sym}${val.toFixed(4).replace(/0$/, '')}`;
+        return `${sym}${val.toFixed(2)}`;
+      }
+
+      function fmtPct(v, decimals = 2, signed = true) {
+        const sign = signed ? (v > 0 ? '+' : v < 0 ? '-' : '') : (v < 0 ? '-' : '');
+        return `${sign}${Math.abs(v).toFixed(decimals)}%`;
+      }
+
+      const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      function fmtShortDate(d, lang) {
+        if (lang === 'zh') return `${d.getMonth() + 1}月${d.getDate()}日`;
+        return `${EN_MONTHS[d.getMonth()]} ${d.getDate()}`;
+      }
+
+      function fmtFullDate(d, lang) {
+        if (lang === 'zh') return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+        return `${EN_MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+      }
+
+      function fmtAxisDate(d, lang, tf) {
+        if (tf === '1M' || tf === '3M') {
+          return lang === 'zh' ? `${d.getMonth() + 1}/${d.getDate()}` : `${EN_MONTHS[d.getMonth()]} ${d.getDate()}`;
+        }
+        const yy = String(d.getFullYear()).slice(2);
+        return lang === 'zh' ? `${yy}年${d.getMonth() + 1}月` : `${EN_MONTHS[d.getMonth()]} '${yy}`;
+      }
+
+      /* ================================================================
+         7. RENDERING FUNCTIONS
+         ================================================================ */
+      function renderTopbar() {
+        const t = I18N[state.lang];
+        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+        document.title = t.pageTitle;
+        document.getElementById('brandSubtitle').textContent = t.subtitle;
+        document.getElementById('asOfText').textContent = t.asOf;
+        document.getElementById('fxRateChip').textContent = t.fxChip;
+
+        const usdBtn = document.getElementById('ccyUsdBtn');
+        const cnyBtn = document.getElementById('ccyCnyBtn');
+        usdBtn.textContent = t.ccyUsd;
+        cnyBtn.textContent = t.ccyCny;
+        usdBtn.classList.toggle('active', state.ccy === 'USD');
+        cnyBtn.classList.toggle('active', state.ccy === 'CNY');
+
+        document.getElementById('langEnBtn').classList.toggle('active', state.lang === 'en');
+        document.getElementById('langZhBtn').classList.toggle('active', state.lang === 'zh');
+      }
+
+      function renderKPIs() {
+        const t = I18N[state.lang];
+        const altCcy = state.ccy === 'USD' ? 'CNY' : 'USD';
+        const navPrimary = fmtMoney(TOTAL_NAV_USD, state.ccy);
+        const navAlt = fmtMoney(TOTAL_NAV_USD, altCcy);
+
+        const dayPnlText = fmtMoney(TOTAL_DAY_PNL_USD, state.ccy, { signed: true });
+        const dayClass = TOTAL_DAY_PNL_USD >= 0 ? 'pos' : 'neg';
+        const ytdClass = YTD_PORT_RET >= 0 ? 'pos' : 'neg';
+        const alphaClass = YTD_ALPHA >= 0 ? 'pos' : 'neg';
+
+        const cashAmt = fmtMoney(CASH_USD, state.ccy);
+        const troughStr = fmtShortDate(MAX_DD_1Y_DATE, state.lang);
+
+        document.getElementById('kpiGrid').innerHTML = `
+          <!-- Card 1: Total NAV -->
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${t.kpiNav}</span>
+              <span class="kpi-tag cyan">${t.kpiNavBadge(state.ccy)}</span>
+            </div>
+            <div class="kpi-main">
+              <span class="kpi-value num">${navPrimary}</span>
+            </div>
+            <div class="kpi-sub">
+              <span class="num">≈ ${navAlt} ${t.kpiAltCcy(altCcy)}</span>
+              <span>${t.kpiPositions(HOLDINGS.length)}</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Day P&L -->
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${t.kpiDayPnl}</span>
+              <span class="kpi-tag ${dayClass} num">${fmtPct(TOTAL_DAY_PCT)}</span>
+            </div>
+            <div class="kpi-main">
+              <span class="kpi-value num ${dayClass}">${dayPnlText}</span>
+            </div>
+            <div class="kpi-sub">
+              <span>${t.kpiAdvDec(ADV_COUNT, DEC_COUNT)}</span>
+              <span class="num">${fmtMoney(TOTAL_DAY_PNL_USD, altCcy, { signed: true, compact: true })}</span>
+            </div>
+          </div>
+
+          <!-- Card 3: YTD Cumulative Return vs S&P 500 -->
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${t.kpiYtd}</span>
+              <span class="kpi-tag ${alphaClass} num">${t.kpiAlphaTag(fmtPct(YTD_ALPHA))}</span>
+            </div>
+            <div class="kpi-main">
+              <span class="kpi-value num ${ytdClass}">${fmtPct(YTD_PORT_RET)}</span>
+            </div>
+            <div class="kpi-sub">
+              <span class="num">${t.kpiVsBench(fmtPct(YTD_BENCH_RET))}</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Cash & Short-Term T-Bills -->
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${t.kpiCash}</span>
+              <span class="kpi-tag neutral">${t.kpiDryPowder}</span>
+            </div>
+            <div class="kpi-main">
+              <span class="kpi-value num">${CASH_WEIGHT.toFixed(1)}%</span>
+            </div>
+            <div class="kpi-sub">
+              <span class="num">${cashAmt}</span>
+              <span class="num">${t.kpiYield(CASH_BLENDED_YIELD.toFixed(2))}</span>
+            </div>
+          </div>
+
+          <!-- Card 5: 1Y Max Drawdown & Sharpe Ratio -->
+          <div class="card kpi-card">
+            <div class="kpi-split">
+              <div class="kpi-split-col">
+                <span class="kpi-label">${t.kpiMaxDd}</span>
+                <span class="kpi-value num neg" style="font-size:19px;">${fmtPct(MAX_DD_1Y)}</span>
+                <span class="kpi-sub">${t.kpiTrough(troughStr)}</span>
+              </div>
+              <div class="kpi-split-divider"></div>
+              <div class="kpi-split-col">
+                <span class="kpi-label">${t.kpiSharpe}</span>
+                <span class="kpi-value num" style="font-size:19px;color:var(--accent-cyan);">${SHARPE_1Y.toFixed(2)}</span>
+                <span class="kpi-sub num">${t.kpiRf}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ================================================================
+         8. LINKED NAV & UNDERWATER DRAWDOWN SVG CHART
+         ================================================================ */
+      let currentChartSeries = [];
+
+      function renderChartHeader() {
+        const t = I18N[state.lang];
+        document.getElementById('chartTitle').textContent = t.chartTitle;
+        document.getElementById('chartLegend').innerHTML = `
+          <span class="legend-item"><span class="legend-line port"></span>${t.legendPort}</span>
+          <span class="legend-item"><span class="legend-line bench"></span>${t.legendBench}</span>
+          <span class="legend-item"><span class="legend-box dd"></span>${t.legendDd}</span>
+        `;
+
+        const tfs = ['1M', '3M', 'YTD', '1Y', 'ALL'];
+        document.getElementById('tfGroup').innerHTML = tfs.map((tf) => `
+          <button type="button" class="tf-btn ${state.timeframe === tf ? 'active' : ''}" data-tf="${tf}">
+            ${t.tfLabels[tf]}
+          </button>
+        `).join('');
+      }
+
+      function updateChartReadout(pt) {
+        const t = I18N[state.lang];
+        const alphaCls = pt.alpha >= 0 ? 'pos' : 'neg';
+        const portCls = pt.portRet >= 0 ? 'pos' : 'neg';
+        document.getElementById('chartReadout').innerHTML = `
+          <span style="color:var(--text-primary);font-weight:600;">${fmtShortDate(pt.date, state.lang)}</span>
+          <span class="ro-sep">|</span>
+          <span>${t.roPort} <strong class="${portCls}">${fmtPct(pt.portRet, 1)}</strong></span>
+          <span>${t.roBench} <strong style="color:var(--accent-gold);">${fmtPct(pt.benchRet, 1)}</strong></span>
+          <span>${t.roAlpha} <strong class="${alphaCls}">${fmtPct(pt.alpha, 1)}</strong></span>
+          <span>${t.roDd} <strong class="neg">${fmtPct(pt.dd, 1, false)}</strong></span>
+        `;
+      }
+
+      function renderChart() {
+        renderChartHeader();
+        const t = I18N[state.lang];
+        const data = sliceSeries(state.timeframe);
+        currentChartSeries = data;
+        const n = data.length;
+        const svg = document.getElementById('navChartSvg');
+
+        const W = 960;
+        const H = 192;
+        const padL = 8;
+        const padR = 56;
+        const plotW = W - padL - padR;
+
+        // Upper NAV Pane
+        const navTop = 10;
+        const navBot = 112;
+        const navH = navBot - navTop;
+
+        // Lower Underwater Drawdown Pane (dedicated band above 0% baseline for label)
+        const ddLabelY = 126;
+        const ddTop = 132;
+        const ddBot = 172;
+        const ddH = ddBot - ddTop;
+
+        const allVals = [];
+        data.forEach((p) => { allVals.push(p.portRet, p.benchRet); });
+        let yMin = Math.min(0, ...allVals);
+        let yMax = Math.max(0, ...allVals);
+        const ySpan = Math.max(4, yMax - yMin);
+        yMin -= ySpan * 0.14;
+        yMax += ySpan * 0.14;
+
+        let minDd = Math.min(-2, ...data.map((p) => p.dd));
+        const ddFloor = Math.floor(minDd / 3) * 3 - 2; // clean lower bound
+
+        const xOf = (i) => padL + (i / Math.max(1, n - 1)) * plotW;
+        const yNav = (v) => navTop + ((yMax - v) / (yMax - yMin)) * navH;
+        const yDd = (v) => ddTop + (v / ddFloor) * ddH; // v<=0, ddFloor<0 => ratio in [0..1]
+
+        // Build paths
+        const portPts = data.map((p, i) => `${xOf(i).toFixed(1)},${yNav(p.portRet).toFixed(1)}`);
+        const benchPts = data.map((p, i) => `${xOf(i).toFixed(1)},${yNav(p.benchRet).toFixed(1)}`);
+        const ddPts = data.map((p, i) => `${xOf(i).toFixed(1)},${yDd(p.dd).toFixed(1)}`);
+
+        const portPath = `M ${portPts.join(' L ')}`;
+        const benchPath = `M ${benchPts.join(' L ')}`;
+        const portArea = `${portPath} L ${xOf(n - 1).toFixed(1)},${navBot} L ${xOf(0).toFixed(1)},${navBot} Z`;
+        const ddLine = `M ${ddPts.join(' L ')}`;
+        const ddArea = `M ${xOf(0).toFixed(1)},${ddTop} L ${ddPts.join(' L ')} L ${xOf(n - 1).toFixed(1)},${ddTop} Z`;
+
+        // Endpoint callout pills (with collision prevention)
+        const last = data[n - 1];
+        let pyEnd = yNav(last.portRet);
+        let byEnd = yNav(last.benchRet);
+        if (Math.abs(pyEnd - byEnd) < 16) {
+          if (pyEnd <= byEnd) { pyEnd -= 8; byEnd += 8; }
+          else { pyEnd += 8; byEnd -= 8; }
+        }
+        pyEnd = Math.max(navTop + 8, Math.min(navBot - 8, pyEnd));
+        byEnd = Math.max(navTop + 8, Math.min(navBot - 8, byEnd));
+
+        // Nice Y ticks for NAV pane (4 gridlines), hiding tick text if it collides with endpoint pills
+        const tickCount = 4;
+        const navGridLines = [];
+        for (let k = 0; k < tickCount; k++) {
+          const v = yMin + (k / (tickCount - 1)) * (yMax - yMin);
+          const y = yNav(v);
+          const collidesPill = Math.abs(y - pyEnd) < 13 || Math.abs(y - byEnd) < 13;
+          navGridLines.push(`
+            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"
+                  stroke="#1E2634" stroke-width="1" stroke-dasharray="3 3" />
+            ${collidesPill ? '' : `
+              <text x="${W - padR + 7}" y="${(y + 3.5).toFixed(1)}" fill="#64748B"
+                    font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">
+                ${v >= 0 ? '+' : ''}${v.toFixed(0)}%
+              </text>
+            `}
+          `);
+        }
+
+        // Zero baseline in NAV pane
+        const zeroY = yNav(0);
+        const zeroLineHtml = (zeroY >= navTop && zeroY <= navBot)
+          ? `<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}"
+                   stroke="#334155" stroke-width="1" />`
+          : '';
+
+        // Deepest drawdown point inside visible window
+        let ddMinIdx = 0;
+        for (let i = 1; i < n; i++) {
+          if (data[i].dd < data[ddMinIdx].dd) ddMinIdx = i;
+        }
+        const ddMinPt = data[ddMinIdx];
+        const ddMinX = xOf(ddMinIdx);
+        const ddMinY = yDd(ddMinPt.dd);
+        const ddMarkerAnchor = ddMinX > W * 0.65 ? 'end' : 'start';
+        const ddMarkerOffset = ddMarkerAnchor === 'end' ? -8 : 8;
+
+        // X-axis date ticks (6 evenly spaced)
+        const xTicks = [];
+        const xCount = 6;
+        for (let k = 0; k < xCount; k++) {
+          const idx = Math.round((k / (xCount - 1)) * (n - 1));
+          const x = xOf(idx);
+          const anchor = k === 0 ? 'start' : k === xCount - 1 ? 'end' : 'middle';
+          xTicks.push(`
+            <text x="${x.toFixed(1)}" y="${H - 4}" text-anchor="${anchor}" fill="#64748B"
+                  font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">
+              ${fmtAxisDate(data[idx].date, state.lang, state.timeframe)}
+            </text>
+          `);
+        }
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="portGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.00" />
+            </linearGradient>
+            <linearGradient id="ddGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.34" />
+            </linearGradient>
+          </defs>
+
+          <!-- NAV Gridlines -->
+          ${navGridLines.join('')}
+          ${zeroLineHtml}
+
+          <!-- NAV Area & Lines -->
+          <path d="${portArea}" fill="url(#portGrad)" />
+          <path d="${benchPath}" fill="none" stroke="#D4A853" stroke-width="1.5" stroke-dasharray="4 3" stroke-opacity="0.88" />
+          <path d="${portPath}" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linejoin="round" />
+
+          <!-- Endpoint Dots & Opaque Pills -->
+          <circle cx="${xOf(n - 1).toFixed(1)}" cy="${yNav(last.benchRet).toFixed(1)}" r="2.8" fill="#D4A853" />
+          <circle cx="${xOf(n - 1).toFixed(1)}" cy="${yNav(last.portRet).toFixed(1)}" r="3.4" fill="#38BDF8" stroke="#090C11" stroke-width="1.4" />
+
+          <g>
+            <rect x="${W - padR + 4}" y="${(pyEnd - 7.5).toFixed(1)}" width="50" height="15" rx="3" fill="#0F2737" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="0.9" />
+            <text x="${W - padR + 29}" y="${(pyEnd + 3).toFixed(1)}" text-anchor="middle" fill="#7DD3FC"
+                  font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700">
+              ${fmtPct(last.portRet, 1)}
+            </text>
+          </g>
+          <g>
+            <rect x="${W - padR + 4}" y="${(byEnd - 7.5).toFixed(1)}" width="50" height="15" rx="3" fill="#2A2313" stroke="#D4A853" stroke-opacity="0.55" stroke-width="0.9" />
+            <text x="${W - padR + 29}" y="${(byEnd + 3).toFixed(1)}" text-anchor="middle" fill="#E5C07B"
+                  font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">
+              ${fmtPct(last.benchRet, 1)}
+            </text>
+          </g>
+
+          <!-- Divider & Clean Drawdown Section Label -->
+          <line x1="${padL}" y1="117" x2="${W - padR}" y2="117" stroke="#1E2634" stroke-width="1" />
+          <text x="${padL + 1}" y="${ddLabelY}" fill="#64748B" font-size="9.5" font-weight="600">${t.ddAxisLabel}</text>
+
+          <!-- Drawdown Pane Grid -->
+          <line x1="${padL}" y1="${ddTop}" x2="${W - padR}" y2="${ddTop}" stroke="#273244" stroke-width="1" />
+          <line x1="${padL}" y1="${ddBot}" x2="${W - padR}" y2="${ddBot}" stroke="#1E2634" stroke-width="1" stroke-dasharray="3 3" />
+          <text x="${W - padR + 7}" y="${ddTop + 3.5}" fill="#64748B" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">0%</text>
+          <text x="${W - padR + 7}" y="${ddBot + 3}" fill="#64748B" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">${ddFloor}%</text>
+
+          <!-- Underwater Drawdown Area & Line -->
+          <path d="${ddArea}" fill="url(#ddGrad)" />
+          <path d="${ddLine}" fill="none" stroke="#F43F5E" stroke-width="1.35" stroke-linejoin="round" />
+
+          <!-- Max Drawdown Trough Annotation with dark text halo -->
+          ${ddMinPt.dd < -0.5 ? `
+            <circle cx="${ddMinX.toFixed(1)}" cy="${ddMinY.toFixed(1)}" r="3" fill="#F43F5E" stroke="#090C11" stroke-width="1.2" />
+            <text x="${(ddMinX + ddMarkerOffset).toFixed(1)}" y="${Math.min(ddBot - 1, ddMinY + 3.5).toFixed(1)}"
+                  text-anchor="${ddMarkerAnchor}" fill="#FDA4AF"
+                  stroke="#11161F" stroke-width="3" paint-order="stroke"
+                  font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">
+              ${t.maxDdMarker(fmtPct(ddMinPt.dd, 1, false), fmtShortDate(ddMinPt.date, state.lang))}
+            </text>
+          ` : ''}
+
+          <!-- Shared X-Axis Dates -->
+          ${xTicks.join('')}
+
+          <!-- Dynamic Hover Crosshair Group -->
+          <g id="hoverGroup" style="display:none;">
+            <line id="hoverLine" x1="0" y1="${navTop}" x2="0" y2="${ddBot}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7" />
+            <circle id="hoverDotPort" cx="0" cy="0" r="4.2" fill="#090C11" stroke="#38BDF8" stroke-width="2" />
+            <circle id="hoverDotBench" cx="0" cy="0" r="3.6" fill="#090C11" stroke="#D4A853" stroke-width="1.8" />
+            <circle id="hoverDotDd" cx="0" cy="0" r="3.6" fill="#090C11" stroke="#F43F5E" stroke-width="1.8" />
+          </g>
+
+          <!-- Pointer Capture Layer -->
+          <rect id="chartHitArea" x="${padL}" y="${navTop}" width="${plotW}" height="${ddBot - navTop}" fill="transparent" style="cursor:crosshair;" />
+        `;
+
+        // Store coordinate helpers on svg element for live hover
+        svg._chartMeta = { padL, plotW, n, xOf, yNav, yDd, W };
+
+        // Default readout shows latest point
+        updateChartReadout(data[n - 1]);
+        bindChartHover();
+      }
+
+      function bindChartHover() {
+        const svg = document.getElementById('navChartSvg');
+        const hit = document.getElementById('chartHitArea');
+        const hoverGroup = document.getElementById('hoverGroup');
+        const hoverLine = document.getElementById('hoverLine');
+        const dotP = document.getElementById('hoverDotPort');
+        const dotB = document.getElementById('hoverDotBench');
+        const dotD = document.getElementById('hoverDotDd');
+        const tooltip = document.getElementById('chartTooltip');
+        const chartBody = document.getElementById('chartBody');
+
+        if (!hit || !svg._chartMeta) return;
+
+        hit.onmousemove = (e) => {
+          const rect = svg.getBoundingClientRect();
+          const { padL, plotW, n, xOf, yNav, yDd, W } = svg._chartMeta;
+          const svgX = ((e.clientX - rect.left) / rect.width) * W;
+          const ratio = Math.max(0, Math.min(1, (svgX - padL) / plotW));
+          const idx = Math.round(ratio * (n - 1));
+          const pt = currentChartSeries[idx];
+          if (!pt) return;
+
+          const cx = xOf(idx);
+          hoverGroup.style.display = 'block';
+          hoverLine.setAttribute('x1', cx.toFixed(1));
+          hoverLine.setAttribute('x2', cx.toFixed(1));
+          dotP.setAttribute('cx', cx.toFixed(1));
+          dotP.setAttribute('cy', yNav(pt.portRet).toFixed(1));
+          dotB.setAttribute('cx', cx.toFixed(1));
+          dotB.setAttribute('cy', yNav(pt.benchRet).toFixed(1));
+          dotD.setAttribute('cx', cx.toFixed(1));
+          dotD.setAttribute('cy', yDd(pt.dd).toFixed(1));
+
+          updateChartReadout(pt);
+
+          const t = I18N[state.lang];
+          const pCls = pt.portRet >= 0 ? 'pos' : 'neg';
+          const aCls = pt.alpha >= 0 ? 'pos' : 'neg';
+          tooltip.innerHTML = `
+            <div class="tt-date">${fmtFullDate(pt.date, state.lang)}</div>
+            <div class="tt-row">
+              <span class="tt-lbl"><span class="tt-dot" style="background:var(--text-primary);"></span>${t.ttNav}</span>
+              <span class="num" style="font-weight:700;">${fmtMoney(pt.navUSD, state.ccy)}</span>
+            </div>
+            <div class="tt-row">
+              <span class="tt-lbl"><span class="tt-dot" style="background:var(--accent-cyan);"></span>${t.ttPort}</span>
+              <span class="num ${pCls}" style="font-weight:600;">${fmtPct(pt.portRet)}</span>
+            </div>
+            <div class="tt-row">
+              <span class="tt-lbl"><span class="tt-dot" style="background:var(--accent-gold);"></span>${t.ttBench}</span>
+              <span class="num" style="color:var(--accent-gold);font-weight:600;">${fmtPct(pt.benchRet)}</span>
+            </div>
+            <div class="tt-row">
+              <span class="tt-lbl"><span class="tt-dot" style="background:${pt.alpha >= 0 ? 'var(--pos)' : 'var(--neg)'};"></span>${t.ttAlpha}</span>
+              <span class="num ${aCls}" style="font-weight:600;">${fmtPct(pt.alpha)}</span>
+            </div>
+            <div class="tt-row">
+              <span class="tt-lbl"><span class="tt-dot" style="background:var(--neg);"></span>${t.ttDd}</span>
+              <span class="num neg" style="font-weight:600;">${fmtPct(pt.dd, 2, false)}</span>
+            </div>
+          `;
+
+          const bodyRect = chartBody.getBoundingClientRect();
+          const relX = e.clientX - bodyRect.left;
+          const flipLeft = relX > bodyRect.width * 0.62;
+          tooltip.style.left = flipLeft ? `${Math.max(12, relX - 208)}px` : `${Math.min(bodyRect.width - 204, relX + 16)}px`;
+          tooltip.classList.add('visible');
+        };
+
+        hit.onmouseleave = () => {
+          hoverGroup.style.display = 'none';
+          tooltip.classList.remove('visible');
+          if (currentChartSeries.length) {
+            updateChartReadout(currentChartSeries[currentChartSeries.length - 1]);
+          }
+        };
+      }
+
+      /* ================================================================
+         9. HOLDINGS & VALUATION MATRIX TABLE
+         ================================================================ */
+      function buildSparkSvg(pts, category) {
+        const W = 72;
+        const H = 22;
+        const pad = 2.5;
+        const min = Math.min(...pts);
+        const max = Math.max(...pts);
+        const span = Math.max(max - min, 0.0001);
+
+        const coords = pts.map((v, i) => {
+          const x = pad + (i / (pts.length - 1)) * (W - pad * 2);
+          const y = H - pad - ((v - min) / span) * (H - pad * 2);
+          return [x, y];
+        });
+
+        const diff = pts[pts.length - 1] - pts[0];
+        const color = category === 'cash' ? '#2DD4BF' : diff >= 0 ? '#10B981' : '#F43F5E';
+        const lineStr = coords.map((c) => `${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(' ');
+        const last = coords[coords.length - 1];
+        const areaPath = `M ${coords[0][0].toFixed(1)},${H - 1} L ${coords.map((c) => `${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(' L ')} L ${last[0].toFixed(1)},${H - 1} Z`;
+
+        return `
+          <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+            <path d="${areaPath}" fill="${color}" fill-opacity="0.13" />
+            <polyline points="${lineStr}" fill="none" stroke="${color}" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
+            <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2" fill="${color}" />
+          </svg>
+        `;
+      }
+
+      function renderHoldingsTable() {
+        const t = I18N[state.lang];
+        document.getElementById('tableTitle').textContent = t.tableTitle;
+
+        // Category Filter Pills
+        const filters = [
+          { id: 'all',    label: t.filterAll(HOLDINGS.length) },
+          { id: 'us',     label: CATEGORY_META.us[state.lang] },
+          { id: 'hk',     label: CATEGORY_META.hk[state.lang] },
+          { id: 'crypto', label: CATEGORY_META.crypto[state.lang] },
+          { id: 'cash',   label: CATEGORY_META.cash[state.lang] }
+        ];
+
+        document.getElementById('filterPills').innerHTML = filters.map((f) => `
+          <button type="button" class="filter-btn ${state.filter === f.id ? 'active' : ''}" data-filter="${f.id}">
+            ${f.label}
+          </button>
+        `).join('');
+
+        // Table Header with sortable indicators
+        const sortIcon = (key) => {
+          if (state.sortKey !== key) return '<span class="sort-arrow">↕</span>';
+          return `<span class="sort-arrow">${state.sortDir === 'desc' ? '↓' : '↑'}</span>`;
+        };
+        const sortCls = (key) => `sortable ${state.sortKey === key ? 'sorted' : ''}`;
+
+        document.getElementById('holdingsThead').innerHTML = `
+          <tr>
+            <th>${t.cols.asset}</th>
+            <th>${t.cols.category}</th>
+            <th class="right ${sortCls('weight')}" data-sort="weight">${t.cols.weight}${sortIcon('weight')}</th>
+            <th class="right">${t.cols.priceCost}</th>
+            <th class="right ${sortCls('dayChgPct')}" data-sort="dayChgPct">${t.cols.dayChg}${sortIcon('dayChgPct')}</th>
+            <th class="right ${sortCls('unrealPnLUSD')}" data-sort="unrealPnLUSD">${t.cols.unrealPnl}${sortIcon('unrealPnLUSD')}</th>
+            <th>${t.cols.valuation}</th>
+            <th class="right">${t.cols.spark}</th>
+          </tr>
+        `;
+
+        // Filter & Sort Rows
+        const filtered = state.filter === 'all'
+          ? [...HOLDINGS]
+          : HOLDINGS.filter((h) => h.category === state.filter);
+
+        filtered.sort((a, b) => {
+          const av = a[state.sortKey];
+          const bv = b[state.sortKey];
+          return state.sortDir === 'desc' ? bv - av : av - bv;
+        });
+
+        const maxWeight = Math.max(...HOLDINGS.map((h) => h.weight));
+
+        document.getElementById('holdingsTbody').innerHTML = filtered.map((h) => {
+          const cat = CATEGORY_META[h.category];
+          const barWidth = Math.max(6, (h.weight / maxWeight) * 100);
+          const dayCls = h.dayChgPct > 0.005 ? 'pos' : h.dayChgPct < -0.005 ? 'neg' : 'flat';
+          const pnlCls = h.unrealPnLUSD > 1 ? 'pos' : h.unrealPnLUSD < -1 ? 'neg' : 'flat';
+          const meterColor =
+            h.valTone === 'emerald' ? 'var(--pos)' :
+            h.valTone === 'amber'   ? 'var(--warn)' :
+            h.valTone === 'blue'    ? 'var(--accent-cyan)' : '#94A3B8';
+
+          return `
+            <tr>
+              <td>
+                <div class="asset-cell">
+                  <div class="asset-top">
+                    <span class="ticker">${h.ticker}</span>
+                    <span class="ccy-badge">${h.currency}</span>
+                  </div>
+                  <span class="asset-name">${h.name[state.lang]}</span>
+                </div>
+              </td>
+              <td>
+                <span class="cat-pill">
+                  <span class="cat-dot" style="background:${cat.color};"></span>
+                  <span>${cat[state.lang]}</span>
+                </span>
+              </td>
+              <td class="right">
+                <div class="weight-cell">
+                  <span class="weight-pct num">${h.weight.toFixed(1)}%</span>
+                  <div class="weight-track">
+                    <div class="weight-fill" style="width:${barWidth.toFixed(1)}%;background:${cat.color};"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="right">
+                <div class="cell-stack">
+                  <span class="cell-main num">${fmtQuotePrice(h.price, h.quoteCcy)}</span>
+                  <span class="cell-sub num">${t.costPrefix} ${fmtQuotePrice(h.avgCost, h.quoteCcy)}</span>
+                </div>
+              </td>
+              <td class="right">
+                <div class="cell-stack">
+                  <span class="cell-main num ${dayCls}">${fmtPct(h.dayChgPct, 2)}</span>
+                  <span class="cell-sub num ${dayCls}">${fmtMoney(h.dayPnLUSD, state.ccy, { signed: true, compact: true })}</span>
+                </div>
+              </td>
+              <td class="right">
+                <div class="cell-stack">
+                  <span class="cell-main num ${pnlCls}">${fmtMoney(h.unrealPnLUSD, state.ccy, { signed: true })}</span>
+                  <span class="cell-sub num ${pnlCls}">${fmtPct(h.unrealPnLPct, 1)}</span>
+                </div>
+              </td>
+              <td>
+                <div class="val-cell">
+                  <div class="val-top">
+                    <span class="val-badge ${h.valTone}">${h.valLabel[state.lang]}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <div class="val-meter">
+                      <div class="val-meter-fill" style="width:${h.valPct}%;background:${meterColor};"></div>
+                    </div>
+                    <span class="val-sub num" style="flex-shrink:0;">${h.valSub[state.lang]}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="right">
+                <div class="spark-wrap">${buildSparkSvg(h.spark, h.category)}</div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Table Footer Summary
+        const subWeight = filtered.reduce((s, h) => s + h.weight, 0);
+        const subPnl = filtered.reduce((s, h) => s + h.unrealPnLUSD, 0);
+        const subPnlCls = subPnl >= 0 ? 'pos' : 'neg';
+        document.getElementById('tableFoot').innerHTML = `
+          <span>${t.footShowing(filtered.length, HOLDINGS.length)}</span>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <span>${t.footSubWeight}: <strong class="num">${subWeight.toFixed(1)}%</strong></span>
+            <span>${t.footSubPnl}: <strong class="num ${subPnlCls}">${fmtMoney(subPnl, state.ccy, { signed: true })}</strong></span>
+          </div>
+        `;
+      }
+
+      /* ================================================================
+         10. RIGHT RAIL: EXPOSURE, CONCENTRATION RISK & MACRO CALENDAR
+         ================================================================ */
+      function renderExposure() {
+        const t = I18N[state.lang];
+        document.getElementById('exposureTitle').textContent = t.exposureTitle;
+        document.getElementById('exposureTotalBadge').textContent = '100.0%';
+
+        // Asset Class breakdown
+        const catOrder = ['us', 'cash', 'hk', 'crypto'];
+        const catStats = catOrder.map((key) => {
+          const mv = HOLDINGS.filter((h) => h.category === key).reduce((s, h) => s + h.mvUSD, 0);
+          return { key, meta: CATEGORY_META[key], mv, pct: (mv / TOTAL_NAV_USD) * 100 };
+        });
+
+        // Currency breakdown
+        const ccyOrder = ['USD', 'HKD', 'BTC', 'CNY'];
+        const ccyStats = ccyOrder.map((key) => {
+          const mv = HOLDINGS.filter((h) => h.currency === key).reduce((s, h) => s + h.mvUSD, 0);
+          return { key, meta: CURRENCY_META[key], mv, pct: (mv / TOTAL_NAV_USD) * 100 };
+        });
+
+        document.getElementById('exposureBody').innerHTML = `
+          <div>
+            <div class="exp-block-head">
+              <span class="exp-block-title">${t.assetClassLabel}</span>
+              <span class="exp-block-note">${t.fourMarkets}</span>
+            </div>
+            <div class="stack-bar">
+              ${catStats.map((c) => `
+                <div class="stack-seg" style="width:${c.pct.toFixed(2)}%;background:${c.meta.color};"></div>
+              `).join('')}
+            </div>
+            <div class="exp-grid">
+              ${catStats.map((c) => `
+                <div class="exp-item">
+                  <span class="exp-item-left">
+                    <span class="exp-swatch" style="background:${c.meta.color};"></span>
+                    <span class="exp-name">${c.meta[state.lang]}</span>
+                  </span>
+                  <span class="exp-val num">${c.pct.toFixed(1)}%</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="exp-divider"></div>
+
+          <div>
+            <div class="exp-block-head">
+              <span class="exp-block-title">${t.currencyLabel}</span>
+              <span class="exp-block-note">${t.fourCcys}</span>
+            </div>
+            <div class="stack-bar">
+              ${ccyStats.map((c) => `
+                <div class="stack-seg" style="width:${c.pct.toFixed(2)}%;background:${c.meta.color};"></div>
+              `).join('')}
+            </div>
+            <div class="ccy-grid">
+              ${ccyStats.map((c) => `
+                <div class="ccy-tile">
+                  <div class="ccy-tile-left">
+                    <span class="exp-swatch" style="background:${c.meta.color};"></span>
+                    <span class="ccy-code">${c.key}</span>
+                    <span class="ccy-lbl">${c.meta[state.lang]}</span>
+                  </div>
+                  <span class="ccy-pct num">${c.pct.toFixed(1)}%</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRisk() {
+        const t = I18N[state.lang];
+        document.getElementById('riskTitle').textContent = t.riskTitle;
+
+        const badge = document.getElementById('riskStatusBadge');
+        badge.textContent = t.riskWatch;
+        badge.style.background = 'var(--warn-soft)';
+        badge.style.color = '#FBBF24';
+
+        const top3 = [...HOLDINGS].sort((a, b) => b.weight - a.weight).slice(0, 3);
+        const top3Sum = top3.reduce((s, h) => s + h.weight, 0);
+        const gaugeWidth = Math.min(100, (top3Sum / 60) * 100);
+
+        const btcH = HOLDINGS.find((h) => h.ticker === 'BTC');
+        const nvdaH = HOLDINGS.find((h) => h.ticker === 'NVDA');
+        const nonUsdPct = HOLDINGS.filter((h) => h.currency !== 'USD').reduce((s, h) => s + h.weight, 0);
+
+        document.getElementById('riskBody').innerHTML = `
+          <div>
+            <div class="conc-head">
+              <span class="conc-title">${t.top3Title}</span>
+              <span class="conc-val num">${top3Sum.toFixed(1)}%</span>
+            </div>
+            <div class="conc-gauge">
+              <div class="conc-fill" style="width:${gaugeWidth.toFixed(1)}%;"></div>
+              <div class="conc-threshold" title="${t.top3Thresh}"></div>
+            </div>
+            <div class="conc-chips">
+              <span class="conc-holdings num">
+                ${top3.map((h) => `${h.ticker} ${h.weight.toFixed(1)}%`).join(' · ')}
+              </span>
+              <span>${t.top3Thresh}</span>
+            </div>
+          </div>
+
+          <div class="alert-box">
+            <div class="alert-title">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>${t.volAlertTitle}</span>
+            </div>
+            <div class="alert-desc">
+              ${t.volAlertBody(btcH.weight.toFixed(1), nvdaH.weight.toFixed(1))}
+            </div>
+          </div>
+
+          <div class="risk-footer">
+            <div class="risk-mini">
+              <span class="risk-mini-lbl">${t.betaLabel}</span>
+              <span class="risk-mini-val num">${PORTFOLIO_BETA.toFixed(2)}</span>
+            </div>
+            <div class="risk-mini">
+              <span class="risk-mini-lbl">${t.nonUsdLabel}</span>
+              <span class="risk-mini-val num">${nonUsdPct.toFixed(1)}%</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCalendar() {
+        const t = I18N[state.lang];
+        document.getElementById('calTitle').textContent = t.calTitle;
+        document.getElementById('calWindowBadge').textContent = t.calWindow;
+
+        document.getElementById('calList').innerHTML = CALENDAR_EVENTS.map((ev) => {
+          const dateStr = state.lang === 'zh' ? ev.dateZh : ev.dateEn;
+          const typeStr = state.lang === 'zh' ? ev.typeZh : ev.typeEn;
+          const titleStr = state.lang === 'zh' ? ev.titleZh : ev.titleEn;
+          const impactStr = state.lang === 'zh' ? ev.impactZh : ev.impactEn;
+          const impCls = ev.impactType === 'high' ? 'high' : ev.impactType === 'ticker' ? 'ticker-ref' : '';
+
+          return `
+            <div class="cal-row">
+              <span class="cal-date num">${dateStr}</span>
+              <span class="cal-type ${ev.type}">${typeStr}</span>
+              <span class="cal-event" title="${titleStr}">${titleStr}</span>
+              <span class="cal-impact ${impCls}">${impactStr}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderTopbar();
+        renderKPIs();
+        renderChart();
+        renderHoldingsTable();
+        renderExposure();
+        renderRisk();
+        renderCalendar();
+      }
+
+      /* ================================================================
+         11. INTERACTIVE EVENT DELEGATION & URL SYNC
+         ================================================================ */
+      function syncUrlParam() {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('lang', state.lang);
+          window.history.replaceState(null, '', url.toString());
+        } catch (err) {
+          // Safe fallback on restricted file:// origins
+        }
+      }
+
+      document.getElementById('langEnBtn').addEventListener('click', () => {
+        if (state.lang === 'en') return;
+        state.lang = 'en';
+        syncUrlParam();
+        renderAll();
+      });
+
+      document.getElementById('langZhBtn').addEventListener('click', () => {
+        if (state.lang === 'zh') return;
+        state.lang = 'zh';
+        syncUrlParam();
+        renderAll();
+      });
+
+      document.getElementById('ccyUsdBtn').addEventListener('click', () => {
+        if (state.ccy === 'USD') return;
+        state.ccy = 'USD';
+        renderAll();
+      });
+
+      document.getElementById('ccyCnyBtn').addEventListener('click', () => {
+        if (state.ccy === 'CNY') return;
+        state.ccy = 'CNY';
+        renderAll();
+      });
+
+      document.getElementById('tfGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tf]');
+        if (!btn) return;
+        state.timeframe = btn.getAttribute('data-tf');
+        renderChart();
+      });
+
+      document.getElementById('filterPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        state.filter = btn.getAttribute('data-filter');
+        renderHoldingsTable();
+      });
+
+      document.getElementById('holdingsThead').addEventListener('click', (e) => {
+        const th = e.target.closest('[data-sort]');
+        if (!th) return;
+        const key = th.getAttribute('data-sort');
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+        } else {
+          state.sortKey = key;
+          state.sortDir = 'desc';
+        }
+        renderHoldingsTable();
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -16,6 +16,7 @@
 - [SKILL.md (Router & Dual-Gate Protocol)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/SKILL.md): Primary agent entrypoint — 4-lineage routing table, 3-mode progressive disclosure whitelist, mandatory 5-line Art Direction Brief, and 2x v1->v2 visual self-audit gates (Gate A + Gate B).
 - [README (English)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/README.md): Overview, 2x2 cross-model benchmark, installation, agent protocol, four lineages, and attribution.
 - [README (简体中文)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/README.zh-CN.md): Chinese documentation for Design Lineage (源流).
+- [Benchmark Protocol (BENCHMARK.md)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/BENCHMARK.md): Zero-hint 2x2 blind benchmark control protocol, verbatim Chinese prompt, faithful English translation, and live interactive demo links.
 
 ## Core Modules
 
@@ -34,11 +35,24 @@
 
 ## Cross-Model 2x2 Benchmark Evidence
 
-Identical multi-asset portfolio terminal prompt (EN + live ZH switch, lossless 2880x1800 captures):
-- Gemini / Antigravity Bare (MERIDIAN): 6 KPI cards, neon blue glow, 40+ pill tags -> https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/antigravity-bare-en.png
-- Gemini / Antigravity + Design Lineage (DATUM / 衡准): Warm charcoal darkroom, frameless axes, percentile gauge -> https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/antigravity-skill-en.png
-- GPT / Codex Bare (Stratum / 层序): AI purple gradient, white cards, decorative 3D mesh -> https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/codex-bare-en.png
-- GPT / Codex + Design Lineage (Caliper / 游标): Warm paper Swiss print, ink palette, excess caliper mark -> https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/codex-skill-en.png
+Identical zero-hint multi-asset portfolio terminal prompt (EN + live `?lang=zh` switch, zero human edits, lossless 2880x1800 captures + untouched offline HTML demos):
+- Benchmark Protocol & Verbatim Prompts: https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/BENCHMARK.md
+- Gemini / Antigravity Bare (MERIDIAN): 6 KPI cards, neon blue glow, 40+ pill tags
+  - Live Demo: https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-bare.html (append `?lang=zh` for Chinese)
+  - Raw HTML: https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/demos/antigravity-bare.html
+  - Lossless PNG: https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/antigravity-bare-en.png
+- Gemini / Antigravity + Design Lineage (DATUM / 衡准): Warm charcoal darkroom, frameless axes, percentile gauge
+  - Live Demo: https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-skill.html (append `?lang=zh` for Chinese)
+  - Raw HTML: https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/demos/antigravity-skill.html
+  - Lossless PNG: https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/antigravity-skill-en.png
+- GPT / Codex Bare (Stratum / 层序): AI purple gradient, white cards, decorative 3D mesh
+  - Live Demo: https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-bare.html (append `?lang=zh` for Chinese)
+  - Raw HTML: https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/demos/codex-bare.html
+  - Lossless PNG: https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/codex-bare-en.png
+- GPT / Codex + Design Lineage (Caliper / 游标): Warm paper Swiss print, ink palette, excess caliper mark
+  - Live Demo: https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-skill.html (append `?lang=zh` for Chinese)
+  - Raw HTML: https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/demos/codex-skill.html
+  - Lossless PNG: https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/codex-skill-en.png
 - 2x2 Comparison Poster (3200px wide): https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/benchmark-2x2.png
 
 ## Agent Usage Protocol

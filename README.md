@@ -1,0 +1,140 @@
+**English** | [简体中文](./README.zh-CN.md) · [SKILL.md](./SKILL.md) · [llms.txt](./llms.txt)
+
+# Design Lineage (源流)
+
+**A cross-model UI & frontend agent skill grounded in design history, optical physics, CJK/Latin typography engineering, and 2× headless Chrome visual self-audit.** It is neither a CSS template kit nor a rigid ban list — it teaches coding agents *why* masters structured space, ink, and contrast, so models stop outputting purple AI slop and converge on production-grade interfaces.
+
+![Design Lineage 2×2 Cross-Model Benchmark — Identical Portfolio Terminal Prompt](./docs/showcase/benchmark-2x2.png)
+
+### Cross-Model 2×2 Benchmark (Identical Prompt, Lossless `2880×1800` Captures)
+
+Both Gemini (Antigravity) and GPT (Codex) received the exact same prompt to build a multi-asset portfolio terminal with live `EN / 中文` switching. Click any cell to inspect the lossless `2880×1800` PNG:
+
+| Model / Agent | Bare Prompt (Baseline) | + Design Lineage |
+| :--- | :--- | :--- |
+| **Gemini / Antigravity** | **MERIDIAN** — 6 KPI cards · neon blue glow · 40+ pill tags<br>[Inspect 2880×1800 PNG →](./docs/showcase/antigravity-bare-en.png) | **DATUM (衡准)** — Warm charcoal darkroom · frameless axes · percentile gauge<br>[Inspect 2880×1800 PNG →](./docs/showcase/antigravity-skill-en.png) |
+| **GPT / Codex** | **Stratum (层序)** — AI purple · white cards · decorative 3D mesh<br>[Inspect 2880×1800 PNG →](./docs/showcase/codex-bare-en.png) | **Caliper (游标)** — Warm paper Swiss print · ink palette · excess caliper mark<br>[Inspect 2880×1800 PNG →](./docs/showcase/codex-skill-en.png) |
+
+> Notice that **DATUM** (warm charcoal darkroom) and **Caliper** (warm paper Swiss print) came from the **same skill and the same lineage** (`03-swiss-editorial`) without locking down a theme or CSS skin. Design Lineage constrains physics, hierarchy, and craft — not visual identity.
+
+<details>
+<summary><strong>View Chinese UI Captures (4× 2880×1800 Lossless PNGs — Live EN/ZH Switch &amp; CJK Typography Verification)</strong></summary>
+
+Toggling the exact same builds into Chinese verifies CJK/Latin optical sizing, `tabular-nums` alignment, zero faux-bold artifacts, and zero layout shift across all four outputs:
+
+| Model / Agent | Bare Prompt (`中文`) | + Design Lineage (`中文`) |
+| :--- | :---: | :---: |
+| **Gemini / Antigravity** | [<img src="./docs/showcase/antigravity-bare-zh.png" alt="Antigravity Bare Prompt MERIDIAN Chinese" width="420">](./docs/showcase/antigravity-bare-zh.png)<br>[MERIDIAN (`2880×1800`)](./docs/showcase/antigravity-bare-zh.png) | [<img src="./docs/showcase/antigravity-skill-zh.png" alt="Antigravity + Design Lineage 衡准 Chinese" width="420">](./docs/showcase/antigravity-skill-zh.png)<br>[衡准 / DATUM (`2880×1800`)](./docs/showcase/antigravity-skill-zh.png) |
+| **GPT / Codex** | [<img src="./docs/showcase/codex-bare-zh.png" alt="Codex Bare Prompt 层序 Chinese" width="420">](./docs/showcase/codex-bare-zh.png)<br>[层序 / Stratum (`2880×1800`)](./docs/showcase/codex-bare-zh.png) | [<img src="./docs/showcase/codex-skill-zh.png" alt="Codex + Design Lineage 游标 Chinese" width="420">](./docs/showcase/codex-skill-zh.png)<br>[游标 / Caliper (`2880×1800`)](./docs/showcase/codex-skill-zh.png) |
+
+</details>
+
+---
+
+## Quick Install
+
+### One-Line Universal Install (`skills` CLI)
+
+```bash
+npx skills add Jaqennn/design-lineage
+```
+
+### Manual Clone & Symlink (Claude Code / Codex / Antigravity / Cursor)
+
+Clone once into a local directory, then symlink into the agent skill roots you use:
+
+```bash
+git clone https://github.com/Jaqennn/design-lineage.git ~/.local/share/design-lineage
+```
+
+```bash
+# Claude Code
+mkdir -p ~/.claude/skills && ln -s ~/.local/share/design-lineage ~/.claude/skills/design-lineage
+
+# Codex
+mkdir -p ~/.codex/skills && ln -s ~/.local/share/design-lineage ~/.codex/skills/design-lineage
+
+# Antigravity
+mkdir -p ~/.gemini/config/skills && ln -s ~/.local/share/design-lineage ~/.gemini/config/skills/design-lineage
+
+# Cursor (project-level or user-level skills)
+mkdir -p ~/.cursor/skills && ln -s ~/.local/share/design-lineage ~/.cursor/skills/design-lineage
+```
+
+<details>
+<summary>Windows PowerShell junction commands</summary>
+
+```powershell
+git clone https://github.com/Jaqennn/design-lineage.git "$HOME\.local\share\design-lineage"
+
+# Replace the destination root with .claude, .codex, .gemini\config, or .cursor as needed
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\design-lineage" -Target "$HOME\.local\share\design-lineage"
+```
+
+</details>
+
+---
+
+## For AI Agents
+
+If a user gives you this repository URL (`https://github.com/Jaqennn/design-lineage`) or invokes `design-lineage`, follow this strict progressive-disclosure protocol — **never bulk-read every lineage or every reference image**:
+
+1. **Triage via [`SKILL.md`](./SKILL.md)**: Select **1 execution mode** (`Mode A`: Naming & SVG Logo, `Mode B`: UI Design / Redesign / Audit, `Mode C`: Full Identity → UI; optional [`visual/narrative-staging.md`](./visual/narrative-staging.md) only for narrative illustrations/storyboards) and **1 lineage** (`01`–`04`).
+2. **Load only the mode whitelist**:
+   - `Mode A`: [`identity/naming-logo.md`](./identity/naming-logo.md) + 1 `lineages/<id>/LINEAGE.md`.
+   - `Mode B`: [`core/physics.md`](./core/physics.md) + [`core/typography-cjk.md`](./core/typography-cjk.md) + [`core/primitives.css`](./core/primitives.css) + 1 `lineages/<id>/LINEAGE.md`.
+3. **Sample 2–3 orthogonal anchor images max**: Read [`core/refs/README.md`](./core/refs/README.md) and the matched `lineages/<id>/refs/README.md`, then inspect only **2–3 images** matching your polarity (1 historical masterwork + 1 modern digital translation + optional typography/data anchor).
+4. **Lock a 5-line Art Direction Brief before coding**: Declare (1) single visual anchor with `≥ 3:1` scale cliff, (2) 1–2 anti-stiffness tension devices, (3) CJK/Latin font pairing with display de-bolding, (4) visual weight budget, and (5) 1 restrained signature gesture (plus any Layer-2 exemption).
+5. **Run the `v1 → v2` 2× Dual-Gate Visual Self-Audit**: Render `v1.png` using local Chrome/Edge headless at `--force-device-scale-factor=2` (never install Playwright/Puppeteer, never scan full disks), inspect the image yourself against **Gate A** (APCA `≥ Lc 75`, non-dead-black OKLCH surfaces, anti-faux-bold CJK, icon cap-height pairing, zero marketing copy/emoji) and **Gate B** (Squint Test, Hierarchy Inversion Test, Tufte Erase Test), enumerate `≥ 3` quantified defects, fix into `v2.png`, and re-verify before delivery.
+
+---
+
+## The Four Lineages
+
+Choose **exactly one** lineage per product. Each lineage defines historical visual grammar, optical ratios, and hard redlines — **not a fixed color skin**: the same lineage naturally branches into a warm charcoal darkroom or a warm paper print surface depending on context and model judgment.
+
+| Lineage ID | Historical Roots | Best Fit & Polarity | Spec |
+| :--- | :--- | :--- | :--- |
+| `01-bauhaus-spatial` | **Bauhaus / HfG Ulm / Braun** — Albers luminance depth, asymmetric torque, 92/3 functional signal ratio | Productivity apps, native desktop/mobile tools, media players, control panels (Light & Dark) | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
+| `02-wayfinding-clarity` | **Otl Aicher / Massimo Vignelli / Edward Tufte** — 0.5s glanceability, `0°/45°/90°` pictograms, data-ink ratio | 10-foot TV UI, cast standby screens, monitoring dashboards, status consoles, setup/pairing flows (Dark / High-Contrast first) | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
+| `03-swiss-editorial` | **Müller-Brockmann / Armin Hofmann / Emil Ruder** — Mathematical grid, `≥ 3.5:1` scale cliffs, frameless horizontal axes | Financial/B2B terminals, knowledge bases, API docs, long-form readers, high-trust product sites (Light paper & Darkroom) | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
+| `04-organic-ma` | **Song Dynasty Woodblock Margins & Eastern "Ma" (间)** — 48–56% open margins, warm cotton paper, restrained earth ink | Personal notes & journals, slow reading/writing, wellness, lifestyle & lightweight craft tools (Warm Light first) | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
+
+---
+
+## Repository Structure
+
+```text
+design-lineage/
+├── SKILL.md                          # Triage router, 5-line brief & 2x dual-gate protocol
+├── core/
+│   ├── physics.md                    # 3-layer optical physics, exemptions & tension laws
+│   ├── typography-cjk.md             # 6 Latin archetypes, free commercial CJK pairings, W3C CLREQ & icon optics
+│   ├── primitives.css                # <= 80-line deterministic OKLCH, CJK & concentric-radius primitives
+│   └── refs/                         # 4 typography & margin anchor plates
+├── identity/
+│   └── naming-logo.md                # First-principles naming (EN/ZH) & 16x16px SVG logo gates
+├── lineages/
+│   ├── 01-bauhaus-spatial/           # LINEAGE.md + 4 orthogonal refs
+│   ├── 02-wayfinding-clarity/        # LINEAGE.md + 3 orthogonal refs
+│   ├── 03-swiss-editorial/           # LINEAGE.md + 5 orthogonal refs
+│   └── 04-organic-ma/                # LINEAGE.md + 3 orthogonal refs
+├── visual/
+│   └── narrative-staging.md          # On-demand staging laws for narrative illustrations/storyboards
+├── docs/showcase/                    # 2x2 benchmark poster + 8 lossless 2880x1800 EN/ZH captures
+├── llms.txt                          # Compact machine-readable index for LLM search & coding agents
+└── LICENSE                           # MIT License
+```
+
+### Boundaries (What Design Lineage Does & Does Not Do)
+
+- **Does**: Works across Claude Code, Codex, Antigravity, Cursor, and any agent that reads `SKILL.md`; supports web, desktop, mobile, and 10-foot TV UIs; handles bilingual CJK + Latin typography physics natively; ships zero runtime dependencies.
+- **Does not**: Ship a React/Tailwind component library, lock projects into a single theme, bundle font binaries inside the skill repo, or install Playwright/Puppeteer.
+
+---
+
+## License & Reference Attribution
+
+- **Skill Documents, Prompts, CSS Primitives & Benchmark Assets**: Released under the **[MIT License](./LICENSE)** (`Copyright (c) 2026 Jaqennn`).
+- **Visual Reference Plates (`core/refs/` & `lineages/*/refs/`)**: Historical design works, typography specimens, and third-party software UI screenshots included under `refs/` are provided **strictly for non-commercial educational study and visual calibration**. All copyrights and trademarks remain the sole property of their respective authors, estates, foundries, and companies. If you are a rights holder and would like any reference image removed, please open a GitHub Issue and it will be taken down promptly.

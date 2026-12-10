@@ -13,8 +13,8 @@
 
 ## Entry & Documentation
 
-- [SKILL.md (Router & Dual-Gate Protocol)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/SKILL.md): Primary agent entrypoint — 4-lineage routing table, 3-mode progressive disclosure whitelist, mandatory 5-line Art Direction Brief, and 2x v1->v2 visual self-audit gates (Gate A + Gate B).
-- [README (English)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/README.md): Overview, 2x2 cross-model benchmark, installation, agent protocol, four lineages, and attribution.
+- [SKILL.md (Router & Dual-Gate Protocol)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/SKILL.md): Primary agent entrypoint — 7-lineage orthogonal routing table with tie-breakers, 3-mode progressive disclosure whitelist, mandatory 5-line Art Direction Brief, and 2x v1->v2 visual self-audit gates (Gate A + Gate B).
+- [README (English)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/README.md): Overview, 2x2 cross-model benchmark, installation, agent protocol, seven lineages, and attribution.
 - [README (简体中文)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/README.zh-CN.md): Chinese documentation for Design Lineage (源流).
 - [Benchmark Protocol (BENCHMARK.md)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/BENCHMARK.md): Zero-hint 2x2 blind benchmark control protocol, verbatim Chinese prompt, faithful English translation, and live interactive demo links.
 
@@ -26,12 +26,15 @@
 - [identity/naming-logo.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/identity/naming-logo.md): Mode A / Mode C bilingual software naming principles and 16x16px monochrome silhouette SVG logo gates.
 - [visual/narrative-staging.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/visual/narrative-staging.md): Conditional module for narrative illustrations, storyboards, and poster staging only (do not load for pure UI tasks).
 
-## The Four Lineages (Select Exactly 1 Per Task)
+## The Seven Lineages (Select Exactly 1 Per Task)
 
-- [01-bauhaus-spatial](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/01-bauhaus-spatial/LINEAGE.md): Bauhaus / HfG Ulm / Braun spatial restraint (92/3 signal ratio, Albers luminance steps). Default for productivity apps, native desktop/mobile tools, media players, control panels (light & dark).
-- [02-wayfinding-clarity](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/02-wayfinding-clarity/LINEAGE.md): Otl Aicher / Massimo Vignelli / Edward Tufte data-ink clarity. For 10-foot TV UI, cast standby, monitoring dashboards, status consoles, setup/pairing flows.
-- [03-swiss-editorial](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/03-swiss-editorial/LINEAGE.md): Muller-Brockmann / Armin Hofmann / Emil Ruder Swiss grid & >= 3.5:1 scale cliffs. For financial/B2B terminals, knowledge bases, API docs, long-form readers (naturally adapts to warm charcoal darkroom or warm paper print).
-- [04-organic-ma](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/04-organic-ma/LINEAGE.md): Song Dynasty woodblock margins & Eastern Ma (48-56% negative space, warm paper, earth ink). For personal journals, slow reading/writing, wellness, lifestyle apps.
+- [01-bauhaus-spatial](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/01-bauhaus-spatial/LINEAGE.md): Bauhaus / HfG Ulm / Braun neutral spatial restraint (92/3 signal ratio, Albers luminance steps). Default for productivity apps, native desktop/mobile tools, media players, control panels (light & dark).
+- [02-wayfinding-clarity](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/02-wayfinding-clarity/LINEAGE.md): Otl Aicher / Massimo Vignelli / Edward Tufte data-ink clarity. For 10-foot TV UI, cast standby, lightweight macro status boards, automotive, setup/pairing flows.
+- [03-swiss-editorial](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/03-swiss-editorial/LINEAGE.md): Muller-Brockmann / Armin Hofmann / Emil Ruder Swiss grid & >= 3.5:1 scale cliffs. For knowledge bases, API docs, long-form readers, B2B consoles, high-trust sites.
+- [04-organic-ma](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/04-organic-ma/LINEAGE.md): Song Dynasty woodblock margins & Eastern Ma (48-56% negative space, warm cotton paper, earth ink). For Eastern literary journals, slow reading/writing, wellness & craft tools.
+- [05-dark-telemetry](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/05-dark-telemetry/LINEAGE.md): Tektronix CRT / Apollo DSKY / NASA MEDS dark-only cockpit optics. For real-time observability dashboards, quant/trading terminals, audio DAWs, DevOps & telemetry consoles.
+- [06-nordic-tactile](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/06-nordic-tactile/LINEAGE.md): Alvar Aalto bentwood / Kaj Franck Teema / Things 3 & Ulysses light-first tactile clarity. For consumer task/calendar apps, focused writing tools, smart home & everyday software.
+- [07-structural-brutalism](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/lineages/07-structural-brutalism/LINEAGE.md): El Lissitzky / Barbican concrete / European type foundries. Exposed 1px rules & >= 5:1 cliffs for avant-garde studio sites, type foundries, minimalist industrial hardware launches.
 
 ## Cross-Model 2x2 Benchmark Evidence
 
@@ -57,8 +60,8 @@ Identical zero-hint multi-asset portfolio terminal prompt (EN + live `?lang=zh` 
 
 ## Agent Usage Protocol
 
-1. Read `SKILL.md` first; never bulk-read all 4 lineages or all `refs/` images.
-2. Select 1 mode (A/B/C) and 1 lineage (`01`-`04`), loading only whitelisted modules.
+1. Read `SKILL.md` first; never bulk-read all 7 lineages or all `refs/` images.
+2. Select 1 mode (A/B/C) and 1 lineage (`01`-`07`), loading only whitelisted modules.
 3. Inspect at most 2-3 orthogonal reference images from `refs/` matching target polarity.
 4. Commit a 5-line Art Direction Brief before writing any HTML/CSS/component code.
 5. Render `v1.png` at 2x via local standard-path Chrome/Edge headless (`--force-device-scale-factor=2`), audit against Gate A + Gate B, fix >= 3 quantified defects into `v2.png`, and re-verify.

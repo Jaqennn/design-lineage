@@ -10,7 +10,7 @@ description: >-
   适用于桌面/Web/移动/TV 界面设计重构、视觉审片、软件起名与 SVG 印记设计。
 ---
 
-# Design Lineage · 源流 v3.0（导演分诊台与双门禁闭环协议）
+# Design Lineage · 源流 v3.0.1（导演分诊台与双门禁闭环协议）
 
 > 本 Skill 直溯设计史一手源头，采用「**1 导演内核 + 2 确定性基元 + 独立立名造印 + 7 正交源流**」架构，杜绝全量盲读与极简死板。
 
@@ -19,12 +19,17 @@ description: >-
 | 源流 ID | 历史血脉与核心气质 | 适配品类与极性边界（严格互斥） | 源流规范 |
 | :--- | :--- | :--- | :--- |
 | `01-bauhaus-spatial` | **包豪斯/乌尔姆 · 空间克制**（默认主力） | 通用效率工具、跨端实用桌面/移动原生应用、影音播放器、简洁控制面板（明暗双全，理性中性优先） | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
-| `02-wayfinding-clarity` | **公共导视 · 信息零噪**（0.5s 秒懂） | 电视 10-foot UI、投屏待机页、远距状态看板、车载中控、配对引导与系统设置（远距/高对比优先；非高密度实时监控台） | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
+| `02-wayfinding-clarity` | **公共导视 · 信息零噪**（0.5s 秒懂） | 电视 10-foot UI、投屏待机页、轻量化宏观状态看板、车载中控、配对引导与系统设置（远距/高对比优先；非高密度实时监控台） | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
 | `03-swiss-editorial` | **瑞士网格 · 出版物秩序**（明暗双全） | 知识库/文档协作、长文阅读器、API 文档、常规 B2B 后台、高信任度企业官网（强秩序文本与专业表格） | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
 | `04-organic-ma` | **宋本白口 · 温暖自然「间」**（暖浅优先） | 东方人文笔记日记、慢阅读/文学写作、冥想健康、茶器艺文与宋本留白轻工具（文楷/仿宋暖米纸面） | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
 | `05-dark-telemetry` | **暗黑精密仪表 · 驾驶舱光学**（深色强制） | 实时可观测监控大盘、金融量化/行情终端、专业音频 DAW/硬件上位机、DevOps 与航天遥测控制台（高密度暗底实时数据流） | [LINEAGE.md](./lineages/05-dark-telemetry/LINEAGE.md) |
-| `06-nordic-tactile` | **北欧人文 · 温润日常器物**（暖浅优先） | 精致消费级任务/日历/习惯应用、专注写作桌面工具、智能家居与温润日常器物软件（北欧人文无衬线 + 柔和曲率轻浮纸卡） | [LINEAGE.md](./lineages/06-nordic-tactile/LINEAGE.md) |
+| `06-nordic-tactile` | **北欧人文 · 温润日常器物**（清透浅色优先） | 精致消费级任务/日历/习惯应用、专注写作桌面工具、智能家居与温润日常器物软件（北欧人文无衬线 + 柔和曲率轻浮纸卡） | [LINEAGE.md](./lineages/06-nordic-tactile/LINEAGE.md) |
 | `07-structural-brutalism` | **构成主义与粗野 · 先锋结构张力**（冷灰/黑白优先） | 先锋品牌与设计工作室官网、独立字体工坊/展览站、极简工业硬件发布页、极客旗舰实验落地页（1px 裸露结构线 + 极端字号悬崖，严拒网红粗黑边卡通风） | [LINEAGE.md](./lineages/07-structural-brutalism/LINEAGE.md) |
+
+**边界裁判红线（Tie-Breakers）**：
+- **`01 vs 06`**：工业理性/冷峻克制/通用跨端效率与影音 → `01`；日常消费亲和/大圆角轻浮纸卡/生活专注器物 → `06`（虽均涉精工效率软件，但 `01` 取中性结构克制，`06` 取温润柔和触感）。
+- **`02 vs 05`**：远距 0.5s 扫读/10-foot TV/宏观状态看板 → `02`；近距桌面长时间暗房盯盘/高密度实时遥测流 → `05`。
+- **`03 vs 07`**：权威长文/知识库/严肃文档与可信官网 → `03`；极端 `≥ 5:1` 字号悬崖/零圆角 `1px` 裸露骨架/先锋实验发布页 → `07`。
 
 ## 二、三模式按需加载分诊台（严禁跨模式污染上下文）
 

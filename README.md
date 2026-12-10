@@ -118,7 +118,7 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\design-lineage" -Target 
 
 If a user gives you this repository URL (`https://github.com/Jaqennn/design-lineage`) or invokes `design-lineage`, follow this strict progressive-disclosure protocol — **never bulk-read every lineage or every reference image**:
 
-1. **Triage via [`SKILL.md`](./SKILL.md)**: Select **1 execution mode** (`Mode A`: Naming & SVG Logo, `Mode B`: UI Design / Redesign / Audit, `Mode C`: Full Identity → UI; optional [`visual/narrative-staging.md`](./visual/narrative-staging.md) only for narrative illustrations/storyboards) and **1 lineage** (`01`–`04`).
+1. **Triage via [`SKILL.md`](./SKILL.md)**: Select **1 execution mode** (`Mode A`: Naming & SVG Logo, `Mode B`: UI Design / Redesign / Audit, `Mode C`: Full Identity → UI; optional [`visual/narrative-staging.md`](./visual/narrative-staging.md) only for narrative illustrations/storyboards) and **1 lineage** (`01`–`07`).
 2. **Load only the mode whitelist**:
    - `Mode A`: [`identity/naming-logo.md`](./identity/naming-logo.md) + 1 `lineages/<id>/LINEAGE.md`.
    - `Mode B`: [`core/physics.md`](./core/physics.md) + [`core/typography-cjk.md`](./core/typography-cjk.md) + [`core/primitives.css`](./core/primitives.css) + 1 `lineages/<id>/LINEAGE.md`.
@@ -128,16 +128,19 @@ If a user gives you this repository URL (`https://github.com/Jaqennn/design-line
 
 ---
 
-## The Four Lineages
+## The Seven Lineages
 
-Choose **exactly one** lineage per product. Each lineage defines historical visual grammar, optical ratios, and hard redlines — **not a fixed color skin**: the same lineage naturally branches into a warm charcoal darkroom or a warm paper print surface depending on context and model judgment.
+Choose **exactly one** lineage per product. Each lineage defines historical visual grammar, optical ratios, per-image CSS anatomy fallback, and hard redlines — **not a fixed color skin**: the same lineage naturally branches into a warm charcoal darkroom or a warm paper print surface depending on context and model judgment.
 
 | Lineage ID | Historical Roots | Best Fit & Polarity | Spec |
 | :--- | :--- | :--- | :--- |
-| `01-bauhaus-spatial` | **Bauhaus / HfG Ulm / Braun** — Albers luminance depth, asymmetric torque, 92/3 functional signal ratio | Productivity apps, native desktop/mobile tools, media players, control panels (Light & Dark) | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
-| `02-wayfinding-clarity` | **Otl Aicher / Massimo Vignelli / Edward Tufte** — 0.5s glanceability, `0°/45°/90°` pictograms, data-ink ratio | 10-foot TV UI, cast standby screens, monitoring dashboards, status consoles, setup/pairing flows (Dark / High-Contrast first) | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
-| `03-swiss-editorial` | **Müller-Brockmann / Armin Hofmann / Emil Ruder** — Mathematical grid, `≥ 3.5:1` scale cliffs, frameless horizontal axes | Financial/B2B terminals, knowledge bases, API docs, long-form readers, high-trust product sites (Light paper & Darkroom) | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
-| `04-organic-ma` | **Song Dynasty Woodblock Margins & Eastern "Ma" (间)** — 48–56% open margins, warm cotton paper, restrained earth ink | Personal notes & journals, slow reading/writing, wellness, lifestyle & lightweight craft tools (Warm Light first) | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
+| `01-bauhaus-spatial` | **Bauhaus / HfG Ulm / Braun** — Albers luminance depth, asymmetric torque, 92/3 functional signal ratio | Productivity apps, native desktop/mobile tools, media players, control panels (Light & Dark, neutral restraint) | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
+| `02-wayfinding-clarity` | **Otl Aicher / Massimo Vignelli / Edward Tufte** — 0.5s glanceability, `0°/45°/90°` pictograms, data-ink ratio | 10-foot TV UI, cast standby screens, lightweight macro status boards, automotive, setup/pairing flows (Dark / High-Contrast first) | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
+| `03-swiss-editorial` | **Müller-Brockmann / Armin Hofmann / Emil Ruder** — Mathematical grid, `≥ 3.5:1` scale cliffs, frameless horizontal axes | Knowledge bases, API docs, long-form readers, B2B consoles, high-trust product sites (Warm paper & Darkroom) | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
+| `04-organic-ma` | **Song Dynasty Woodblock Margins & Eastern "Ma" (间)** — 48–56% open margins, warm cotton paper, restrained earth ink | Eastern literary notes & journals, slow reading/writing, wellness & tea/culture craft tools (Warm Light first) | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
+| `05-dark-telemetry` | **Tektronix CRT / Apollo DSKY / NASA MEDS Glass Cockpit** — Night-flight zero-glare darkroom, phosphor trace contrast, tabular density | Real-time observability dashboards, quant/trading terminals, audio DAWs, DevOps & hardware telemetry consoles (Dark-Only) | [LINEAGE.md](./lineages/05-dark-telemetry/LINEAGE.md) |
+| `06-nordic-tactile` | **Alvar Aalto Bentwood / Kaj Franck Teema / Things 3 & Ulysses** — Diffused light gray trough, organic radii, millimeter paper elevation | Consumer task/calendar/habit apps, focused writing tools, smart home & tactile everyday software (Light-first) | [LINEAGE.md](./lineages/06-nordic-tactile/LINEAGE.md) |
+| `07-structural-brutalism` | **El Lissitzky / Le Corbusier & Barbican Concrete / European Type Foundries** — Exposed `1px` rules, `≥ 5:1` scale cliffs, raw concrete poise | Avant-garde studio sites, type foundries/exhibitions, minimalist industrial hardware launches, flagship geek landing pages (Cold gray / Monochrome) | [LINEAGE.md](./lineages/07-structural-brutalism/LINEAGE.md) |
 
 ---
 
@@ -157,7 +160,10 @@ design-lineage/
 │   ├── 01-bauhaus-spatial/           # LINEAGE.md + 4 orthogonal refs
 │   ├── 02-wayfinding-clarity/        # LINEAGE.md + 3 orthogonal refs
 │   ├── 03-swiss-editorial/           # LINEAGE.md + 5 orthogonal refs
-│   └── 04-organic-ma/                # LINEAGE.md + 3 orthogonal refs
+│   ├── 04-organic-ma/                # LINEAGE.md + 3 orthogonal refs
+│   ├── 05-dark-telemetry/            # LINEAGE.md + 4 orthogonal refs
+│   ├── 06-nordic-tactile/            # LINEAGE.md + 4 orthogonal refs
+│   └── 07-structural-brutalism/      # LINEAGE.md + 4 orthogonal refs
 ├── visual/
 │   └── narrative-staging.md          # On-demand staging laws for narrative illustrations/storyboards
 ├── docs/showcase/                    # 2x2 poster, 8 lossless PNGs, BENCHMARK.md & 4 untouched HTML demos

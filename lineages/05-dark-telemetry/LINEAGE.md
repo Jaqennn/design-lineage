@@ -16,7 +16,9 @@
 ## 二、数字转译（How）
 
 ### 1. 排印字骨与驾驶舱网格公式
-- **差异化开源字骨**：西文 UI 锁死 **`Barlow`** / **`IBM Plex Sans`**（微方工业转折、高开放字腔防暗底光渗）+ 中文 **`Noto Sans SC`** + 所有读数/时间码/日志强制 **`JetBrains Mono`** + `font-variant-numeric: tabular-nums`（小数点与单位垂直锁死，实时刷新零抖动）。
+- **差异化开源字骨（区分 Web 直连与本地打包）**：
+  - **Web 直连栈（Google Fonts）**：西文 UI **`Barlow` / `IBM Plex Sans`**（微方工业转折、高开放字腔防暗底光渗）+ 中文 **`Noto Sans SC`** + 所有读数/时间码/日志强制 **`JetBrains Mono`** + `font-variant-numeric: tabular-nums`（小数点与单位垂直锁死，刷新零抖动）；
+  - **桌面/本地打包优选栈**：西文 **`Barlow` / `IBM Plex Sans`** + 中文 **`Noto Sans SC` / `HarmonyOS Sans SC`** + `JetBrains Mono`。
 - **字阶与防光晕**：正文/明细表 `12–13px`（行高 `1.45`），模块眉标 `11px` 全大写微拉字距（`+0.08em`），核心实时 KPI `28–44px`（字重 `400/500`，严防暗底笔画粘连）。
 - **满幅遥测网格**：桌面端 `100%` 满幅 CSS Grid（`12 / 24` 弹性微格，栏距 `8–12px`，模块内边距 `12–16px`），遵循 **“顶部状态栏 `40px` → 核心波形/遥测区 `65%` → 明细表/指令日志 `35%`”** 驾驶舱三段分区。
 

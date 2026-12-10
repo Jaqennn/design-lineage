@@ -123,8 +123,8 @@ If a user gives you this repository URL (`https://github.com/Jaqennn/design-line
    - `Mode A`: [`identity/naming-logo.md`](./identity/naming-logo.md) + 1 `lineages/<id>/LINEAGE.md`.
    - `Mode B`: [`core/physics.md`](./core/physics.md) + [`core/typography-cjk.md`](./core/typography-cjk.md) + [`core/primitives.css`](./core/primitives.css) + 1 `lineages/<id>/LINEAGE.md`.
 3. **Sample 2–3 orthogonal anchor images max**: Read [`core/refs/README.md`](./core/refs/README.md) and the matched `lineages/<id>/refs/README.md`, then inspect only **2–3 images** matching your polarity (1 historical masterwork + 1 modern digital translation + optional typography/data anchor).
-4. **Lock a 5-line Art Direction Brief before coding**: Declare (1) single visual anchor with `≥ 3:1` scale cliff, (2) 1–2 anti-stiffness tension devices, (3) CJK/Latin font pairing with display de-bolding, (4) visual weight budget, and (5) 1 restrained signature gesture (plus any Layer-2 exemption).
-5. **Run Deterministic Gate Audit + `v1 → v2` 2× Visual Self-Audit**: First run `python scripts/gate-audit.py <target> --lineage <id>` (zero external deps; non-zero exit blocks delivery on bad transitions, dead `#000`, YaHei faux-bold, fake Google Fonts CDNs, UI emojis, >5-primitive logo SVGs, or lineage redlines). Then render `v1.png` using local Chrome/Edge headless at `--force-device-scale-factor=2` (never install Playwright/Puppeteer, never scan full disks), inspect against **Gate A** and **Gate B** (Squint Test, Hierarchy Inversion Test, Tufte Erase Test), fix `≥ 3` quantified defects into `v2.png`, and re-verify.
+4. **Lock a 5-line Art Direction Brief before coding**: Pick 1 of 5 **Spatial Theaters** (`Monumental Stage` / `Eccentric Torque` / `Specimen Matrix` / `Precision Workbench` / `Breathing Scroll`) with a `≥ 3:1` visual anchor, select 1 **homologous palette variation**, declare CJK/Latin font pairing + display de-bolding, enforce visual weight budget, and commit 1 bold **Signature Move** (plus any Layer-2 exemption).
+5. **Run Deterministic Gate Audit + `v1 → v2` 2× Visual Self-Audit**: First run `python scripts/gate-audit.py <target> --lineage <id>` (zero external deps; non-zero exit blocks delivery on bad transitions, dead `#000`, YaHei faux-bold, fake Google Fonts CDNs, UI emojis, >5-primitive logo SVGs, or lineage redlines). Then render `v1.png` using local Chrome/Edge headless at `--force-device-scale-factor=2` (never install Playwright/Puppeteer, never scan full disks), inspect against **Gate A** and **Gate B** (Squint Test, Hierarchy Inversion Test, Tufte Erase Test, **Poster Worthiness**), fix `≥ 3` quantified defects into `v2.png`, and re-verify.
 
 ---
 
@@ -160,7 +160,7 @@ design-lineage/
 ├── scripts/
 │   └── gate-audit.py                 # Zero-dependency Python 3 deterministic static Gate-A blocker
 ├── lineages/
-│   ├── 01-bauhaus-spatial/           # LINEAGE.md + 4 orthogonal refs
+│   ├── 01-bauhaus-spatial/           # LINEAGE.md + 3 pure-blood refs
 │   ├── 02-wayfinding-clarity/        # LINEAGE.md + 3 orthogonal refs
 │   ├── 03-swiss-editorial/           # LINEAGE.md + 5 orthogonal refs
 │   ├── 04-organic-ma/                # LINEAGE.md + 3 orthogonal refs

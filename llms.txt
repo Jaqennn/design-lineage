@@ -13,7 +13,7 @@
 
 ## Entry & Documentation
 
-- [SKILL.md (Router & Dual-Gate Protocol)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/SKILL.md): Primary agent entrypoint (v3.1) — 7-lineage orthogonal routing table with tie-breakers, 4-mode progressive disclosure whitelist (including Mode D facelift), `.design-lineage/lock.md` cross-session lock protocol, mandatory 5-line Art Direction Brief, and deterministic + 2x visual dual-gate audit.
+- [SKILL.md (Router & Dual-Gate Protocol)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/SKILL.md): Primary agent entrypoint (v3.2) — 7-lineage orthogonal routing table with tie-breakers, 3 iron rules & homologous palette variations per lineage, 4-mode whitelist (including Mode D facelift), `.design-lineage/lock.md` lock + divergence shortcut, 5 Spatial Theaters + Signature Move brief, and deterministic + 2x visual dual-gate audit (with Poster Worthiness).
 - [README (English)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/README.md): Overview, 2x2 cross-model benchmark, installation, agent protocol, seven lineages, and attribution.
 - [README (简体中文)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/README.zh-CN.md): Chinese documentation for Design Lineage (源流).
 - [Benchmark Protocol (BENCHMARK.md)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/BENCHMARK.md): Zero-hint 2x2 blind benchmark control protocol, verbatim Chinese prompt, faithful English translation, and live interactive demo links.
@@ -65,5 +65,5 @@ Identical zero-hint multi-asset portfolio terminal prompt (EN + live `?lang=zh` 
 1. Read `SKILL.md` first; never bulk-read all 7 lineages or all `refs/` images.
 2. Select 1 mode (A/B/C/D) and 1 lineage (`01`-`07`), loading only whitelisted modules (and read/write `.design-lineage/lock.md` <= 40 lines for multi-page/iterative repos).
 3. Inspect at most 2-3 orthogonal reference images from `refs/` matching target polarity.
-4. Commit a 5-line Art Direction Brief before writing any HTML/CSS/component code.
-5. Run `python scripts/gate-audit.py <target> --lineage <id>` (`exit 0` required), then render `v1.png` at 2x via local standard-path Chrome/Edge headless (`--force-device-scale-factor=2`), audit against Gate A + Gate B, fix >= 3 quantified defects into `v2.png`, and re-verify.
+4. Commit a 5-line Art Direction Brief (1 of 5 Spatial Theaters, homologous palette variation, font stack, weight budget, 1 bold Signature Move) before writing code.
+5. Run `python scripts/gate-audit.py <target> --lineage <id>` (`exit 0` required), then render `v1.png` at 2x via local standard-path Chrome/Edge headless (`--force-device-scale-factor=2`), audit against Gate A + Gate B (including Poster Worthiness), fix >= 3 quantified defects into `v2.png`, and re-verify.

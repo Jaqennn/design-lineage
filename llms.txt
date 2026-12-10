@@ -13,7 +13,7 @@
 
 ## Entry & Documentation
 
-- [SKILL.md (Router & Dual-Gate Protocol)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/SKILL.md): Primary agent entrypoint — 7-lineage orthogonal routing table with tie-breakers, 3-mode progressive disclosure whitelist, mandatory 5-line Art Direction Brief, and 2x v1->v2 visual self-audit gates (Gate A + Gate B).
+- [SKILL.md (Router & Dual-Gate Protocol)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/SKILL.md): Primary agent entrypoint (v3.1) — 7-lineage orthogonal routing table with tie-breakers, 4-mode progressive disclosure whitelist (including Mode D facelift), `.design-lineage/lock.md` cross-session lock protocol, mandatory 5-line Art Direction Brief, and deterministic + 2x visual dual-gate audit.
 - [README (English)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/README.md): Overview, 2x2 cross-model benchmark, installation, agent protocol, seven lineages, and attribution.
 - [README (简体中文)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/README.zh-CN.md): Chinese documentation for Design Lineage (源流).
 - [Benchmark Protocol (BENCHMARK.md)](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/docs/showcase/BENCHMARK.md): Zero-hint 2x2 blind benchmark control protocol, verbatim Chinese prompt, faithful English translation, and live interactive demo links.
@@ -24,6 +24,7 @@
 - [core/typography-cjk.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/typography-cjk.md): 6 Latin type archetypes paired with free commercial CJK fonts, Bringhurst modular scale & display de-bolding, W3C CLREQ CJK micro-typography, verified CDN table, and UI icon optical rules.
 - [core/primitives.css](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/primitives.css): <= 80-line deterministic CSS primitives (Latin/CJK size-adjust, OKLCH tinted neutrals, micro-tactile depth, concentric radius, CJK prose rules).
 - [identity/naming-logo.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/identity/naming-logo.md): Mode A / Mode C bilingual software naming principles and 16x16px monochrome silhouette SVG logo gates.
+- [scripts/gate-audit.py](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/scripts/gate-audit.py): Zero-dependency Python 3 deterministic static Gate-A audit script (`exit 1` on motion/dead-black/faux-bold/fake-CDN/emoji/SVG-logo/lineage redlines).
 - [visual/narrative-staging.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/visual/narrative-staging.md): Conditional module for narrative illustrations, storyboards, and poster staging only (do not load for pure UI tasks).
 
 ## The Seven Lineages (Select Exactly 1 Per Task)
@@ -61,7 +62,7 @@ Identical zero-hint multi-asset portfolio terminal prompt (EN + live `?lang=zh` 
 ## Agent Usage Protocol
 
 1. Read `SKILL.md` first; never bulk-read all 7 lineages or all `refs/` images.
-2. Select 1 mode (A/B/C) and 1 lineage (`01`-`07`), loading only whitelisted modules.
+2. Select 1 mode (A/B/C/D) and 1 lineage (`01`-`07`), loading only whitelisted modules (and read/write `.design-lineage/lock.md` <= 40 lines for multi-page/iterative repos).
 3. Inspect at most 2-3 orthogonal reference images from `refs/` matching target polarity.
 4. Commit a 5-line Art Direction Brief before writing any HTML/CSS/component code.
-5. Render `v1.png` at 2x via local standard-path Chrome/Edge headless (`--force-device-scale-factor=2`), audit against Gate A + Gate B, fix >= 3 quantified defects into `v2.png`, and re-verify.
+5. Run `python scripts/gate-audit.py <target> --lineage <id>` (`exit 0` required), then render `v1.png` at 2x via local standard-path Chrome/Edge headless (`--force-device-scale-factor=2`), audit against Gate A + Gate B, fix >= 3 quantified defects into `v2.png`, and re-verify.

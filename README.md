@@ -118,13 +118,13 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\design-lineage" -Target 
 
 If a user gives you this repository URL (`https://github.com/Jaqennn/design-lineage`) or invokes `design-lineage`, follow this strict progressive-disclosure protocol — **never bulk-read every lineage or every reference image**:
 
-1. **Triage via [`SKILL.md`](./SKILL.md)**: Select **1 execution mode** (`Mode A`: Naming & SVG Logo, `Mode B`: UI Design / Redesign / Audit, `Mode C`: Full Identity → UI; optional [`visual/narrative-staging.md`](./visual/narrative-staging.md) only for narrative illustrations/storyboards) and **1 lineage** (`01`–`07`).
+1. **Triage via [`SKILL.md`](./SKILL.md)**: Select **1 execution mode** (`Mode A`: Naming & SVG Logo, `Mode B`: UI Design / Redesign / Audit, `Mode C`: Full Identity → UI, `Mode D`: Existing Project Audit & Facelift without touching business logic; optional [`visual/narrative-staging.md`](./visual/narrative-staging.md) only for narrative illustrations/storyboards) and **1 lineage** (`01`–`07`). For multi-page/iterative repos, persist the chosen lineage, tokens, fonts, and exemption in `.design-lineage/lock.md` (`≤ 40` lines) to prevent cross-session drift.
 2. **Load only the mode whitelist**:
    - `Mode A`: [`identity/naming-logo.md`](./identity/naming-logo.md) + 1 `lineages/<id>/LINEAGE.md`.
    - `Mode B`: [`core/physics.md`](./core/physics.md) + [`core/typography-cjk.md`](./core/typography-cjk.md) + [`core/primitives.css`](./core/primitives.css) + 1 `lineages/<id>/LINEAGE.md`.
 3. **Sample 2–3 orthogonal anchor images max**: Read [`core/refs/README.md`](./core/refs/README.md) and the matched `lineages/<id>/refs/README.md`, then inspect only **2–3 images** matching your polarity (1 historical masterwork + 1 modern digital translation + optional typography/data anchor).
 4. **Lock a 5-line Art Direction Brief before coding**: Declare (1) single visual anchor with `≥ 3:1` scale cliff, (2) 1–2 anti-stiffness tension devices, (3) CJK/Latin font pairing with display de-bolding, (4) visual weight budget, and (5) 1 restrained signature gesture (plus any Layer-2 exemption).
-5. **Run the `v1 → v2` 2× Dual-Gate Visual Self-Audit**: Render `v1.png` using local Chrome/Edge headless at `--force-device-scale-factor=2` (never install Playwright/Puppeteer, never scan full disks), inspect the image yourself against **Gate A** (APCA `≥ Lc 75`, non-dead-black OKLCH surfaces, anti-faux-bold CJK, icon cap-height pairing, zero marketing copy/emoji) and **Gate B** (Squint Test, Hierarchy Inversion Test, Tufte Erase Test), enumerate `≥ 3` quantified defects, fix into `v2.png`, and re-verify before delivery.
+5. **Run Deterministic Gate Audit + `v1 → v2` 2× Visual Self-Audit**: First run `python scripts/gate-audit.py <target> --lineage <id>` (zero external deps; non-zero exit blocks delivery on bad transitions, dead `#000`, YaHei faux-bold, fake Google Fonts CDNs, UI emojis, >5-primitive logo SVGs, or lineage redlines). Then render `v1.png` using local Chrome/Edge headless at `--force-device-scale-factor=2` (never install Playwright/Puppeteer, never scan full disks), inspect against **Gate A** and **Gate B** (Squint Test, Hierarchy Inversion Test, Tufte Erase Test), fix `≥ 3` quantified defects into `v2.png`, and re-verify.
 
 ---
 
@@ -156,6 +156,8 @@ design-lineage/
 │   └── refs/                         # 4 typography & margin anchor plates
 ├── identity/
 │   └── naming-logo.md                # First-principles naming (EN/ZH) & 16x16px SVG logo gates
+├── scripts/
+│   └── gate-audit.py                 # Zero-dependency Python 3 deterministic static Gate-A blocker
 ├── lineages/
 │   ├── 01-bauhaus-spatial/           # LINEAGE.md + 4 orthogonal refs
 │   ├── 02-wayfinding-clarity/        # LINEAGE.md + 3 orthogonal refs

@@ -118,13 +118,13 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\design-lineage" -Target 
 
 当你直接把本仓库链接（`https://github.com/Jaqennn/design-lineage`）发给 Claude Code、Codex、Antigravity 或 Cursor 时，Agent 应严格按以下按需加载流程执行（**严禁一次性全量盲读全部源流和参考图**）：
 
-1. **入口分诊（[`SKILL.md`](./SKILL.md)）**：先判定 1 个执行模式（`Mode A` 立名造印 / `Mode B` 筑面排印与审片 / `Mode C` 全案立项；仅在涉及插画分镜与故事长图时按需追加 [`visual/narrative-staging.md`](./visual/narrative-staging.md)），并严格单选 **1 个源流**（`01`–`07`）。
+1. **入口分诊与项目锁（[`SKILL.md`](./SKILL.md)）**：先判定 1 个执行模式（`Mode A` 立名造印 / `Mode B` 筑面排印与审片 / `Mode C` 全案立项 / `Mode D` 存量项目体检与不改业务逻辑的原地整容；仅在涉及插画分镜时按需追加 [`visual/narrative-staging.md`](./visual/narrative-staging.md)），并严格单选 **1 个源流**（`01`–`07`）。多页/多轮项目首轮定案后自动写入 `.design-lineage/lock.md`（`≤ 40` 行），跨会话接手先读锁文件防漂移。
 2. **仅读模式白名单**：
    - `Mode A`：只读 [`identity/naming-logo.md`](./identity/naming-logo.md) + 命中的 1 个 `lineages/<id>/LINEAGE.md`。
    - `Mode B`：只读 [`core/physics.md`](./core/physics.md)、[`core/typography-cjk.md`](./core/typography-cjk.md)、[`core/primitives.css`](./core/primitives.css) + 命中的 1 个 `lineages/<id>/LINEAGE.md`。
 3. **精读 2–3 张正交锚点图**：先读 [`core/refs/README.md`](./core/refs/README.md) 与命中源流的 `refs/README.md`，按当前明暗极性**仅抽取 2–3 张图**（1 张历史原作 + 1 张现代转译 + 必要时 1 张排印/数据锚点）校准色阶、比例与张力。
 4. **写码前锁定「5 行导演构图宣言」**：开工前明确唯一主锚点（字号悬崖 `≥ 3:1`）、1–2 项反死板张力技法、免费商用中西文字体配对与大标题去粗化、视觉权重守恒以及 1 处克制的神来之笔（含合法破例声明）。
-5. **渲染后强制 `v1 → v2` 2× 双门禁看图自批**：调用本机标准路径 Chrome / Edge 无头模式以 `--force-device-scale-factor=2` 渲染 `v1.png`（严禁安装 Playwright/Puppeteer，严禁全盘扫盘），亲自看图过 **Gate A（工程底盘：APCA `≥ Lc 75`、OKLCH 微色温暗底、汉字防伪粗、图标字高配平、零营销废话与 Emoji）** 与 **Gate B（审美把关：眯眼测试、权重倒挂测试、塔夫特擦除测试）**，列出 `≥ 3` 处量化瑕疵并修正重截 `v2.png` 复核后交付。
+5. **确定性脚本门禁 + `v1 → v2` 2× 看图自批**：有 Python 3 环境时，先执行 `python scripts/gate-audit.py <目标路径> --lineage <源流ID>`（零依赖静态扫描动效、纯黑死底、雅黑伪粗、假 CDN、UI Emoji、超 5 原语 Logo 与流派红线，非 0 退出码硬阻断交付）；随后调用本机标准路径 Chrome / Edge 无头模式以 `--force-device-scale-factor=2` 渲染 `v1.png`（严禁安装 Playwright/Puppeteer，严禁全盘扫盘），亲自看图过 **Gate A** 与 **Gate B**（眯眼测试、权重倒挂测试、塔夫特擦除测试），列出 `≥ 3` 处量化瑕疵并修正重截 `v2.png` 复核后交付。
 
 ---
 
@@ -156,6 +156,8 @@ design-lineage/
 │   └── refs/                         # 4 张排印与古典版心锚点图
 ├── identity/
 │   └── naming-logo.md                # 第一性原理中英起名法与 16×16px 黑白剪影 SVG 造印门禁
+├── scripts/
+│   └── gate-audit.py                 # 零依赖 Python 3 静态确定性 Gate A 门禁阻断脚本
 ├── lineages/
 │   ├── 01-bauhaus-spatial/           # LINEAGE.md + 4 张正交锚点图
 │   ├── 02-wayfinding-clarity/        # LINEAGE.md + 3 张正交锚点图

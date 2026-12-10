@@ -2,24 +2,29 @@
 name: design-lineage
 description: >-
   Design-history UI & frontend skill (源流) to kill AI purple slop and generic
-  card dashboards. Translates Bauhaus / Tufte / Swiss Grid / Eastern Ma
-  lineages into OKLCH optical physics, CJK typography physics, software naming
-  & minimalist SVG logos, and 2x headless Chrome visual self-audit (v1→v2).
+  card dashboards. Translates 7 orthogonal design-history lineages (Bauhaus /
+  Wayfinding / Swiss Grid / Eastern Ma / Dark Telemetry / Nordic Tactile /
+  Structural Brutalism) into OKLCH optical physics, CJK typography physics,
+  software naming & minimalist SVG logos, and 2x headless Chrome visual
+  self-audit (v1→v2).
   适用于桌面/Web/移动/TV 界面设计重构、视觉审片、软件起名与 SVG 印记设计。
 ---
 
-# Design Lineage · 源流 v2.1（导演分诊台与双门禁闭环协议）
+# Design Lineage · 源流 v3.0（导演分诊台与双门禁闭环协议）
 
-> 本 Skill 直溯设计史一手源头，采用「**1 导演内核 + 2 确定性基元 + 独立立名造印 + 4 正交源流**」架构，杜绝全量盲读与极简死板。
+> 本 Skill 直溯设计史一手源头，采用「**1 导演内核 + 2 确定性基元 + 独立立名造印 + 7 正交源流**」架构，杜绝全量盲读与极简死板。
 
-## 一、四源流路由表（严格单选 1 个源流，禁止混读）
+## 一、七源流正交路由表（严格单选 1 个源流，禁止混读）
 
-| 源流 ID | 历史血脉与核心气质 | 适配品类与极性路由 | 源流规范 |
+| 源流 ID | 历史血脉与核心气质 | 适配品类与极性边界（严格互斥） | 源流规范 |
 | :--- | :--- | :--- | :--- |
-| `01-bauhaus-spatial` | **包豪斯/乌尔姆 · 空间克制**（默认主力） | 通用效率工具、桌面/移动原生应用、影音播放器、控制面板（明暗双全） | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
-| `02-wayfinding-clarity` | **公共导视 · 信息零噪**（0.5s 秒懂） | 电视 10-foot UI、投屏待机页、仪表盘、车载/状态看板、设置与引导页（暗/高对比优先） | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
-| `03-swiss-editorial` | **瑞士网格 · 出版物秩序**（明暗双全） | 知识库/文档协作、长文阅读器、API 文档、B2B 控制台、高信任度官网 | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
-| `04-organic-ma` | **宋本白口 · 温暖自然「间」**（暖浅优先） | 生活方式/消费应用、个人笔记日记、冥想健康、艺文与日系轻量工具 | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
+| `01-bauhaus-spatial` | **包豪斯/乌尔姆 · 空间克制**（默认主力） | 通用效率工具、跨端实用桌面/移动原生应用、影音播放器、简洁控制面板（明暗双全，理性中性优先） | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
+| `02-wayfinding-clarity` | **公共导视 · 信息零噪**（0.5s 秒懂） | 电视 10-foot UI、投屏待机页、远距状态看板、车载中控、配对引导与系统设置（远距/高对比优先；非高密度实时监控台） | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
+| `03-swiss-editorial` | **瑞士网格 · 出版物秩序**（明暗双全） | 知识库/文档协作、长文阅读器、API 文档、常规 B2B 后台、高信任度企业官网（强秩序文本与专业表格） | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
+| `04-organic-ma` | **宋本白口 · 温暖自然「间」**（暖浅优先） | 东方人文笔记日记、慢阅读/文学写作、冥想健康、茶器艺文与宋本留白轻工具（文楷/仿宋暖米纸面） | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
+| `05-dark-telemetry` | **暗黑精密仪表 · 驾驶舱光学**（深色强制） | 实时可观测监控大盘、金融量化/行情终端、专业音频 DAW/硬件上位机、DevOps 与航天遥测控制台（高密度暗底实时数据流） | [LINEAGE.md](./lineages/05-dark-telemetry/LINEAGE.md) |
+| `06-nordic-tactile` | **北欧人文 · 温润日常器物**（暖浅优先） | 精致消费级任务/日历/习惯应用、专注写作桌面工具、智能家居与温润日常器物软件（北欧人文无衬线 + 柔和曲率轻浮纸卡） | [LINEAGE.md](./lineages/06-nordic-tactile/LINEAGE.md) |
+| `07-structural-brutalism` | **构成主义与粗野 · 先锋结构张力**（冷灰/黑白优先） | 先锋品牌与设计工作室官网、独立字体工坊/展览站、极简工业硬件发布页、极客旗舰实验落地页（1px 裸露结构线 + 极端字号悬崖，严拒网红粗黑边卡通风） | [LINEAGE.md](./lineages/07-structural-brutalism/LINEAGE.md) |
 
 ## 二、三模式按需加载分诊台（严禁跨模式污染上下文）
 
@@ -52,7 +57,8 @@ description: >-
 ### Gate A · 工程底盘合规（硬性一票否决）
 - [ ] **对比与色温**：WCAG 达标且暗色复核 APCA ≥ `Lc 75`；暗底带微色温（非 `#000000` 死黑）、字非纯白 `#FFFFFF`。
 - [ ] **汉字渲染防糊**：跨端无微软雅黑 `500/600` 伪粗体、无 `font-synthesis` 暴力加粗；混排微隙无双倍裂口；端侧安全边距与最小字号（TV ≥ `24px`）达标。
-- [ ] **图标风格与字高配平**：同组功能图标严禁混用“实心面性”与“细线空心”风格（笔画视觉重量必须统一）；文字伴生图标视觉高度须与相邻文字字高（cap-height）保持 `1.0×–1.15×` 配平，严禁缩成远小于汉字的碎点。
+- [ ] **图标风格与字高配平**：无必要不滥配图标；同组功能图标严禁混用“实心面性”与“细线空心”风格（笔画视觉重量必须统一，仅当前选中/激活态允许线转面作状态切换）；文字伴生图标视觉高度须与相邻文字字高（cap-height）保持 `1.0×–1.15×` 配平，严禁缩成远小于汉字的碎点。
+- [ ] **动效零拖沓**：常规交互 `≤ 200ms`（硬上限 `250ms`），复用 `--dl-ease` 且严禁 `transition: all`、首屏瀑布流飘入与卡片大幅悬停上浮，已兜底 `prefers-reduced-motion`。
 - [ ] **全视口自适应防死底**：未通过写死根容器固定宽高（如 `1440px`/`900px`）迎合截屏尺寸，桌面端全视口（含 2K/4K 大屏）延展自然无底部死黑或大片空底。
 - [ ] **零营销废话**：无口号/客服腔/原生 Emoji 图标，文案具备克制器物感。
 

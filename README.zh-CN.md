@@ -15,6 +15,8 @@
 | **Gemini / Antigravity** | **MERIDIAN** — 6 张等大 KPI 卡片 · 霓虹蓝发光 · 40+ 胶囊标签<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-bare.html) · [Raw HTML](./docs/showcase/demos/antigravity-bare.html) · [2880×1800 原图](./docs/showcase/antigravity-bare-en.png) | **DATUM（衡准）** — 暖炭黑暗房 · 撤框立轴 · 估值分位游标<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-skill.html) · [Raw HTML](./docs/showcase/demos/antigravity-skill.html) · [2880×1800 原图](./docs/showcase/antigravity-skill-en.png) |
 | **GPT / Codex** | **Stratum（层序）** — 典型 AI 紫渐变 · 悬浮白卡片 · 装饰性 3D 网格<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-bare.html) · [Raw HTML](./docs/showcase/demos/codex-bare.html) · [2880×1800 原图](./docs/showcase/codex-bare-en.png) | **Caliper（游标）** — 暖纸白瑞士印刷面 · 矿墨色板 · 超额游标卡尺<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-skill.html) · [Raw HTML](./docs/showcase/demos/codex-skill.html) · [2880×1800 原图](./docs/showcase/codex-skill-en.png) |
 
+*注：在线 Demo 为 1440×900 盲测原件逐字节归档（未人工修改一行 CSS，SHA-256 一致），在 2K/4K 大屏下可能保留原定视口外边距。*
+
 > **DATUM（衡准）**的暖炭黑暗房与 **Caliper（游标）**的暖纸白瑞士印刷面，源自**同一套 Skill 与同一条源流**（`03-swiss-editorial`）。源流约束的是光学物理、层级悬崖与排印秩序，而非锁死固定皮肤。
 
 <details>

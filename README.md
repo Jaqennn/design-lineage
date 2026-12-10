@@ -15,6 +15,8 @@ Both Gemini (Antigravity) and GPT (Codex) received the exact same zero-hint busi
 | **Gemini / Antigravity** | **MERIDIAN** — 6 KPI cards · neon blue glow · 40+ pill tags<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-bare.html) · [Raw HTML](./docs/showcase/demos/antigravity-bare.html) · [2880×1800 PNG](./docs/showcase/antigravity-bare-en.png) | **DATUM (衡准)** — Warm charcoal darkroom · frameless axes · percentile gauge<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-skill.html) · [Raw HTML](./docs/showcase/demos/antigravity-skill.html) · [2880×1800 PNG](./docs/showcase/antigravity-skill-en.png) |
 | **GPT / Codex** | **Stratum (层序)** — AI purple · white cards · decorative 3D mesh<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-bare.html) · [Raw HTML](./docs/showcase/demos/codex-bare.html) · [2880×1800 PNG](./docs/showcase/codex-bare-en.png) | **Caliper (游标)** — Warm paper Swiss print · ink palette · excess caliper mark<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-skill.html) · [Raw HTML](./docs/showcase/demos/codex-skill.html) · [2880×1800 PNG](./docs/showcase/codex-skill-en.png) |
 
+*Note: Live demos are preserved verbatim from the 1440×900 benchmark capture (zero manual CSS edits, SHA-256 verified) and may show outer margins on 2K/4K displays.*
+
 > Notice that **DATUM** (warm charcoal darkroom) and **Caliper** (warm paper Swiss print) came from the **same skill and the same lineage** (`03-swiss-editorial`) without locking down a theme or CSS skin. Design Lineage constrains physics, hierarchy, and craft — not visual identity.
 
 <details>

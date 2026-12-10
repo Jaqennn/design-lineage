@@ -20,6 +20,8 @@ This document records the exact zero-hint control protocol, untouched interactiv
 | **GPT / Codex** | Bare Prompt | **Stratum (层序)** | [Live EN](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-bare.html) · [Live 中文](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-bare.html?lang=zh) | [`codex-bare.html`](./demos/codex-bare.html) | [EN](./codex-bare-en.png) · [中文](./codex-bare-zh.png) |
 | **GPT / Codex** | `+ Design Lineage` | **Caliper (游标)** | [Live EN](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-skill.html) · [Live 中文](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-skill.html?lang=zh) | [`codex-skill.html`](./demos/codex-skill.html) | [EN](./codex-skill-en.png) · [中文](./codex-skill-zh.png) |
 
+> **Viewport Note（视口说明）**：Live demos are preserved verbatim from the `1440×900` benchmark capture (zero manual CSS edits, SHA-256 verified) and may show outer margins on 2K/4K displays. 在线 Demo 为 `1440×900` 盲测原件逐字节归档（未人工修改一行 CSS，SHA-256 一致），在 2K/4K 大屏下可能保留原定视口外边距。
+
 ---
 
 ## 2. Original Prompt — Chinese（原版纯业务提示词原文）

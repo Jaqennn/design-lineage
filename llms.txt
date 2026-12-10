@@ -20,7 +20,7 @@
 
 ## Core Modules
 
-- [core/physics.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/physics.md): 7 optical/engineering hard rules (WCAG + APCA >= Lc 75, non-dead-black OKLCH surfaces, concentric radii, zero marketing copy/emoji), Layer-2 intentional exemptions, and 5 anti-stiffness tension laws.
+- [core/physics.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/physics.md): 8 optical/engineering hard rules (WCAG + APCA >= Lc 75, non-dead-black OKLCH surfaces, concentric radii, full-viewport fluidity / anti-fixed-canvas, zero marketing copy/emoji), Layer-2 intentional exemptions, and 5 anti-stiffness tension laws.
 - [core/typography-cjk.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/typography-cjk.md): 6 Latin type archetypes paired with free commercial CJK fonts, Bringhurst modular scale & display de-bolding, W3C CLREQ CJK micro-typography, verified CDN table, and UI icon optical rules.
 - [core/primitives.css](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/primitives.css): <= 80-line deterministic CSS primitives (Latin/CJK size-adjust, OKLCH tinted neutrals, micro-tactile depth, concentric radius, CJK prose rules).
 - [identity/naming-logo.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/identity/naming-logo.md): Mode A / Mode C bilingual software naming principles and 16x16px monochrome silhouette SVG logo gates.

@@ -3,7 +3,7 @@
 
 Zero external dependencies (Python 3 stdlib only, Windows UTF-8 safe).
 Usage:
-    python scripts/gate-audit.py <target_file_or_dir> [--lineage <lineage-id>]
+    python scripts/gate-audit.py <target_file_or_dir> [--lineage <lineage-id>] [--platform mobile|ios|android]
 Exit codes:
     0 = PASS (no hard gate violations found)
     1 = FAIL (one or more hard gate violations found)
@@ -25,8 +25,10 @@ VALID_LINEAGES = (
     "06-nordic-tactile",
     "07-structural-brutalism",
 )
+VALID_PLATFORMS = ("mobile", "ios", "android")
 SCAN_EXTS = {".html", ".htm", ".css", ".scss", ".jsx", ".tsx", ".vue", ".svelte"}
 HTML_EXTS = {".html", ".htm", ".jsx", ".tsx", ".vue", ".svelte"}
+ANDROID_EXTS = {".kt", ".xml"}
 IGNORE_DIRS = {".git", "node_modules", "dist", "build", ".next", "__pycache__", ".venv"}
 
 # Compiled rule patterns
@@ -69,6 +71,23 @@ RE_CARTOON_SHADOW = re.compile(
     r"(?:#000000\b|#000(?![0-9a-fA-F])|black\b|rgb\(\s*0\s*,\s*0\s*,\s*0\s*\))",
     re.I,
 )
+# Mobile / platform patterns
+RE_100VH = re.compile(r"\b100vh\b", re.I)
+RE_100DVH = re.compile(r"\b100dvh\b", re.I)
+RE_VIEWPORT_FIT = re.compile(r"viewport-fit\s*=\s*cover", re.I)
+RE_HOVER_BLOCK = re.compile(r"([^{}\n]*:hover[^{}]*)\{([^{}]*)\}", re.I | re.S)
+RE_VISIBILITY_PROP = re.compile(r"\b(?:opacity|display|visibility)\s*:", re.I)
+RE_ANDROID_DP_FONT = re.compile(r"\bfontSize\s*=\s*\d+(?:\.\d+)?\.dp\b|android:textSize\s*=\s*\"\d+(?:\.\d+)?dp\"", re.I)
+RE_ANDROID_COMPOSE_UI = re.compile(r"@Composable\b")
+RE_ANDROID_LAYOUT = re.compile(r"\b(?:Scaffold|Column|Box|LazyColumn|Surface|Row)\s*\(")
+RE_ANDROID_INSETS = re.compile(
+    r"\b(?:WindowInsets|statusBarsPadding|navigationBarsPadding|imePadding|safeDrawingPadding|systemBarsPadding|contentWindowInsets)\b"
+)
+RE_ANDROID_M3_PURPLE = re.compile(
+    r"\b(?:Purple80|Purple40|PurpleGrey80|dynamicLightColorScheme|dynamicDarkColorScheme)\b"
+    r"|0xFF(?:6750A4|6650A4|D0BCFF)\b|(?:#6750A4|#6650A4|#D0BCFF)\b",
+    re.I,
+)
 
 
 def line_of(text: str, offset: int) -> int:
@@ -95,7 +114,7 @@ def has_primary_yahei(text: str) -> bool:
     return False
 
 
-def audit_file(path: Path, lineage: str | None) -> list[tuple[str, int, str, str]]:
+def audit_file(path: Path, lineage: str | None, platform: str | None) -> list[tuple[str, int, str, str]]:
     raw = path.read_text(encoding="utf-8", errors="replace")
     cleaned = strip_comments(raw)
     lines = cleaned.splitlines()
@@ -105,6 +124,23 @@ def audit_file(path: Path, lineage: str | None) -> list[tuple[str, int, str, str
 
     def add(lineno: int, code: str, hint: str) -> None:
         issues.append((rel, lineno, code, hint))
+
+    # Android native Kotlin/Compose & XML checks when --platform android
+    if ext in ANDROID_EXTS:
+        if platform == "android":
+            for idx, line in enumerate(lines, start=1):
+                if RE_ANDROID_DP_FONT.search(line):
+                    add(idx, "M4-ANDROID-DP-FONTSIZE", "Android 字号严禁写死 dp，必须使用 sp（Compose 用 .sp）以响应系统字体缩放。")
+                m3 = RE_ANDROID_M3_PURPLE.search(line)
+                if m3:
+                    add(idx, "M6-ANDROID-PURPLE-M3", f"禁止默认紫色 Material 3 主题或 Dynamic Color（{m3.group(0)}）覆盖所选源流 OKLCH 色板。")
+            if ext == ".kt" and RE_ANDROID_COMPOSE_UI.search(cleaned) and RE_ANDROID_LAYOUT.search(cleaned):
+                if not RE_ANDROID_INSETS.search(cleaned):
+                    cm = RE_ANDROID_COMPOSE_UI.search(cleaned)
+                    add(line_of(cleaned, cm.start()) if cm else 1, "M5-ANDROID-MISSING-INSETS",
+                        "Android 15+ 强制 Edge-to-Edge，Compose 布局须动态消费 WindowInsets（statusBarsPadding / navigationBarsPadding / imePadding）。")
+        issues.sort(key=lambda item: (item[1], item[2]))
+        return issues
 
     # 1. Motion rules (G1) & Dead black (G2) & Fake Google Fonts CDN (G3-CDN)
     for idx, line in enumerate(lines, start=1):
@@ -175,11 +211,33 @@ def audit_file(path: Path, lineage: str | None) -> list[tuple[str, int, str, str
             if RE_CARTOON_SHADOW.search(line):
                 add(idx, "G6-07-CARTOON-SHADOW", "07-structural-brutalism 严禁网红粗野风硬偏移黑影（如 4px 4px 0 #000），全页应守 box-shadow: none。")
 
+    # 7. Mobile platform checks (--platform mobile|ios|android)
+    if platform in VALID_PLATFORMS:
+        vh_flagged: set[int] = set()
+        for blk in re.finditer(r"\{[^{}]*\}|style\s*=\s*\"[^\"]*\"|style\s*=\s*'[^']*'", cleaned, re.S):
+            seg = blk.group(0)
+            if RE_100VH.search(seg) and not RE_100DVH.search(seg):
+                vm = RE_100VH.search(seg)
+                ln = line_of(cleaned, blk.start() + vm.start())
+                if ln not in vh_flagged:
+                    vh_flagged.add(ln)
+                    add(ln, "M1-BARE-100VH", "移动端禁用裸 100vh（浏览器地址栏伸缩会裁切底栏），请改用或补齐 100dvh。")
+        if ext in {".html", ".htm"} and re.search(r"<(?:head|meta)\b", cleaned, re.I):
+            if not RE_VIEWPORT_FIT.search(cleaned):
+                vp_m = re.search(r"<meta\b[^>]*viewport[^>]*>|<head\b", cleaned, re.I)
+                ln = line_of(cleaned, vp_m.start()) if vp_m else 1
+                add(ln, "M2-MISSING-VIEWPORT-FIT", "移动端 HTML 的 viewport meta 缺失 viewport-fit=cover，无法正确消费安全区 env(safe-area-inset-*)。")
+        for hm in RE_HOVER_BLOCK.finditer(cleaned):
+            if RE_VISIBILITY_PROP.search(hm.group(2)):
+                ln = line_of(cleaned, hm.start())
+                add(ln, "M3-HOVER-VISIBILITY", "移动端禁用 :hover 控制 opacity/display/visibility 显隐操作，请改用显式按钮、左/右滑或长按菜单。")
+
     issues.sort(key=lambda item: (item[1], item[2]))
     return issues
 
 
-def collect_files(target: Path) -> list[Path]:
+def collect_files(target: Path, platform: str | None) -> list[Path]:
+    allowed = SCAN_EXTS | (ANDROID_EXTS if platform == "android" else set())
     if target.is_file():
         return [target]
     found: list[Path] = []
@@ -187,7 +245,7 @@ def collect_files(target: Path) -> list[Path]:
         dirs[:] = sorted(d for d in dirs if d not in IGNORE_DIRS)
         for fn in sorted(files):
             p = Path(root) / fn
-            if p.suffix.lower() in SCAN_EXTS:
+            if p.suffix.lower() in allowed:
                 found.append(p)
     return found
 
@@ -198,8 +256,9 @@ def main() -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
 
     parser = argparse.ArgumentParser(description="Deterministic Gate-A static audit script (v3.1).")
-    parser.add_argument("target", help="Target HTML/CSS/frontend file or directory to audit.")
+    parser.add_argument("target", help="Target HTML/CSS/frontend/mobile file or directory to audit.")
     parser.add_argument("--lineage", choices=VALID_LINEAGES, default=None, help="Optional lineage ID for lineage-specific redlines.")
+    parser.add_argument("--platform", choices=VALID_PLATFORMS, default=None, help="Optional mobile platform target (mobile|ios|android).")
     args = parser.parse_args()
 
     target = Path(args.target)
@@ -207,14 +266,14 @@ def main() -> int:
         print(f"ERROR: target path does not exist: {target}", file=sys.stderr)
         return 2
 
-    files = collect_files(target)
+    files = collect_files(target, args.platform)
     if not files:
         print(f"ERROR: no auditable frontend files found under: {target}", file=sys.stderr)
         return 2
 
     all_issues: list[tuple[str, int, str, str]] = []
     for f in files:
-        all_issues.extend(audit_file(f, args.lineage))
+        all_issues.extend(audit_file(f, args.lineage, args.platform))
 
     if all_issues:
         for fpath, lineno, code, hint in all_issues:
@@ -222,7 +281,8 @@ def main() -> int:
         print(f"\nFAIL: {len(all_issues)} violation(s) found across {len(files)} file(s).")
         return 1
 
-    tag = f" (lineage={args.lineage})" if args.lineage else ""
+    meta = [x for x in (f"lineage={args.lineage}" if args.lineage else "", f"platform={args.platform}" if args.platform else "") if x]
+    tag = f" ({', '.join(meta)})" if meta else ""
     print(f"PASS: 0 violations across {len(files)} file(s){tag}.")
     return 0
 

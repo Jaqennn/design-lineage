@@ -118,7 +118,7 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\design-lineage" -Target 
 
 If a user gives you this repository URL (`https://github.com/Jaqennn/design-lineage`) or invokes `design-lineage`, follow this strict progressive-disclosure protocol — **never bulk-read every lineage or every reference image**:
 
-1. **Triage via [`SKILL.md`](./SKILL.md)**: Select **1 execution mode** (`Mode A`: Naming & SVG Logo, `Mode B`: UI Design / Redesign / Audit, `Mode C`: Full Identity → UI, `Mode D`: Existing Project Audit & Facelift without touching business logic; optional [`visual/narrative-staging.md`](./visual/narrative-staging.md) only for narrative illustrations/storyboards) and **1 lineage** (`01`–`07`). For multi-page/iterative repos, persist the chosen lineage, tokens, fonts, and exemption in `.design-lineage/lock.md` (`≤ 40` lines) to prevent cross-session drift.
+1. **Triage via [`SKILL.md`](./SKILL.md)**: Select **1 execution mode** (`Mode A`: Naming & SVG Logo, `Mode B`: UI Design / Redesign / Audit, `Mode C`: Full Identity → UI, `Mode D`: Existing Project Audit & Facelift without touching business logic; conditionally load [`core/mobile-touch.md`](./core/mobile-touch.md) only for iOS / Android / mobile web tasks, and [`visual/narrative-staging.md`](./visual/narrative-staging.md) only for narrative illustrations/storyboards — zero extra tokens on desktop/TV tasks) and **1 lineage** (`01`–`07`). For multi-page/iterative repos, persist the chosen lineage, tokens, fonts, and exemption in `.design-lineage/lock.md` (`≤ 40` lines) to prevent cross-session drift.
 2. **Load only the mode whitelist**:
    - `Mode A`: [`identity/naming-logo.md`](./identity/naming-logo.md) + 1 `lineages/<id>/LINEAGE.md`.
    - `Mode B`: [`core/physics.md`](./core/physics.md) + [`core/typography-cjk.md`](./core/typography-cjk.md) + [`core/primitives.css`](./core/primitives.css) + 1 `lineages/<id>/LINEAGE.md`.
@@ -152,7 +152,8 @@ design-lineage/
 ├── core/
 │   ├── physics.md                    # 3-layer optical physics, exemptions & tension laws
 │   ├── typography-cjk.md             # 6 Latin archetypes, free commercial CJK pairings, W3C CLREQ & icon optics
-│   ├── primitives.css                # <= 80-line deterministic OKLCH, CJK & concentric-radius primitives
+│   ├── mobile-touch.md               # On-demand iOS (SwiftUI) / Android (Compose) / mobile web touch ergonomics
+│   ├── primitives.css                # <= 100-line deterministic OKLCH, CJK & concentric-radius primitives
 │   └── refs/                         # 4 typography & margin anchor plates
 ├── identity/
 │   └── naming-logo.md                # First-principles naming (EN/ZH) & 16x16px SVG logo gates

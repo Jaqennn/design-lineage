@@ -47,6 +47,7 @@ description: >-
   - **先体检**：优先执行 `python scripts/gate-audit.py <目标路径>` 扫出动效、纯黑、伪粗体、假 CDN、Emoji 与 SVG 硬伤；
   - **锁源流**：按路由表锁定 1 条目标源流并读取 Mode B 白名单（若项目已有 `.design-lineage/lock.md` 则优先遵从）；
   - **仅换骨相**：仅重构设计骨相（OKLCH Token、字阶与双栈字体、容器高程、图标减法与动效阻尼），**严禁破坏原有状态流与业务逻辑**。
+- **条件按需 · 移动端双平台触控物理底盘（仅当任务涉及 iOS / Android / 跨端手机 App 或移动端竖屏原型设计、开发、审片时加载）**：追加必读 [core/mobile-touch.md](./core/mobile-touch.md)；**纯桌面软件、宽屏 Web 与 TV 端任务严禁加载**（零额外 Token 开销）。
 - **条件按需 · 视觉叙事与插画调度（仅当任务涉及生成/导演插画、连环典故、绘本、海报主视觉或故事长图时加载）**：追加必读 [visual/narrative-staging.md](./visual/narrative-staging.md)；**纯软件 / Web UI 任务严禁加载**（零额外 Token 开销）。
 
 ### 跨会话项目锁文件协议（`.design-lineage/lock.md`，≤ 40 行）
@@ -69,7 +70,7 @@ description: >-
 - **无头浏览器防卡死纪律**：截图核验优先直接探测标准安装路径下的本机 Chrome 或 Edge（如 Windows 下 `Program Files` 标准路径）并默认开启 `2x` 高清缩放（`--force-device-scale-factor=2`，防止 `1x` 灰度抗锯齿导致小字与 `1px` 纸棱发朦），**严禁全盘递归扫描 `C:\` 查找浏览器，也严禁私自安装 Playwright / Puppeteer**，防止命令行挂死超时。
 
 ### Gate A · 工程底盘合规（硬性一票否决）
-- [ ] **静态确定性门禁（优先阻断）**：有 Python 3 环境时，交付前必须执行 `python scripts/gate-audit.py <目标路径> --lineage <源流ID>`，返回非 `0`（`FAIL`）严禁交付，须修至 `PASS`（`exit 0`）。
+- [ ] **静态确定性门禁（优先阻断）**：有 Python 3 环境时，交付前必须执行 `python scripts/gate-audit.py <目标路径> --lineage <源流ID>`（移动端追加 `--platform mobile|ios|android`），返回非 `0`（`FAIL`）严禁交付，须修至 `PASS`（`exit 0`）。
 - [ ] **对比与色温**：WCAG 达标且暗色复核 APCA ≥ `Lc 75`；暗底带微色温（非 `#000000` 死黑）、字非纯白 `#FFFFFF`。
 - [ ] **汉字渲染防糊**：跨端无微软雅黑 `500/600` 伪粗体、无 `font-synthesis` 暴力加粗；混排微隙无双倍裂口；端侧安全边距与最小字号（TV ≥ `24px`）达标。
 - [ ] **图标风格与字高配平**：无必要不滥配图标；同组功能图标严禁混用“实心面性”与“细线空心”风格（笔画视觉重量必须统一，仅当前选中/激活态允许线转面作状态切换）；文字伴生图标视觉高度须与相邻文字字高（cap-height）保持 `1.0×–1.15×` 配平，严禁缩成远小于汉字的碎点。

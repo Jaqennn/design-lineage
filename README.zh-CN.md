@@ -118,7 +118,7 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\design-lineage" -Target 
 
 当你直接把本仓库链接（`https://github.com/Jaqennn/design-lineage`）发给 Claude Code、Codex、Antigravity 或 Cursor 时，Agent 应严格按以下按需加载流程执行（**严禁一次性全量盲读全部源流和参考图**）：
 
-1. **入口分诊与项目锁（[`SKILL.md`](./SKILL.md)）**：先判定 1 个执行模式（`Mode A` 立名造印 / `Mode B` 筑面排印与审片 / `Mode C` 全案立项 / `Mode D` 存量项目体检与不改业务逻辑的原地整容；仅在涉及插画分镜时按需追加 [`visual/narrative-staging.md`](./visual/narrative-staging.md)），并严格单选 **1 个源流**（`01`–`07`）。多页/多轮项目首轮定案后自动写入 `.design-lineage/lock.md`（`≤ 40` 行），跨会话接手先读锁文件防漂移。
+1. **入口分诊与项目锁（[`SKILL.md`](./SKILL.md)）**：先判定 1 个执行模式（`Mode A` 立名造印 / `Mode B` 筑面排印与审片 / `Mode C` 全案立项 / `Mode D` 存量项目体检与不改业务逻辑的原地整容；仅在涉及 iOS / Android / 移动端竖屏原型时按需加载 [`core/mobile-touch.md`](./core/mobile-touch.md)，仅在涉及插画分镜时加载 [`visual/narrative-staging.md`](./visual/narrative-staging.md)，纯桌面/TV 零额外 Token），并严格单选 **1 个源流**（`01`–`07`）。多页/多轮项目首轮定案后自动写入 `.design-lineage/lock.md`（`≤ 40` 行），跨会话接手先读锁文件防漂移。
 2. **仅读模式白名单**：
    - `Mode A`：只读 [`identity/naming-logo.md`](./identity/naming-logo.md) + 命中的 1 个 `lineages/<id>/LINEAGE.md`。
    - `Mode B`：只读 [`core/physics.md`](./core/physics.md)、[`core/typography-cjk.md`](./core/typography-cjk.md)、[`core/primitives.css`](./core/primitives.css) + 命中的 1 个 `lineages/<id>/LINEAGE.md`。
@@ -152,7 +152,8 @@ design-lineage/
 ├── core/
 │   ├── physics.md                    # 三层弹性光学物理、意图豁免与 5 条反死板张力法则
 │   ├── typography-cjk.md             # 六大西文祖师爷字体、免费商用中文配对、W3C CLREQ 与图标光学律
-│   ├── primitives.css                # <= 80 行确定性 OKLCH、CJK 微排印与同心圆角基元
+│   ├── mobile-touch.md               # 条件按需模块：iOS (SwiftUI) / Android (Compose) / 移动端 Web 触控物理底盘
+│   ├── primitives.css                # <= 100 行确定性 OKLCH、CJK 微排印与同心圆角基元
 │   └── refs/                         # 4 张排印与古典版心锚点图
 ├── identity/
 │   └── naming-logo.md                # 第一性原理中英起名法与 16×16px 黑白剪影 SVG 造印门禁

@@ -22,9 +22,10 @@
 
 - [core/physics.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/physics.md): 8 optical/engineering hard rules (WCAG + APCA >= Lc 75, non-dead-black OKLCH surfaces, concentric radii, full-viewport fluidity / anti-fixed-canvas, zero marketing copy/emoji), Layer-2 intentional exemptions, and 5 anti-stiffness tension laws.
 - [core/typography-cjk.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/typography-cjk.md): 6 Latin type archetypes paired with free commercial CJK fonts, Bringhurst modular scale & display de-bolding, W3C CLREQ CJK micro-typography, verified CDN table, and UI icon optical rules.
+- [core/mobile-touch.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/mobile-touch.md): Conditional on-demand mobile touch ergonomics chassis for iOS (SwiftUI/HIG), Android (Material 3/Jetpack Compose Edge-to-Edge & anti-Material-You pollution), cross-platform apps, and mobile web prototypes (do not load for desktop/TV tasks).
 - [core/primitives.css](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/core/primitives.css): <= 80-line deterministic CSS primitives (Latin/CJK size-adjust, OKLCH tinted neutrals, micro-tactile depth, concentric radius, CJK prose rules).
 - [identity/naming-logo.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/identity/naming-logo.md): Mode A / Mode C bilingual software naming principles and 16x16px monochrome silhouette SVG logo gates.
-- [scripts/gate-audit.py](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/scripts/gate-audit.py): Zero-dependency Python 3 deterministic static Gate-A audit script (`exit 1` on motion/dead-black/faux-bold/fake-CDN/emoji/SVG-logo/lineage redlines).
+- [scripts/gate-audit.py](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/scripts/gate-audit.py): Zero-dependency Python 3 deterministic static Gate-A audit script (`--lineage` and `--platform mobile|ios|android`, `exit 1` on hard redlines).
 - [visual/narrative-staging.md](https://raw.githubusercontent.com/Jaqennn/design-lineage/main/visual/narrative-staging.md): Conditional module for narrative illustrations, storyboards, and poster staging only (do not load for pure UI tasks).
 
 ## The Seven Lineages (Select Exactly 1 Per Task)

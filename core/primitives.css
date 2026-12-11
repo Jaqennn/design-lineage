@@ -1,14 +1,14 @@
-/* Design Lineage (源流) v2.1 — Deterministic CSS Primitives (<= 100 lines) */
+/* UI Aesthetic Director v2.1 — Deterministic CSS Primitives (<= 100 lines) */
 
 /* 1. Latin/Numeral Optical Size-Adjust (+4%–6% to match CJK visual weight) */
 @font-face {
-  font-family: "DL-Mix";
+  font-family: "UAD-Mix";
   src: local("Inter"), local("SF Pro Display"), local("Segoe UI");
   unicode-range: U+0020-007E, U+00A0-00FF;
   size-adjust: 105%;
 }
 @font-face {
-  font-family: "DL-Mix";
+  font-family: "UAD-Mix";
   src: local("HarmonyOS Sans SC"), local("MiSans"), local("PingFang SC"),
        local("Noto Sans CJK SC"), local("Source Han Sans SC"), local("Microsoft YaHei");
   unicode-range: U+2014, U+2018-201D, U+2026, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF;
@@ -17,47 +17,47 @@
 
 :root {
   /* 2. OKLCH Non-Dead-Black Tinted Neutral Surfaces (C = 0.008–0.014) */
-  --dl-dark-canvas:     oklch(16.5% 0.012 255); /* Cool slate charcoal */
-  --dl-dark-surface:    oklch(22.0% 0.013 255); /* Lifted Z+1 surface */
-  --dl-dark-elevated:   oklch(28.0% 0.014 255); /* Z+2 popover/control */
-  --dl-dark-ink:        oklch(95.2% 0.005 85);  /* Soft warm off-white */
-  --dl-dark-ink-sub:    oklch(72.5% 0.008 255); /* APCA >= Lc 60 */
+  --uad-dark-canvas:     oklch(16.5% 0.012 255); /* Cool slate charcoal */
+  --uad-dark-surface:    oklch(22.0% 0.013 255); /* Lifted Z+1 surface */
+  --uad-dark-elevated:   oklch(28.0% 0.014 255); /* Z+2 popover/control */
+  --uad-dark-ink:        oklch(95.2% 0.005 85);  /* Soft warm off-white */
+  --uad-dark-ink-sub:    oklch(72.5% 0.008 255); /* APCA >= Lc 60 */
 
   /* Neutral Light Baseline (Lineages override warm/cool surface tint) */
-  --dl-light-canvas:    oklch(97.5% 0 0);       /* Neutral light canvas */
-  --dl-light-surface:   oklch(99.5% 0 0);       /* Elevated light surface */
-  --dl-light-ink:       oklch(22.0% 0 0);       /* Neutral primary ink */
-  --dl-light-ink-sub:   oklch(48.0% 0 0);       /* Neutral secondary ink */
+  --uad-light-canvas:    oklch(97.5% 0 0);       /* Neutral light canvas */
+  --uad-light-surface:   oklch(99.5% 0 0);       /* Elevated light surface */
+  --uad-light-ink:       oklch(22.0% 0 0);       /* Neutral primary ink */
+  --uad-light-ink-sub:   oklch(48.0% 0 0);       /* Neutral secondary ink */
 
   /* 3. Precision Functional Signals (<= 3.5% screen area) */
-  --dl-signal-blue:     oklch(71.0% 0.155 248); /* Lifted dark-safe info */
-  --dl-signal-amber:    oklch(78.0% 0.155 68);  /* Braun primary action */
-  --dl-signal-green:    oklch(74.0% 0.145 155); /* Ready / connected */
-  --dl-signal-red:      oklch(65.0% 0.185 25);  /* Destructive / alert */
+  --uad-signal-blue:     oklch(71.0% 0.155 248); /* Lifted dark-safe info */
+  --uad-signal-amber:    oklch(78.0% 0.155 68);  /* Braun primary action */
+  --uad-signal-green:    oklch(74.0% 0.145 155); /* Ready / connected */
+  --uad-signal-red:      oklch(65.0% 0.185 25);  /* Destructive / alert */
 
   /* 4. Micro-Tactile Depth (Neutral Base; Lineage Overrides Tint) */
-  --dl-shadow-seam:     -2px 0 6px oklch(24% 0 0 / 0.048);         /* Spine seam over sidebar */
-  --dl-shadow-chip:     0 1px 2px oklch(24% 0 0 / 0.055);          /* Active item / micro-chip */
-  --dl-bevel-top:       inset 0 1px 0 oklch(100% 0 0 / 0.82);      /* 1px light top edge bevel */
-  --dl-bevel-dark:      inset 0 1px 0 oklch(100% 0 0 / 0.07);      /* 1px dark top edge bevel */
+  --uad-shadow-seam:     -2px 0 6px oklch(24% 0 0 / 0.048);         /* Spine seam over sidebar */
+  --uad-shadow-chip:     0 1px 2px oklch(24% 0 0 / 0.055);          /* Active item / micro-chip */
+  --uad-bevel-top:       inset 0 1px 0 oklch(100% 0 0 / 0.82);      /* 1px light top edge bevel */
+  --uad-bevel-dark:      inset 0 1px 0 oklch(100% 0 0 / 0.07);      /* 1px dark top edge bevel */
 
   /* 5. Concentric Radius Formula (R_inner = R_outer - Padding) */
-  --dl-r-outer: 24px;
-  --dl-pad-box: 12px;
-  --dl-r-inner: calc(var(--dl-r-outer) - var(--dl-pad-box));
+  --uad-r-outer: 24px;
+  --uad-pad-box: 12px;
+  --uad-r-inner: calc(var(--uad-r-outer) - var(--uad-pad-box));
 
-  --dl-font-sans: "DL-Mix", "Inter", -apple-system, BlinkMacSystemFont,
+  --uad-font-sans: "UAD-Mix", "Inter", -apple-system, BlinkMacSystemFont,
     "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Noto Sans CJK SC",
     "Microsoft YaHei", sans-serif;
-  --dl-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dl-dur-snap:  80ms;  /* Tabs, active press, instant reveal */
-  --dl-dur-ui:    120ms; /* Hover, toggle, micro-tactile feedback */
-  --dl-dur-layer: 180ms; /* Popover, drawer, dialog enter (exit uses --dl-dur-ui) */
+  --uad-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --uad-dur-snap:  80ms;  /* Tabs, active press, instant reveal */
+  --uad-dur-ui:    120ms; /* Hover, toggle, micro-tactile feedback */
+  --uad-dur-layer: 180ms; /* Popover, drawer, dialog enter (exit uses --uad-dur-ui) */
 }
 
 /* 6. W3C CLREQ CJK Micro-Typography & Anti-Faux-Bold */
-.dl-cjk-prose {
-  font-family: var(--dl-font-sans);
+.uad-cjk-prose {
+  font-family: var(--uad-font-sans);
   letter-spacing: 0;
   line-height: 1.65;
   line-break: strict;
@@ -70,17 +70,17 @@
 }
 
 /* 7. Optical Tracking, Tabular Data & Concentric Containers */
-.dl-display-latin { letter-spacing: -0.03em; line-height: 1.1; }
-.dl-kicker-cjk    { letter-spacing: 0.08em; }      /* Strictly 2–6 CJK chars */
-.dl-caps-tag      { letter-spacing: 0.08em; text-transform: uppercase; }
-.dl-tabular       { font-variant-numeric: tabular-nums; }
-.dl-concentric-outer { border-radius: var(--dl-r-outer); padding: var(--dl-pad-box); }
-.dl-concentric-inner { border-radius: var(--dl-r-inner); }
-.dl-center-row    { display: flex; align-items: center; } /* Neutralize YaHei baseline shift */
+.uad-display-latin { letter-spacing: -0.03em; line-height: 1.1; }
+.uad-kicker-cjk    { letter-spacing: 0.08em; }      /* Strictly 2–6 CJK chars */
+.uad-caps-tag      { letter-spacing: 0.08em; text-transform: uppercase; }
+.uad-tabular       { font-variant-numeric: tabular-nums; }
+.uad-concentric-outer { border-radius: var(--uad-r-outer); padding: var(--uad-pad-box); }
+.uad-concentric-inner { border-radius: var(--uad-r-inner); }
+.uad-center-row    { display: flex; align-items: center; } /* Neutralize YaHei baseline shift */
 
 /* 8. 4K / Multi-Viewport Fluid Scaling & Editorial Shell */
 html { font-size: clamp(16px, 0.25vw + 12.4px, 19px); }
-.dl-shell { width: min(100% - clamp(2rem, 6vw, 8rem), 92rem); margin-inline: auto; }
+.uad-shell { width: min(100% - clamp(2rem, 6vw, 8rem), 92rem); margin-inline: auto; }
 
 /* 9. Accessibility Reduced-Motion Fallback */
 @media (prefers-reduced-motion: reduce) {

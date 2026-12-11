@@ -138,7 +138,7 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\design-lineage" -Target 
 | `02-wayfinding-clarity` | **奥托·艾舍 / 维涅里 / 塔夫特** — 0.5 秒远距秒懂、`0°/45°/90°` 象形拓扑、极致数据墨水比 | 电视 10-foot UI、投屏待机页、轻量化宏观状态看板、车载中控、配对引导页（暗/高对比优先） | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
 | `03-swiss-editorial` | **穆勒-布罗克曼 / 霍夫曼 / 鲁德** — 数学网格、极端字号悬崖（`≥ 3.5:1`）、撤框立轴 | 知识库、API 文档、长文阅读器、常规 B2B 后台、高信任度官网（暖纸白 & 暖炭黑暗房双全） | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
 | `04-organic-ma` | **宋本白口 · 温暖自然「间（Ma）」** — 48–56% 高留白、天头宽于地脚、收中宫人文汉字与大地低饱和色 | 东方人文笔记日记、慢阅读写作、冥想健康、茶器艺文与宋本轻器物应用（暖浅优先） | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
-| `05-dark-telemetry` | **Tektronix CRT / 阿波罗 DSKY / NASA 玻璃座舱** — 夜航零眩光暗房、荧光标尺与监控—读数—指令隔离 | 实时可观测监控大盘、金融量化/行情终端、专业音频 DAW、DevOps 与硬件遥测台（深色强制） | [LINEAGE.md](./lineages/05-dark-telemetry/LINEAGE.md) |
+| `05-dark-telemetry` | **Tektronix CRT / 阿波罗 DSKY / Linear Insights** — 夜航零眩光暗房、荧光标尺与监控—读数—指令隔离 | 实时可观测监控大盘、金融量化/行情终端、专业音频 DAW、DevOps 与硬件遥测台（深色强制） | [LINEAGE.md](./lineages/05-dark-telemetry/LINEAGE.md) |
 | `06-nordic-tactile` | **阿尔瓦·阿尔托曲木 / Kaj Franck 瓷釉 / Things 3 & Ulysses** — 漫射浅灰底槽、柔和曲率与毫米级纸面浮起 | 精致消费级任务/日历/习惯应用、专注写作桌面工具、智能家居与温润日常软件（清透浅色优先） | [LINEAGE.md](./lineages/06-nordic-tactile/LINEAGE.md) |
 | `07-structural-brutalism` | **利西茨基构成主义 / 粗野清水混凝土 / 欧洲先锋字体工坊** — `1px` 裸露骨架、`≥ 5:1` 悬崖与冷峻水泥灰 | 先锋品牌与设计工作室官网、独立字体工坊/展览站、极简工业硬件发布页、极客旗舰站（冷灰/黑白优先） | [LINEAGE.md](./lineages/07-structural-brutalism/LINEAGE.md) |
 

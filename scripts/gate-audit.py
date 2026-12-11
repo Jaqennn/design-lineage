@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Deterministic static Gate-A audit script for Design Lineage / Skill v3.1.
+"""Deterministic static Gate-A audit script for Design Lineage / Skill v3.3.
 
 Zero external dependencies (Python 3 stdlib only, Windows UTF-8 safe).
 Usage:
-    python scripts/gate-audit.py <target_file_or_dir> [--lineage <lineage-id>] [--platform mobile|ios|android]
+    python scripts/gate-audit.py <target_file_or_dir> [--lineage <lineage-id>] [--platform mobile|ios|android] [--surface tv|hardware]
 Exit codes:
     0 = PASS (no hard gate violations found)
     1 = FAIL (one or more hard gate violations found)
@@ -14,6 +14,7 @@ import argparse
 import os
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 VALID_LINEAGES = (
@@ -114,7 +115,144 @@ def has_primary_yahei(text: str) -> bool:
     return False
 
 
-def audit_file(path: Path, lineage: str | None, platform: str | None) -> list[tuple[str, int, str, str]]:
+# Scope ranks let a named device screen take precedence over a generic <main>
+# regardless of source order. A fragment or a screen-only page needs no marker.
+SCREEN_NAMES = {"screen", "tv", "hardware", "device-screen", "tv-screen", "hardware-screen", "display-screen", "physical-screen"}
+BENCH_NAMES = {"bench", "testbench", "test-bench", "test-stand", "debug-bench", "dev-bench", "test-rig"}
+VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
+DEBUG_LABEL = re.compile(r"场景预览|状态预览|台架测试|\[P\]|(?<![a-z0-9_])demo(?![a-z0-9_])", re.I)
+# Visit markup strings in executable scripts, including HTML returned by template helpers.
+JS_REGEX = r"""(?<=[(=,:!])\s*/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+/[a-z]*"""
+JS_TOKEN = re.compile(
+    JS_REGEX + r"""|//[^\n]*|/\*.*?\*/|(?P<literal>"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\x60(?:\\.|[^\x60\\])*\x60)""",
+    re.S,
+)
+DOM_NODE = r"""(?:document\.)?(?:getElementById|querySelector)\(\s*["']#?([\w-]+)["']\s*\)"""
+DOM_ALIAS = re.compile(r"(\w+)\s*=\s*" + DOM_NODE)
+DOM_WRITE = re.compile(r"(?:" + DOM_NODE + r"|(\w+))\s*\.\s*(innerHTML|outerHTML|textContent)\s*=\s*")
+
+
+class MarkupAudit(HTMLParser):
+    def __init__(self, surface, report, start_line=1, scope=0):
+        super().__init__(convert_charrefs=True)
+        self.surface = surface
+        self.report = report
+        self.start_line = start_line
+        self.scope = scope
+        self.stack = []
+        self.screen_rank = scope
+        self.ids = {}
+        self.visible_scopes = set()
+        self.labels = []
+        self.scripts = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(reversed(attrs))  # HTML uses the first occurrence of a duplicate attribute.
+        names = set((attrs.get("class") or attrs.get("classname") or "").split())
+        element_id = attrs.get("id")
+        names.add(element_id)
+        scope = self.stack[-1][1] if self.stack else self.scope
+        if scope < 0 or names & BENCH_NAMES or {"data-test-bench", "data-bench"} & attrs.keys():
+            scope = -1
+        elif names & SCREEN_NAMES or "data-device-screen" in attrs or attrs.get("data-surface") in ("tv", "hardware"):
+            scope = 2
+        elif tag == "main" or attrs.get("role") == "main":
+            scope = max(1, scope)
+        self.screen_rank = max(self.screen_rank, scope)
+        if element_id:
+            self.ids[element_id] = scope
+        line = self.start_line + self.getpos()[0] - 1
+        if tag == "canvas":
+            role = attrs.get("data-canvas-role")
+            if role in ("telemetry", "media", "interactive"):
+                self.report(line, "G7-CANVAS-ROLE", f"WARN: canvas ({role}) 须在 Gate B 核验真实数据、媒体或交互绑定。")
+            else:
+                self.report(line, "G7-CANVAS", "canvas 缺少有效的 data-canvas-role（telemetry|media|interactive）。")
+        if tag in ("button", "input", "select", "textarea", "img"):
+            self.visible_scopes.add(scope)
+        if self.surface and scope >= 0:
+            for attr in ("aria-label", "title", "alt", "placeholder"):
+                self.note_labels(attrs.get(attr) or "", scope, line)
+            if tag == "input":
+                self.note_labels(attrs.get("value") or "", scope, line)
+        if tag not in VOID_TAGS:
+            self.stack.append((tag, scope, attrs.get("type") or ""))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID_TAGS:
+            self.stack.pop()
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                return
+
+    def note_labels(self, content, scope, line):
+        for m in DEBUG_LABEL.finditer(content):
+            self.labels.append((scope, line + content.count("\n", 0, m.start()), m.group()))
+
+    def handle_data(self, data):
+        tag, scope, kind = self.stack[-1] if self.stack else ("", self.scope, "")
+        line = self.start_line + self.getpos()[0] - 1
+        if tag == "script":
+            if kind in ("text/html", "text/x-template"):
+                fragment = MarkupAudit(self.surface, self.report, line, scope)
+                fragment.feed(data)
+                fragment.close()
+                self.labels.extend(fragment.labels)
+            elif kind in ("", "module", "text/javascript", "application/javascript"):
+                self.scripts.append((data, line, scope))
+        elif self.surface and data.strip() and tag not in ("style", "title", "head"):
+            self.visible_scopes.add(scope)
+            self.note_labels(data, scope, line)
+
+    def audit_script(self, js, line, scope):
+        # Resolve literal DOM mounts before considering a returned HTML fragment.
+        # A mixed screen/bench renderer has no safe default for unbound helpers.
+        aliases = dict(DOM_ALIAS.findall(js))
+        writes = {}
+        mounts = set()
+        for m in DOM_WRITE.finditer(js):
+            target = m[1] or aliases.get(m[2], m[2])
+            dest = self.ids.get(target)
+            mounts.add(dest)
+            writes[m.end()] = dest
+        screen_only = (self.screen_rank in mounts and mounts <= {self.screen_rank, None}
+                       and self.visible_scopes <= {self.screen_rank} and -1 not in self.ids.values())
+        for m in JS_TOKEN.finditer(js):
+            if not m["literal"]:
+                continue
+            content = m["literal"][1:-1]
+            if "<" not in content and not (self.surface and m.start() in writes):
+                continue
+            dest = writes.get(m.start())
+            if dest is None:
+                if scope == self.screen_rank or screen_only:
+                    dest = self.screen_rank
+                else:
+                    dest = -1
+            first_line = line + js.count("\n", 0, m.start())
+            content = re.sub(r"""\\(["\x27\x60])""", r"\1", content)
+            if re.search(r"<[a-z][\w:-]*(?:\s|/?>)", content, re.I):
+                fragment = MarkupAudit(self.surface, self.report, first_line, dest)
+                fragment.feed(content)
+                fragment.close()
+                self.labels.extend(fragment.labels)
+            elif self.surface and m.start() in writes and dest >= 0:
+                self.note_labels(content, dest, first_line)
+
+    def finish(self):
+        self.close()
+        for js, line, scope in self.scripts:
+            self.audit_script(js, line, scope)
+        for scope, line, label in sorted(set(self.labels)):
+            if scope == self.screen_rank:
+                self.report(line, "G8-SURFACE-DEBUG", f"实体主屏包含调试字样「{label}」，请移至外框下方的独立台架。")
+
+
+def audit_file(path: Path, lineage: str | None, platform: str | None, surface: str | None = None) -> list[tuple[str, int, str, str]]:
     raw = path.read_text(encoding="utf-8", errors="replace")
     cleaned = strip_comments(raw)
     lines = cleaned.splitlines()
@@ -181,6 +319,9 @@ def audit_file(path: Path, lineage: str | None, platform: str | None) -> list[tu
 
     # 4. Native Emoji Pollution in UI elements (G4) & 5. Inline SVG Logo Gate (G5)
     if ext in HTML_EXTS:
+        markup = MarkupAudit(surface, add)
+        markup.feed(cleaned)
+        markup.finish()
         emoji_lines: set[int] = set()
         for tm in RE_UI_TAG.finditer(cleaned):
             for em in RE_EMOJI.finditer(tm.group(2)):
@@ -255,10 +396,11 @@ def main() -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="Deterministic Gate-A static audit script (v3.1).")
+    parser = argparse.ArgumentParser(description="Deterministic Gate-A static audit script (v3.3).")
     parser.add_argument("target", help="Target HTML/CSS/frontend/mobile file or directory to audit.")
     parser.add_argument("--lineage", choices=VALID_LINEAGES, default=None, help="Optional lineage ID for lineage-specific redlines.")
     parser.add_argument("--platform", choices=VALID_PLATFORMS, default=None, help="Optional mobile platform target (mobile|ios|android).")
+    parser.add_argument("--surface", choices=("tv", "hardware"), help="Audit debug labels inside a physical screen.")
     args = parser.parse_args()
 
     target = Path(args.target)
@@ -273,15 +415,20 @@ def main() -> int:
 
     all_issues: list[tuple[str, int, str, str]] = []
     for f in files:
-        all_issues.extend(audit_file(f, args.lineage, args.platform))
+        all_issues.extend(audit_file(f, args.lineage, args.platform, args.surface))
 
-    if all_issues:
-        for fpath, lineno, code, hint in all_issues:
-            print(f"{fpath}:{lineno} [{code}] {hint}")
-        print(f"\nFAIL: {len(all_issues)} violation(s) found across {len(files)} file(s).")
+    violations = 0
+    for fpath, lineno, code, hint in all_issues:
+        print(f"{fpath}:{lineno} [{code}] {hint}")
+        if code != "G7-CANVAS-ROLE":
+            violations += 1
+    if violations:
+        print(f"\nFAIL: {violations} violation(s) found across {len(files)} file(s).")
         return 1
 
     meta = [x for x in (f"lineage={args.lineage}" if args.lineage else "", f"platform={args.platform}" if args.platform else "") if x]
+    if args.surface:
+        meta.append(f"surface={args.surface}")
     tag = f" ({', '.join(meta)})" if meta else ""
     print(f"PASS: 0 violations across {len(files)} file(s){tag}.")
     return 0

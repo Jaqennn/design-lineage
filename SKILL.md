@@ -1,25 +1,27 @@
 ---
 name: design-lineage
 description: >-
-  Design-history UI & frontend skill (源流) to kill AI purple slop and generic
-  card dashboards. Translates 7 orthogonal design-history lineages (Bauhaus /
-  Wayfinding / Swiss Grid / Eastern Ma / Dark Telemetry / Nordic Tactile /
-  Structural Brutalism) into OKLCH optical physics, CJK typography physics,
-  software naming & minimalist SVG logos, and 2x headless Chrome visual
-  self-audit (v1→v2).
-  适用于桌面/Web/移动/TV 界面设计重构、视觉审片、软件起名与 SVG 印记设计。
+  Production UI aesthetic director, design-history translation system, visual
+  critique engine, software naming & SVG logo/icon director for desktop, web,
+  mobile, and 10-foot TV software. Use when designing or redesigning interfaces,
+  auditing screenshots for visual tension/hierarchy, crafting software names,
+  or designing minimalist SVG logos and functional UI icons.
 ---
 
-# Design Lineage · 源流 v3.2（导演分诊台与双门禁闭环协议）
+# Design Lineage · 源流 v3.3（导演分诊台与双门禁闭环协议）
 
 > 本 Skill 直溯设计史一手源头，采用「**1 导演内核 + 2 确定性基元 + 独立立名造印 + 7 正交源流**」架构：**确定性底盘交给 `gate-audit.py`，血脉边界交给每源流 3 条失魂红线，构图创造力完全交还给源头美学**。
+
+**L0 抗污染与调度防火墙**
+- 「科技感／炫酷／高级／艺术／右边太空」只提取识别、操作或内容需求。拦截廉价紫蓝渐变、伪 3D 装饰与无关风景；视觉语言由 L3 所选源流决定。
+- 主会话与编排层不得越权制定装饰企划。多方案逐案切换正交源流，各读各的参考图，各用对应 `--lineage` 独立审计。
 
 ## 一、七源流正交路由表（严格单选 1 个源流，禁止混读）
 
 | 源流 ID | 历史血脉与核心气质 | 适配品类与极性边界（严格互斥） | 源流规范 |
 | :--- | :--- | :--- | :--- |
 | `01-bauhaus-spatial` | **包豪斯/乌尔姆 · 空间克制**（默认主力） | 通用效率工具、跨端实用桌面/移动原生应用、影音播放器、简洁控制面板（明暗双全，理性中性优先） | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
-| `02-wayfinding-clarity` | **公共导视 · 信息零噪**（0.5s 秒懂） | 电视 10-foot UI、投屏待机页、轻量化宏观状态看板、车载中控、配对引导与系统设置（远距/高对比优先；非高密度实时监控台） | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
+| `02-wayfinding-clarity` | **公共导视 · 信息零噪**（0.5s 秒懂） | 中高密度实时状态与仪表、远距发车/航班看板、多节点配对引导（优先扫读与行动） | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
 | `03-swiss-editorial` | **瑞士网格 · 出版物秩序**（明暗双全） | 知识库/文档协作、长文阅读器、API 文档、常规 B2B 后台、高信任度企业官网（强秩序文本与专业表格） | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
 | `04-organic-ma` | **宋本白口 · 温暖自然「间」**（暖浅优先） | 东方人文笔记日记、慢阅读/文学写作、冥想健康、茶器艺文与宋本留白轻工具（文楷/仿宋暖米纸面） | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
 | `05-dark-telemetry` | **暗黑精密仪表 · 驾驶舱光学**（深色强制） | 实时可观测监控大盘、金融量化/行情终端、专业音频 DAW/硬件上位机、DevOps 与航天遥测控制台（高密度暗底实时数据流） | [LINEAGE.md](./lineages/05-dark-telemetry/LINEAGE.md) |
@@ -27,8 +29,9 @@ description: >-
 | `07-structural-brutalism` | **构成主义与粗野 · 先锋结构张力**（冷灰/黑白优先） | 先锋品牌与设计工作室官网、独立字体工坊/展览站、极简工业硬件发布页、极客旗舰实验落地页（1px 裸露结构线 + 极端字号悬崖，严拒网红粗黑边卡通风） | [LINEAGE.md](./lineages/07-structural-brutalism/LINEAGE.md) |
 
 **边界裁判红线（Tie-Breakers）**：
+- **密度先行**：电视待机、锁屏、极简中控等环境驻留屏核心元素 ≤5 项时优先 `01 / 04 / 06`；`02` 用于中高密度实时状态与仪表。
 - **`01 vs 06`**：工业理性/冷峻克制/通用跨端效率与影音 → `01`；日常消费亲和/大圆角轻浮纸卡/生活专注器物 → `06`（虽均涉精工效率软件，但 `01` 取中性结构克制，`06` 取温润柔和触感）。
-- **`02 vs 05`**：远距 0.5s 扫读/10-foot TV/宏观状态看板 → `02`；近距桌面长时间暗房盯盘/高密度实时遥测流 → `05`。
+- **`02 vs 05`**：远距 0.5s 扫读多项实时状态 → `02`；近距桌面长时间暗房盯盘/高密度实时遥测流 → `05`。
 - **`03 vs 07`**：权威长文/知识库/严肃文档与可信官网 → `03`；极端 `≥ 5:1` 字号悬崖/零圆角 `1px` 裸露骨架/先锋实验发布页 → `07`。
 
 ## 二、四模式按需加载分诊台与项目锁协议（严禁跨模式污染上下文）
@@ -39,6 +42,8 @@ description: >-
   - **必读**：[identity/naming-logo.md](./identity/naming-logo.md) + 命中的 1 个 `lineages/<id>/LINEAGE.md`。
   - **禁读**：不读 `core/primitives.css`、不读排版与布局长文、不读界面截图。
 - **Mode B · 筑面排印（UI 设计 / 重构 / 审片 / 界面文案 / UI 功能图标）**
+  - **重构先分三线**：一线 1–2 项核心识别信息或读数占主视觉；二线简列在线协议、状态与免遥控直连步骤，2–3 项无需厚重后台灰卡；三线 IP、日志、版本、测试入口移入设置/诊断或降至角落微字。
+  - **常驻文案**：删掉「等待投屏」「镜像与媒体投送」等复述标签与百科释义，保留用户拿起手机即可照做的连接步骤。
   - **必读**：[core/physics.md](./core/physics.md)、[core/typography-cjk.md](./core/typography-cjk.md)、[core/primitives.css](./core/primitives.css)、命中的 1 个 `lineages/<id>/LINEAGE.md`。
   - **按需精读锚点图（2–3 张上限，严禁全量盲读）**：先读 [core/refs/README.md](./core/refs/README.md) 与命中源流的 `refs/README.md`，**按当前明暗极性与场景仅精选 2–3 张图**（通常 1 张历史原作 + 1 张现代转译 + 必要时 1 张排印锚点）提取色阶、比例与张力。
 - **Mode C · 全案立项（从命名造印到首屏 UI 一体化）**
@@ -54,7 +59,7 @@ description: >-
 - **首轮定案落锁**：在真实多页或多轮项目仓库开工时，首轮定案后自动在项目根目录写入 `.design-lineage/lock.md`（严控 `≤ 40` 行，锁死已选源流、品牌名印、OKLCH 色板、字骨双栈、网格公式与唯一合法破例）。
 - **跨会话防漂移**：后续任何会话或跨模型接手修改前，必须先读 `.design-lineage/lock.md` 并严格沿用，防止跨轮次风格漂移。
 - **覆写红线**：仅当用户明确要求更换源流或推翻重构时，才允许覆写此锁文件。
-- **多方向发散快捷通道**：当用户明确要求“多风格/多方案快速发散探索”时，暂不落盘 `lock.md`，主动切换不同的「空间剧场 × 历史变奏色盘」输出差异鲜明的高辨识度方向，待用户定案后再落锁。
+- **多方向发散快捷通道**：当用户明确要求“多风格/多方案快速发散探索”时，暂不落盘 `lock.md`，每案切换独立正交源流，在源流内自由选择空间剧场与历史变奏色盘输出差异鲜明的高辨识度方向，待用户定案后再落锁。
 
 ## 三、Mode B/D 写码前强制「5 行导演构图宣言（Art Direction Brief）」
 
@@ -64,6 +69,7 @@ description: >-
 3. **中西文字骨与去粗化**：西文 + 中文免费商用双栈配对（见 `typography-cjk.md` 与命中 `LINEAGE.md`）及主标题字重（`≥ 2.5×` 正文时去粗化 `300/400`）。
 4. **视觉权重守恒**：明确谁是全屏最亮/最醒目块，严防「设置/取消」等次要控件凭反白高亮反客为主。
 5. **全屏唯一戏眼（Signature Move）与合法破例**：必须拿出 1 个有胆量、有记忆点的视觉杀手锏（如超大跨栏裁切数字、阿尔伯斯式纯平色块撞击、贯穿全屏的实时物理标尺、极度奢侈的 `65%` 留白剧场），其余 `95%` 保持绝对克制；若启用流派或 `physics.md` 第二层的合法破例（每屏 `≤ 1` 处）一并在此声明。
+   戏眼须绑定真实状态、数据拓扑或产品内容；低信息页禁为心动测试捏造装饰性 3D 线框、风景版画或无物理量纲的刻度/量角器。
 
 ## 四、渲染后强制「双门禁看图自批（v1 → v2）」
 
@@ -71,15 +77,16 @@ description: >-
 - **无头浏览器防卡死纪律**：截图核验优先直接探测标准安装路径下的本机 Chrome 或 Edge（如 Windows 下 `Program Files` 标准路径）并默认开启 `2x` 高清缩放（`--force-device-scale-factor=2`，防止 `1x` 灰度抗锯齿导致小字与 `1px` 纸棱发朦），**严禁全盘递归扫描 `C:\` 查找浏览器，也严禁私自安装 Playwright / Puppeteer**，防止命令行挂死超时。
 
 ### Gate A · 工程底盘合规（硬性一票否决）
-- [ ] **静态确定性门禁（优先阻断）**：有 Python 3 环境时，交付前必须执行 `python scripts/gate-audit.py <目标路径> --lineage <源流ID>`（移动端追加 `--platform mobile|ios|android`），返回非 `0`（`FAIL`）严禁交付，须修至 `PASS`（`exit 0`）。
+- [ ] **静态确定性门禁（优先阻断）**：有 Python 3 环境时，交付前必须执行 `python scripts/gate-audit.py <目标路径> --lineage <源流ID>`（移动端追加 `--platform mobile|ios|android`，实体屏追加 `--surface tv|hardware`），返回非 `0`（`FAIL`）严禁交付，须修至 `PASS`（`exit 0`）。
 - [ ] **对比与色温**：WCAG 达标且暗色复核 APCA ≥ `Lc 75`；暗底带微色温（非 `#000000` 死黑）、字非纯白 `#FFFFFF`。
 - [ ] **汉字渲染防糊**：跨端无微软雅黑 `500/600` 伪粗体、无 `font-synthesis` 暴力加粗；混排微隙无双倍裂口；端侧安全边距与最小字号（TV ≥ `24px`）达标。
 - [ ] **图标风格与字高配平**：无必要不滥配图标；同组功能图标严禁混用“实心面性”与“细线空心”风格（笔画视觉重量必须统一，仅当前选中/激活态允许线转面作状态切换）；文字伴生图标视觉高度须与相邻文字字高（cap-height）保持 `1.0×–1.15×` 配平，严禁缩成远小于汉字的碎点。
-- [ ] **动效零拖沓**：常规交互 `≤ 200ms`（硬上限 `250ms`），复用 `--dl-ease` 且严禁 `transition: all`、首屏瀑布流飘入与卡片大幅悬停上浮，已兜底 `prefers-reduced-motion`。
+- [ ] **动效零拖沓**：常规交互 `≤ 200ms`（硬上限 `250ms`），复用 `--uad-ease` 且严禁 `transition: all`、首屏瀑布流飘入与卡片大幅悬停上浮，已兜底 `prefers-reduced-motion`。
 - [ ] **全视口自适应防死底**：未通过写死根容器固定宽高（如 `1440px`/`900px`）迎合截屏尺寸，桌面端全视口（含 2K/4K 大屏）延展自然无底部死黑或大片空底。
 - [ ] **零营销废话**：无口号/客服腔/原生 Emoji 图标，文案具备克制器物感。
 
 ### Gate B · 毒舌审美把关（发现任一不通过即强制改出 v2 并重截复核）
+- [ ] 品牌、正常就绪、焦点反馈与告警按语义分色，检查是否误用同一高饱和色；遇 Canvas WARN，核对其真实数据、媒体或交互绑定。
 - [ ] **① 眯眼测试（Squint Test）**：眯眼看缩略图，是否存在唯一清晰视觉中心与呼吸空域？若散成均匀灰盒/体检报告清单，**不通过**。
 - [ ] **② 权重倒挂测试（Hierarchy Inversion）**：全屏最亮刺眼的色块是否落在了「设置/取消/返回」等次要入口上？若次要按钮抢走主标题/主内容焦点，**不通过**。
 - [ ] **③ 塔夫特擦除测试（Tufte Erase Test）**：删掉一半灰底卡片框或横向分割线后，仅靠左对齐轴线和留白是否仍能分清分组？若能，说明存在冗余盒框噪声，**立刻擦除**；桌面软件界面须校验“静态 PDF 感 vs 器物触感”——确认主纸面、底槽与当前选中/核心入口具备毫米级高程与可按压暗示，严禁把立体层次擦除成二维贴纸。

@@ -2,7 +2,7 @@
 
 # 源流 Design Lineage
 
-**一套基于设计史一手源流、光学物理、CJK 中西文排印工程与 2× 无头 Chrome 双门禁看图自审的跨模型 UI Skill。** 它不是 CSS 模板库，也不是一刀切的死板禁令表——它把包豪斯、公共导视、瑞士网格、宋本白口、暗黑遥测、北欧器物与粗野结构七大源流背后的空间与光学规律交给 AI Coding Agent，根治「紫蓝渐变 + 卡片墙 + 胶囊标签」的 AI 模板味，稳定产出器物级界面。
+**一套基于设计史一手源流、光学物理、CJK 中西文排印工程与 2× 无头 Chrome 双门禁看图自审的跨模型 UI Skill。** 它不是 CSS 模板库，也不是一刀切的死板禁令表——它把包豪斯、塔夫特、瑞士网格与宋本白口背后的空间与光学规律交给 AI Coding Agent，根治「紫蓝渐变 + 卡片墙 + 胶囊标签」的 AI 模板味，稳定产出器物级界面。
 
 ![源流 Design Lineage 2×2 跨模型实测对照海报](./docs/showcase/benchmark-2x2.png)
 
@@ -14,8 +14,6 @@
 | :--- | :--- | :--- |
 | **Gemini / Antigravity** | **MERIDIAN** — 6 张等大 KPI 卡片 · 霓虹蓝发光 · 40+ 胶囊标签<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-bare.html) · [Raw HTML](./docs/showcase/demos/antigravity-bare.html) · [2880×1800 原图](./docs/showcase/antigravity-bare-en.png) | **DATUM（衡准）** — 暖炭黑暗房 · 撤框立轴 · 估值分位游标<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-skill.html) · [Raw HTML](./docs/showcase/demos/antigravity-skill.html) · [2880×1800 原图](./docs/showcase/antigravity-skill-en.png) |
 | **GPT / Codex** | **Stratum（层序）** — 典型 AI 紫渐变 · 悬浮白卡片 · 装饰性 3D 网格<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-bare.html) · [Raw HTML](./docs/showcase/demos/codex-bare.html) · [2880×1800 原图](./docs/showcase/codex-bare-en.png) | **Caliper（游标）** — 暖纸白瑞士印刷面 · 矿墨色板 · 超额游标卡尺<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-skill.html) · [Raw HTML](./docs/showcase/demos/codex-skill.html) · [2880×1800 原图](./docs/showcase/codex-skill-en.png) |
-
-*注：在线 Demo 为 1440×900 盲测原件逐字节归档（未人工修改一行 CSS，SHA-256 一致），在 2K/4K 大屏下可能保留原定视口外边距。*
 
 > **DATUM（衡准）**的暖炭黑暗房与 **Caliper（游标）**的暖纸白瑞士印刷面，源自**同一套 Skill 与同一条源流**（`03-swiss-editorial`）。源流约束的是光学物理、层级悬崖与排印秩序，而非锁死固定皮肤。
 
@@ -118,29 +116,26 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\design-lineage" -Target 
 
 当你直接把本仓库链接（`https://github.com/Jaqennn/design-lineage`）发给 Claude Code、Codex、Antigravity 或 Cursor 时，Agent 应严格按以下按需加载流程执行（**严禁一次性全量盲读全部源流和参考图**）：
 
-1. **入口分诊与项目锁（[`SKILL.md`](./SKILL.md)）**：先判定 1 个执行模式（`Mode A` 立名造印 / `Mode B` 筑面排印与审片 / `Mode C` 全案立项 / `Mode D` 存量项目体检与不改业务逻辑的原地整容；仅在涉及 iOS / Android / 移动端竖屏原型时按需加载 [`core/mobile-touch.md`](./core/mobile-touch.md)，仅在涉及插画分镜时加载 [`visual/narrative-staging.md`](./visual/narrative-staging.md)，纯桌面/TV 零额外 Token），并严格单选 **1 个源流**（`01`–`07`）。多页/多轮项目首轮定案后自动写入 `.design-lineage/lock.md`（`≤ 40` 行），跨会话接手先读锁文件防漂移。
+1. **入口分诊（[`SKILL.md`](./SKILL.md)）**：先判定 1 个执行模式（`Mode A` 立名造印 / `Mode B` 筑面排印与审片 / `Mode C` 全案立项；仅在涉及插画分镜与故事长图时按需追加 [`visual/narrative-staging.md`](./visual/narrative-staging.md)），并严格单选 **1 个源流**（`01`–`04`）。
 2. **仅读模式白名单**：
    - `Mode A`：只读 [`identity/naming-logo.md`](./identity/naming-logo.md) + 命中的 1 个 `lineages/<id>/LINEAGE.md`。
    - `Mode B`：只读 [`core/physics.md`](./core/physics.md)、[`core/typography-cjk.md`](./core/typography-cjk.md)、[`core/primitives.css`](./core/primitives.css) + 命中的 1 个 `lineages/<id>/LINEAGE.md`。
 3. **精读 2–3 张正交锚点图**：先读 [`core/refs/README.md`](./core/refs/README.md) 与命中源流的 `refs/README.md`，按当前明暗极性**仅抽取 2–3 张图**（1 张历史原作 + 1 张现代转译 + 必要时 1 张排印/数据锚点）校准色阶、比例与张力。
-4. **写码前锁定「5 行导演构图宣言」**：从 5 种非模板**空间剧场**（纪念碑巨幕 / 偏心力矩 / 标本陈列阵 / 精密工作台 / 呼吸画卷）择一破局，声明同源历史变奏色盘、免费商用中西文双栈与大标题去粗化、视觉权重守恒以及 1 处高记忆点**全屏唯一戏眼（Signature Move）**。
-5. **确定性脚本门禁 + `v1 → v2` 2× 看图自批**：有 Python 3 环境时，先执行 `python scripts/gate-audit.py <目标路径> --lineage <源流ID>`（零依赖静态扫描动效、纯黑死底、雅黑伪粗、假 CDN、UI Emoji、超 5 原语 Logo 与流派红线，非 0 退出码硬阻断交付）；随后调用本机标准路径 Chrome / Edge 无头模式以 `--force-device-scale-factor=2` 渲染 `v1.png`（严禁安装 Playwright/Puppeteer，严禁全盘扫盘），亲自看图过 **Gate A** 与 **Gate B**（眯眼测试、权重倒挂测试、塔夫特擦除测试、**心动测试 Poster Worthiness**），列出 `≥ 3` 处量化瑕疵并修正重截 `v2.png` 复核后交付。
+4. **写码前锁定「5 行导演构图宣言」**：开工前明确唯一主锚点（字号悬崖 `≥ 3:1`）、1–2 项反死板张力技法、免费商用中西文字体配对与大标题去粗化、视觉权重守恒以及 1 处克制的神来之笔（含合法破例声明）。
+5. **渲染后强制 `v1 → v2` 2× 双门禁看图自批**：调用本机标准路径 Chrome / Edge 无头模式以 `--force-device-scale-factor=2` 渲染 `v1.png`（严禁安装 Playwright/Puppeteer，严禁全盘扫盘），亲自看图过 **Gate A（工程底盘：APCA `≥ Lc 75`、OKLCH 微色温暗底、汉字防伪粗、图标字高配平、零营销废话与 Emoji）** 与 **Gate B（审美把关：眯眼测试、权重倒挂测试、塔夫特擦除测试）**，列出 `≥ 3` 处量化瑕疵并修正重截 `v2.png` 复核后交付。
 
 ---
 
-## 七大正交源流
+## 四大源流
 
-每次仅单选 1 条源流。同一源流会根据目标模型、业务语境与明暗极性自然生长出截然不同但同样克制高级的视觉面貌，并内置逐图 CSS/布局无图保底解剖，绝不锁死单一皮肤：
+每次仅单选 1 条源流。同一源流会根据目标模型、业务语境与明暗极性自然生长出**暖炭黑暗房**或**暖纸白印刷面**等截然不同但同样克制高级的视觉面貌，绝不锁死单一皮肤：
 
 | 源流 ID | 历史血脉与核心法则 | 适配品类与极性倾向 | 规范文档 |
 | :--- | :--- | :--- | :--- |
-| `01-bauhaus-spatial` | **包豪斯 / 乌尔姆 / 博朗** — 阿尔伯斯纯平明度纵深、非对称力矩、92/3 精密功能色点 | 通用效率工具、桌面/移动原生应用、影音播放器、简洁控制面板（明暗双全，中性理性优先） | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
-| `02-wayfinding-clarity` | **奥托·艾舍 / 维涅里 / 塔夫特** — 0.5 秒远距秒懂、`0°/45°/90°` 象形拓扑、极致数据墨水比 | 电视 10-foot UI、投屏待机页、轻量化宏观状态看板、车载中控、配对引导页（暗/高对比优先） | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
-| `03-swiss-editorial` | **穆勒-布罗克曼 / 霍夫曼 / 鲁德** — 数学网格、极端字号悬崖（`≥ 3.5:1`）、撤框立轴 | 知识库、API 文档、长文阅读器、常规 B2B 后台、高信任度官网（暖纸白 & 暖炭黑暗房双全） | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
-| `04-organic-ma` | **宋本白口 · 温暖自然「间（Ma）」** — 48–56% 高留白、天头宽于地脚、收中宫人文汉字与大地低饱和色 | 东方人文笔记日记、慢阅读写作、冥想健康、茶器艺文与宋本轻器物应用（暖浅优先） | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
-| `05-dark-telemetry` | **Tektronix CRT / 阿波罗 DSKY / Linear Insights** — 夜航零眩光暗房、荧光标尺与监控—读数—指令隔离 | 实时可观测监控大盘、金融量化/行情终端、专业音频 DAW、DevOps 与硬件遥测台（深色强制） | [LINEAGE.md](./lineages/05-dark-telemetry/LINEAGE.md) |
-| `06-nordic-tactile` | **阿尔瓦·阿尔托曲木 / Kaj Franck 瓷釉 / Things 3 & Ulysses** — 漫射浅灰底槽、柔和曲率与毫米级纸面浮起 | 精致消费级任务/日历/习惯应用、专注写作桌面工具、智能家居与温润日常软件（清透浅色优先） | [LINEAGE.md](./lineages/06-nordic-tactile/LINEAGE.md) |
-| `07-structural-brutalism` | **利西茨基构成主义 / 粗野清水混凝土 / 欧洲先锋字体工坊** — `1px` 裸露骨架、`≥ 5:1` 悬崖与冷峻水泥灰 | 先锋品牌与设计工作室官网、独立字体工坊/展览站、极简工业硬件发布页、极客旗舰站（冷灰/黑白优先） | [LINEAGE.md](./lineages/07-structural-brutalism/LINEAGE.md) |
+| `01-bauhaus-spatial` | **包豪斯 / 乌尔姆 / 博朗** — 阿尔伯斯纯平明度纵深、非对称力矩、92/3 精密功能色点 | 通用效率工具、桌面/移动原生应用、影音播放器、控制面板（明暗双全） | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
+| `02-wayfinding-clarity` | **奥托·艾舍 / 维涅里 / 塔夫特** — 0.5 秒远距秒懂、`0°/45°/90°` 象形拓扑、极致数据墨水比 | 电视 10-foot UI、投屏待机页、监控仪表盘、状态看板、配对引导页（暗/高对比优先） | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
+| `03-swiss-editorial` | **穆勒-布罗克曼 / 霍夫曼 / 鲁德** — 数学网格、极端字号悬崖（`≥ 3.5:1`）、撤框立轴 | 金融/B2B 终端控制台、知识库、API 文档、长文阅读器、高信任度官网（暖纸白 & 暖炭黑暗房双全） | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
+| `04-organic-ma` | **宋本白口 · 温暖自然「间（Ma）」** — 48–56% 高留白、天头宽于地脚、收中宫人文汉字与大地低饱和色 | 个人笔记日记、慢阅读写作、冥想健康、生活方式与轻器物应用（暖浅优先） | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
 
 ---
 
@@ -152,21 +147,15 @@ design-lineage/
 ├── core/
 │   ├── physics.md                    # 三层弹性光学物理、意图豁免与 5 条反死板张力法则
 │   ├── typography-cjk.md             # 六大西文祖师爷字体、免费商用中文配对、W3C CLREQ 与图标光学律
-│   ├── mobile-touch.md               # 条件按需模块：iOS (SwiftUI) / Android (Compose) / 移动端 Web 触控物理底盘
-│   ├── primitives.css                # <= 100 行确定性 OKLCH、CJK 微排印与同心圆角基元
+│   ├── primitives.css                # <= 80 行确定性 OKLCH、CJK 微排印与同心圆角基元
 │   └── refs/                         # 4 张排印与古典版心锚点图
 ├── identity/
 │   └── naming-logo.md                # 第一性原理中英起名法与 16×16px 黑白剪影 SVG 造印门禁
-├── scripts/
-│   └── gate-audit.py                 # 零依赖 Python 3 静态确定性 Gate A 门禁阻断脚本
 ├── lineages/
-│   ├── 01-bauhaus-spatial/           # LINEAGE.md + 3 张纯血锚点图
+│   ├── 01-bauhaus-spatial/           # LINEAGE.md + 4 张正交锚点图
 │   ├── 02-wayfinding-clarity/        # LINEAGE.md + 3 张正交锚点图
 │   ├── 03-swiss-editorial/           # LINEAGE.md + 5 张正交锚点图
-│   ├── 04-organic-ma/                # LINEAGE.md + 3 张正交锚点图
-│   ├── 05-dark-telemetry/            # LINEAGE.md + 4 张正交锚点图
-│   ├── 06-nordic-tactile/            # LINEAGE.md + 4 张正交锚点图
-│   └── 07-structural-brutalism/      # LINEAGE.md + 4 张正交锚点图
+│   └── 04-organic-ma/                # LINEAGE.md + 3 张正交锚点图
 ├── visual/
 │   └── narrative-staging.md          # 条件按需模块：叙事插画与分镜调度律（纯 UI 禁读）
 ├── docs/showcase/                    # 2×2 对照海报、8 张无损原图、BENCHMARK.md 与 4 份可交互 HTML 原件

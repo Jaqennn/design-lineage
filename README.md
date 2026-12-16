@@ -15,8 +15,6 @@ Both Gemini (Antigravity) and GPT (Codex) received the exact same zero-hint busi
 | **Gemini / Antigravity** | **MERIDIAN** — 6 KPI cards · neon blue glow · 40+ pill tags<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-bare.html) · [Raw HTML](./docs/showcase/demos/antigravity-bare.html) · [2880×1800 PNG](./docs/showcase/antigravity-bare-en.png) | **DATUM (衡准)** — Warm charcoal darkroom · frameless axes · percentile gauge<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/antigravity-skill.html) · [Raw HTML](./docs/showcase/demos/antigravity-skill.html) · [2880×1800 PNG](./docs/showcase/antigravity-skill-en.png) |
 | **GPT / Codex** | **Stratum (层序)** — AI purple · white cards · decorative 3D mesh<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-bare.html) · [Raw HTML](./docs/showcase/demos/codex-bare.html) · [2880×1800 PNG](./docs/showcase/codex-bare-en.png) | **Caliper (游标)** — Warm paper Swiss print · ink palette · excess caliper mark<br>[Live Demo](https://jaqennn.github.io/design-lineage/docs/showcase/demos/codex-skill.html) · [Raw HTML](./docs/showcase/demos/codex-skill.html) · [2880×1800 PNG](./docs/showcase/codex-skill-en.png) |
 
-*Note: Live demos are preserved verbatim from the 1440×900 benchmark capture (zero manual CSS edits, SHA-256 verified) and may show outer margins on 2K/4K displays.*
-
 > Notice that **DATUM** (warm charcoal darkroom) and **Caliper** (warm paper Swiss print) came from the **same skill and the same lineage** (`03-swiss-editorial`) without locking down a theme or CSS skin. Design Lineage constrains physics, hierarchy, and craft — not visual identity.
 
 <details>
@@ -118,29 +116,26 @@ New-Item -ItemType Junction -Path "$HOME\.claude\skills\design-lineage" -Target 
 
 If a user gives you this repository URL (`https://github.com/Jaqennn/design-lineage`) or invokes `design-lineage`, follow this strict progressive-disclosure protocol — **never bulk-read every lineage or every reference image**:
 
-1. **Triage via [`SKILL.md`](./SKILL.md)**: Select **1 execution mode** (`Mode A`: Naming & SVG Logo, `Mode B`: UI Design / Redesign / Audit, `Mode C`: Full Identity → UI, `Mode D`: Existing Project Audit & Facelift without touching business logic; conditionally load [`core/mobile-touch.md`](./core/mobile-touch.md) only for iOS / Android / mobile web tasks, and [`visual/narrative-staging.md`](./visual/narrative-staging.md) only for narrative illustrations/storyboards — zero extra tokens on desktop/TV tasks) and **1 lineage** (`01`–`07`). For multi-page/iterative repos, persist the chosen lineage, tokens, fonts, and exemption in `.design-lineage/lock.md` (`≤ 40` lines) to prevent cross-session drift.
+1. **Triage via [`SKILL.md`](./SKILL.md)**: Select **1 execution mode** (`Mode A`: Naming & SVG Logo, `Mode B`: UI Design / Redesign / Audit, `Mode C`: Full Identity → UI; optional [`visual/narrative-staging.md`](./visual/narrative-staging.md) only for narrative illustrations/storyboards) and **1 lineage** (`01`–`04`).
 2. **Load only the mode whitelist**:
    - `Mode A`: [`identity/naming-logo.md`](./identity/naming-logo.md) + 1 `lineages/<id>/LINEAGE.md`.
    - `Mode B`: [`core/physics.md`](./core/physics.md) + [`core/typography-cjk.md`](./core/typography-cjk.md) + [`core/primitives.css`](./core/primitives.css) + 1 `lineages/<id>/LINEAGE.md`.
 3. **Sample 2–3 orthogonal anchor images max**: Read [`core/refs/README.md`](./core/refs/README.md) and the matched `lineages/<id>/refs/README.md`, then inspect only **2–3 images** matching your polarity (1 historical masterwork + 1 modern digital translation + optional typography/data anchor).
-4. **Lock a 5-line Art Direction Brief before coding**: Pick 1 of 5 **Spatial Theaters** (`Monumental Stage` / `Eccentric Torque` / `Specimen Matrix` / `Precision Workbench` / `Breathing Scroll`) with a `≥ 3:1` visual anchor, select 1 **homologous palette variation**, declare CJK/Latin font pairing + display de-bolding, enforce visual weight budget, and commit 1 bold **Signature Move** (plus any Layer-2 exemption).
-5. **Run Deterministic Gate Audit + `v1 → v2` 2× Visual Self-Audit**: First run `python scripts/gate-audit.py <target> --lineage <id>` (zero external deps; non-zero exit blocks delivery on bad transitions, dead `#000`, YaHei faux-bold, fake Google Fonts CDNs, UI emojis, >5-primitive logo SVGs, or lineage redlines). Then render `v1.png` using local Chrome/Edge headless at `--force-device-scale-factor=2` (never install Playwright/Puppeteer, never scan full disks), inspect against **Gate A** and **Gate B** (Squint Test, Hierarchy Inversion Test, Tufte Erase Test, **Poster Worthiness**), fix `≥ 3` quantified defects into `v2.png`, and re-verify.
+4. **Lock a 5-line Art Direction Brief before coding**: Declare (1) single visual anchor with `≥ 3:1` scale cliff, (2) 1–2 anti-stiffness tension devices, (3) CJK/Latin font pairing with display de-bolding, (4) visual weight budget, and (5) 1 restrained signature gesture (plus any Layer-2 exemption).
+5. **Run the `v1 → v2` 2× Dual-Gate Visual Self-Audit**: Render `v1.png` using local Chrome/Edge headless at `--force-device-scale-factor=2` (never install Playwright/Puppeteer, never scan full disks), inspect the image yourself against **Gate A** (APCA `≥ Lc 75`, non-dead-black OKLCH surfaces, anti-faux-bold CJK, icon cap-height pairing, zero marketing copy/emoji) and **Gate B** (Squint Test, Hierarchy Inversion Test, Tufte Erase Test), enumerate `≥ 3` quantified defects, fix into `v2.png`, and re-verify before delivery.
 
 ---
 
-## The Seven Lineages
+## The Four Lineages
 
-Choose **exactly one** lineage per product. Each lineage defines historical visual grammar, optical ratios, per-image CSS anatomy fallback, and hard redlines — **not a fixed color skin**: the same lineage naturally branches into a warm charcoal darkroom or a warm paper print surface depending on context and model judgment.
+Choose **exactly one** lineage per product. Each lineage defines historical visual grammar, optical ratios, and hard redlines — **not a fixed color skin**: the same lineage naturally branches into a warm charcoal darkroom or a warm paper print surface depending on context and model judgment.
 
 | Lineage ID | Historical Roots | Best Fit & Polarity | Spec |
 | :--- | :--- | :--- | :--- |
-| `01-bauhaus-spatial` | **Bauhaus / HfG Ulm / Braun** — Albers luminance depth, asymmetric torque, 92/3 functional signal ratio | Productivity apps, native desktop/mobile tools, media players, control panels (Light & Dark, neutral restraint) | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
-| `02-wayfinding-clarity` | **Otl Aicher / Massimo Vignelli / Edward Tufte** — 0.5s glanceability, `0°/45°/90°` pictograms, data-ink ratio | 10-foot TV UI, cast standby screens, lightweight macro status boards, automotive, setup/pairing flows (Dark / High-Contrast first) | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
-| `03-swiss-editorial` | **Müller-Brockmann / Armin Hofmann / Emil Ruder** — Mathematical grid, `≥ 3.5:1` scale cliffs, frameless horizontal axes | Knowledge bases, API docs, long-form readers, B2B consoles, high-trust product sites (Warm paper & Darkroom) | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
-| `04-organic-ma` | **Song Dynasty Woodblock Margins & Eastern "Ma" (间)** — 48–56% open margins, warm cotton paper, restrained earth ink | Eastern literary notes & journals, slow reading/writing, wellness & tea/culture craft tools (Warm Light first) | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
-| `05-dark-telemetry` | **Tektronix CRT / Apollo DSKY / Linear Insights** — Night-flight zero-glare darkroom, phosphor trace contrast, tabular density | Real-time observability dashboards, quant/trading terminals, audio DAWs, DevOps & hardware telemetry consoles (Dark-Only) | [LINEAGE.md](./lineages/05-dark-telemetry/LINEAGE.md) |
-| `06-nordic-tactile` | **Alvar Aalto Bentwood / Kaj Franck Teema / Things 3 & Ulysses** — Diffused light gray trough, organic radii, millimeter paper elevation | Consumer task/calendar/habit apps, focused writing tools, smart home & tactile everyday software (Light-first) | [LINEAGE.md](./lineages/06-nordic-tactile/LINEAGE.md) |
-| `07-structural-brutalism` | **El Lissitzky / Le Corbusier & Barbican Concrete / European Type Foundries** — Exposed `1px` rules, `≥ 5:1` scale cliffs, raw concrete poise | Avant-garde studio sites, type foundries/exhibitions, minimalist industrial hardware launches, flagship geek landing pages (Cold gray / Monochrome) | [LINEAGE.md](./lineages/07-structural-brutalism/LINEAGE.md) |
+| `01-bauhaus-spatial` | **Bauhaus / HfG Ulm / Braun** — Albers luminance depth, asymmetric torque, 92/3 functional signal ratio | Productivity apps, native desktop/mobile tools, media players, control panels (Light & Dark) | [LINEAGE.md](./lineages/01-bauhaus-spatial/LINEAGE.md) |
+| `02-wayfinding-clarity` | **Otl Aicher / Massimo Vignelli / Edward Tufte** — 0.5s glanceability, `0°/45°/90°` pictograms, data-ink ratio | 10-foot TV UI, cast standby screens, monitoring dashboards, status consoles, setup/pairing flows (Dark / High-Contrast first) | [LINEAGE.md](./lineages/02-wayfinding-clarity/LINEAGE.md) |
+| `03-swiss-editorial` | **Müller-Brockmann / Armin Hofmann / Emil Ruder** — Mathematical grid, `≥ 3.5:1` scale cliffs, frameless horizontal axes | Financial/B2B terminals, knowledge bases, API docs, long-form readers, high-trust product sites (Light paper & Darkroom) | [LINEAGE.md](./lineages/03-swiss-editorial/LINEAGE.md) |
+| `04-organic-ma` | **Song Dynasty Woodblock Margins & Eastern "Ma" (间)** — 48–56% open margins, warm cotton paper, restrained earth ink | Personal notes & journals, slow reading/writing, wellness, lifestyle & lightweight craft tools (Warm Light first) | [LINEAGE.md](./lineages/04-organic-ma/LINEAGE.md) |
 
 ---
 
@@ -152,21 +147,15 @@ design-lineage/
 ├── core/
 │   ├── physics.md                    # 3-layer optical physics, exemptions & tension laws
 │   ├── typography-cjk.md             # 6 Latin archetypes, free commercial CJK pairings, W3C CLREQ & icon optics
-│   ├── mobile-touch.md               # On-demand iOS (SwiftUI) / Android (Compose) / mobile web touch ergonomics
-│   ├── primitives.css                # <= 100-line deterministic OKLCH, CJK & concentric-radius primitives
+│   ├── primitives.css                # <= 80-line deterministic OKLCH, CJK & concentric-radius primitives
 │   └── refs/                         # 4 typography & margin anchor plates
 ├── identity/
 │   └── naming-logo.md                # First-principles naming (EN/ZH) & 16x16px SVG logo gates
-├── scripts/
-│   └── gate-audit.py                 # Zero-dependency Python 3 deterministic static Gate-A blocker
 ├── lineages/
-│   ├── 01-bauhaus-spatial/           # LINEAGE.md + 3 pure-blood refs
+│   ├── 01-bauhaus-spatial/           # LINEAGE.md + 4 orthogonal refs
 │   ├── 02-wayfinding-clarity/        # LINEAGE.md + 3 orthogonal refs
 │   ├── 03-swiss-editorial/           # LINEAGE.md + 5 orthogonal refs
-│   ├── 04-organic-ma/                # LINEAGE.md + 3 orthogonal refs
-│   ├── 05-dark-telemetry/            # LINEAGE.md + 4 orthogonal refs
-│   ├── 06-nordic-tactile/            # LINEAGE.md + 4 orthogonal refs
-│   └── 07-structural-brutalism/      # LINEAGE.md + 4 orthogonal refs
+│   └── 04-organic-ma/                # LINEAGE.md + 3 orthogonal refs
 ├── visual/
 │   └── narrative-staging.md          # On-demand staging laws for narrative illustrations/storyboards
 ├── docs/showcase/                    # 2x2 poster, 8 lossless PNGs, BENCHMARK.md & 4 untouched HTML demos
